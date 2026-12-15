@@ -1,10 +1,11 @@
 """
 Extract [O III] λ5007 Line Profile from JWST NIRSpec IFU Cubes
 
-The x1d files don't cover [O III] - need to use s3d cubes instead.
+Complements extract_oiii_profile.py (which reads EXTRACT1D x1d tables in microns
+and converts to Angstroms via TUNIT1) by extracting spatially targeted aperture
+spectra directly from NIRSpec IFU s3d data cubes.
 
 Author: M. Smawfield
-Date: December 2025
 """
 
 import numpy as np

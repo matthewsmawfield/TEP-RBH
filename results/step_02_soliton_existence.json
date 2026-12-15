@@ -33,12 +33,12 @@
     "R_shear_m": 2.793883418808615e+18,
     "R_shear_pc": 90.54359520796976,
     "r_star_pc": 64.0239901645652,
-    "deep_halo_depth_delta_ln_A": 7.820428626723807e-08,
+    "deep_halo_depth_delta_ln_A": 7.820428626725694e-08,
     "two_branch_selected_sector": {
       "equation": "P_,X = k sqrt(xi) + 2 xi (k = 16.03, zero free parameters)",
-      "deep_halo_depth_baryonic_62kpc": 7.866074450340217e-08,
-      "deep_halo_depth_with_envelope_62kpc": 8.687030339638248e-08,
-      "deep_halo_depth_with_observed_wake_4e8Msun_62kpc": 3.17016746388799e-07,
+      "deep_halo_depth_baryonic_62kpc": 7.866074450340215e-08,
+      "deep_halo_depth_with_envelope_62kpc": 8.68703033963825e-08,
+      "deep_halo_depth_with_observed_wake_4e8Msun_62kpc": 3.1701674638879905e-07,
       "v_circ_at_1kpc_kms": 25.05606457336213,
       "v_circ_at_1kpc_observed_wake_4e8Msun_kms": 50.71903251248791,
       "shear_boost_at_1kpc_over_unit_term": 3.276792799121754,
@@ -51,7 +51,7 @@
         "a_phi_m_s2": 7.389418241362271e-05,
         "g_N_m_s2": 436182.0673701648,
         "shear_over_unscreened": 8.470566300346388e-11,
-        "delta_ln_A_from_ambient": 7.820428626723807e-08,
+        "delta_ln_A_from_ambient": 7.820428626725694e-08,
         "two_branch_shear_m_inv": 8.221572515642719e-22,
         "two_branch_a_phi_m_s2": 7.389180875794179e-05,
         "two_branch_over_unit_term": 0.9999678776379495
@@ -95,7 +95,7 @@
         "a_phi_m_s2": 4.6404624867104316e-10,
         "g_N_m_s2": 3.4004641615630687e-10,
         "shear_over_unscreened": 0.6823278038280194,
-        "delta_ln_A_from_ambient": 1.8934593438331662e-08,
+        "delta_ln_A_from_ambient": 1.8934593438331665e-08,
         "two_branch_shear_m_inv": 2.2190738469784046e-27,
         "two_branch_a_phi_m_s2": 1.9944041119712735e-10,
         "two_branch_over_unit_term": 0.4297856340144844
@@ -106,7 +106,7 @@
         "a_phi_m_s2": 4.0930086545857265e-10,
         "g_N_m_s2": 2.7877490215526807e-10,
         "shear_over_unscreened": 0.7341063745232814,
-        "delta_ln_A_from_ambient": 1.751922870062136e-08,
+        "delta_ln_A_from_ambient": 1.7519228700621363e-08,
         "two_branch_shear_m_inv": 2.011602200319783e-27,
         "two_branch_a_phi_m_s2": 1.8079378950957822e-10,
         "two_branch_over_unit_term": 0.4417136751152979
@@ -167,19 +167,23 @@
     },
     "wake_gas_cosourced_msun": 4813621.446963045,
     "R_shear_with_envelope_pc": 100.85276591845499,
-    "deep_halo_depth_with_envelope": 8.7084243318696e-08,
+    "deep_halo_depth_with_envelope": 8.708424331891937e-08,
     "note": "the observed onset band sits between the canonical shear radius of the baryonic mass and that of the phantom-equivalent mass; a gathered envelope of order the swept CGM mass moves R_shear into the band"
   },
   "amplitude_sector_quartic": {
-    "lambda_ref": 7.526e-71,
-    "varphi_min_interior_rhoT": 3.1938908787708e-07,
-    "varphi_ambient_cgm": 1.3967200946600484e-16,
-    "interior_vs_halo_ceiling": 4.084035583237346,
+    "lambda_cassini_operative": 7.526e-66,
+    "varphi_min_interior_rhoT": 6.881030022192624e-09,
+    "varphi_ambient_cgm": 3.009142224200237e-18,
+    "interior_vs_halo_ceiling": 0.08798788852413089,
+    "lambda_ref_historical": 7.526e-71,
+    "varphi_min_interior_rhoT_lambda_ref": 3.1938908787708e-07,
+    "varphi_ambient_cgm_lambda_ref": 1.3967200946600484e-16,
+    "interior_vs_halo_ceiling_lambda_ref": 4.084035583236361,
     "lambda_conditioned_for_required_depth": {
       "1.0": 1.888241850347357e-73,
       "1.9353846153846155": 2.6046826112891518e-74
     },
-    "lambda_status": "corpus-open parameter (issue 0-29); the interior channel is not the operative one for the wake gas, which samples the exterior halo"
+    "lambda_status": "fixed corpus-wide on the Cassini-compatible branch lambda_Cassini = 7.526e-66 (varphi_min = 6.88e-9 at rho_T = 20 g/cm3); historical lambda_ref = 7.526e-71 retained as reference only; the interior channel is not the operative one for the wake gas, which samples the exterior halo"
   },
   "transit_coherence": {
     "t_field_Rshear_over_c_yr": 295.31371038482496,
@@ -190,17 +194,17 @@
   },
   "residual_ledger": {
     "required_over_baryonic_halo": {
-      "1.0": 30.055555208077475,
-      "1.9353846153846155": 58.1690591565561
+      "1.0": 30.05555520807022,
+      "1.9353846153846155": 58.16905915654206
     },
     "required_over_envelope_halo": {
-      "1.0": 26.99079826429001,
-      "1.9353846153846155": 52.237575717656675
+      "1.0": 26.99079826422078,
+      "1.9353846153846155": 52.23757571752268
     },
     "required_over_halo_at_radius": {
       "100_pc": {
-        "1.0": 134.16533818808495,
-        "1.9353846153846155": 259.6615314470937
+        "1.0": 134.16533818808492,
+        "1.9353846153846155": 259.66153144709364
       },
       "500_pc": {
         "1.0": 646.4085006607623,
@@ -215,8 +219,139 @@
       "1.0": 2455.7972026973043,
       "1.9353846153846155": 4752.912124604937
     },
-    "halo_depth_over_point_newtonian_at_1kpc": 81.70859548910629,
+    "halo_depth_over_point_newtonian_at_1kpc": 81.70859548912601,
     "interpretation": "the canonical sourced halo of the baryonic mass alone supplies ~7.8e-8 of the required 2.35e-6 eta at its interior plateau and ~1.7e-9 at the 1 kpc tail; at the resolved 1 kpc scale the residual reproduces the disclosed alpha_RBH,eff ~ 2.5e3 eta (the tail is canonical there, so the point-Newtonian read is already correct), while evaluated against the halo's interior ceiling the open factor narrows to ~30-58. The residual is the same open response-depth normalization tracked corpus-wide; it is not an existence defect"
   },
-  "existence_verdict": "DEMONSTRATED as a matter-sourced configuration under the canonical action: the forced spherical BVP returns a localized, positive, monotonic profile in both sectors (saturating interior + flux-conserving shear halo). The self-sustained Q-ball reading is not required and is retired as ontology (retained only as morphology language). The configuration's extent is delivered by the canonical shear radius R_s = sqrt(GM/g_t); its depth normalization remains the disclosed corpus-open item alpha_RBH,eff. Open residuals: (i) depth normalization, (ii) non-spherical translating extension, (iii) uniqueness within the wider K(X) class."
+  "existence_verdict": "DEMONSTRATED as a matter-sourced configuration under the canonical action: the forced spherical BVP returns a localized, positive, monotonic profile in both sectors (saturating interior + flux-conserving shear halo). The self-sustained Q-ball reading is not required and is retired as ontology (retained only as morphology language). The configuration's extent is delivered by the canonical shear radius R_s = sqrt(GM/g_t); its depth normalization remains the disclosed corpus-open item alpha_RBH,eff. Open residuals: (i) depth normalization, (ii) non-spherical translating extension, (iii) uniqueness within the wider K(X) class.",
+  "gx_radial_outward_unscreening": {
+    "host_galaxy_M_star_msun": 7000000000.0,
+    "host_galaxy_sigma_km_s": 60.0,
+    "tip_deprojected_distance_kpc": 70.89,
+    "g_bar_core_1kpc_over_g_t": 2.869349921614639,
+    "g_bar_tip_71kpc_over_g_t": 0.0005710033455910864,
+    "baryonic_field_drop_factor_core_to_tip": 5025.10176826437,
+    "radial_profile": [
+      {
+        "r_kpc": 1.0,
+        "g_bar_m_s2": 9.757121575434382e-10,
+        "g_bar_over_g_t": 2.869349921614639,
+        "y_two_branch_gx": 0.17165763178598978,
+        "a_phi_gx_m_s2": 3.3497687653741035e-10,
+        "u0_ext_baryonic": 2.869349921614639,
+        "u0_ext_with_scalar_halo": 0.9850916246193687,
+        "regime": "screened/transition"
+      },
+      {
+        "r_kpc": 5.0,
+        "g_bar_m_s2": 3.902848630173754e-11,
+        "g_bar_over_g_t": 0.1147739968645856,
+        "y_two_branch_gx": 0.872888796458346,
+        "a_phi_gx_m_s2": 6.813505687102946e-11,
+        "u0_ext_baryonic": 0.1147739968645856,
+        "u0_ext_with_scalar_halo": 0.20036987197568423,
+        "regime": "intermediate"
+      },
+      {
+        "r_kpc": 10.0,
+        "g_bar_m_s2": 9.757121575434385e-12,
+        "g_bar_over_g_t": 0.0286934992161464,
+        "y_two_branch_gx": 1.7496055402977317,
+        "a_phi_gx_m_s2": 3.414222793147707e-11,
+        "u0_ext_baryonic": 0.0286934992161464,
+        "u0_ext_with_scalar_halo": 0.10040461039819673,
+        "regime": "intermediate"
+      },
+      {
+        "r_kpc": 20.0,
+        "g_bar_m_s2": 2.4392803938585962e-12,
+        "g_bar_over_g_t": 0.0071733748040366,
+        "y_two_branch_gx": 3.503070628144053,
+        "a_phi_gx_m_s2": 1.708994300306741e-11,
+        "u0_ext_baryonic": 0.0071733748040366,
+        "u0_ext_with_scalar_halo": 0.050257677161378425,
+        "regime": "deeply_unscreened_outer_halo"
+      },
+      {
+        "r_kpc": 40.0,
+        "g_bar_m_s2": 6.098200984646491e-13,
+        "g_bar_over_g_t": 0.00179334370100915,
+        "y_two_branch_gx": 7.010016799284665,
+        "a_phi_gx_m_s2": 8.549698269557237e-12,
+        "u0_ext_baryonic": 0.00179334370100915,
+        "u0_ext_with_scalar_halo": 0.025142738941930955,
+        "regime": "deeply_unscreened_outer_halo"
+      },
+      {
+        "r_kpc": 62.0,
+        "g_bar_m_s2": 2.538273042516749e-13,
+        "g_bar_over_g_t": 0.000746448991054797,
+        "y_two_branch_gx": 10.867661584200244,
+        "a_phi_gx_m_s2": 5.51701848687407e-12,
+        "u0_ext_baryonic": 0.000746448991054797,
+        "u0_ext_with_scalar_halo": 0.0162243100493025,
+        "regime": "deeply_unscreened_outer_halo"
+      },
+      {
+        "r_kpc": 70.89,
+        "g_bar_m_s2": 1.941676412815101e-13,
+        "g_bar_over_g_t": 0.0005710033455910864,
+        "y_two_branch_gx": 12.42614203299911,
+        "a_phi_gx_m_s2": 4.8255093775529315e-12,
+        "u0_ext_baryonic": 0.0005710033455910864,
+        "u0_ext_with_scalar_halo": 0.014190737347265031,
+        "regime": "deeply_unscreened_outer_halo"
+      }
+    ],
+    "physical_prediction": "Whereas a collisional ram-pressure bow shock (rho_CGM v^2) fades outward as circumgalactic density drops toward GX's virial edge (R_vir ~ 71-83 kpc), TEP Temporal Shear unscreens outward from g_bar/g_t = 2.85 inside GX's core (r = 1 kpc) to g_bar/g_t = 5.7e-4 at RBH-1's tip (r = 70.9 kpc), explaining why the leading tip is brightest and sharpest (>40x HST cutoff) at the outer halo edge."
+  },
+  "source_ontology_and_lensing_bounds": {
+    "theta_core_1kpc_arcsec": 0.12500897348308868,
+    "lensing_regimes": {
+      "keck_seeing_bound_107kms": {
+        "delta_v_km_s": 107.4,
+        "required_depth_ln_A": 6.417075680282517e-08,
+        "dynamical_equivalent_mass_msun": 1340924560.5578582,
+        "theta_E_half_weight_arcsec": 0.03728132892038748,
+        "theta_E_full_weight_arcsec": 0.05272376098250428,
+        "theta_core_1kpc_arcsec": 0.12500897348308868,
+        "theta_E_over_theta_core_half_weight": 0.29822922212404956,
+        "theta_E_over_theta_core_full_weight": 0.4217598106238093,
+        "interpretation": "point-mass-equivalent scale, not a scalar-lensing prediction; values approaching or exceeding theta_core mean compact mass-like realizations are lensing-constrained and cannot be declared sub-critical a priori"
+      },
+      "nirspec_distortion_corrected_150kms": {
+        "delta_v_km_s": 150.0,
+        "required_depth_ln_A": 1.2517313130603208e-07,
+        "dynamical_equivalent_mass_msun": 2615641991.038549,
+        "theta_E_half_weight_arcsec": 0.05206889514020598,
+        "theta_E_full_weight_arcsec": 0.07363653768506184,
+        "theta_core_1kpc_arcsec": 0.12500897348308868,
+        "theta_E_over_theta_core_half_weight": 0.41652125994979,
+        "theta_E_over_theta_core_full_weight": 0.5890500148377225,
+        "interpretation": "point-mass-equivalent scale, not a scalar-lensing prediction; values approaching or exceeding theta_core mean compact mass-like realizations are lensing-constrained and cannot be declared sub-critical a priori"
+      },
+      "nirspec_distortion_corrected_280kms": {
+        "delta_v_km_s": 280.0,
+        "required_depth_ln_A": 4.361588219730184e-07,
+        "dynamical_equivalent_mass_msun": 9114059204.329878,
+        "theta_E_half_weight_arcsec": 0.0971952709283845,
+        "theta_E_full_weight_arcsec": 0.13745487034544876,
+        "theta_core_1kpc_arcsec": 0.12500897348308868,
+        "theta_E_over_theta_core_half_weight": 0.7775063519062746,
+        "theta_E_over_theta_core_full_weight": 1.0995600276970818,
+        "interpretation": "point-mass-equivalent scale, not a scalar-lensing prediction; values approaching or exceeding theta_core mean compact mass-like realizations are lensing-constrained and cannot be declared sub-critical a priori"
+      },
+      "published_rest_entry_650kms": {
+        "delta_v_km_s": 650.0,
+        "required_depth_ln_A": 2.350473243413269e-06,
+        "dynamical_equivalent_mass_msun": 49115944053.946075,
+        "theta_E_half_weight_arcsec": 0.22563187894089257,
+        "theta_E_full_weight_arcsec": 0.31909166330193456,
+        "theta_core_1kpc_arcsec": 0.12500897348308868,
+        "theta_E_over_theta_core_half_weight": 1.8049254597824231,
+        "theta_E_over_theta_core_full_weight": 2.552550064296797,
+        "interpretation": "point-mass-equivalent scale, not a scalar-lensing prediction; values approaching or exceeding theta_core mean compact mass-like realizations are lensing-constrained and cannot be declared sub-critical a priori"
+      }
+    },
+    "conclusion": "The equivalent-mass audit is a scale comparison, not a lensing prediction. For the adopted 150-280 km/s distortion-corrected band, the half-weight point-mass Einstein radius is 0.052-0.097 arcsec and the full-weight value is 0.074-0.137 arcsec; at the full 650 km/s depth the values are 0.226-0.319 arcsec, comparable to or larger than the 0.125 arcsec angular scale of a 1 kpc core. Compact mass-like realizations of the deep potential are therefore lensing-constrained and cannot be declared sub-critical a priori. A smooth macroscopic temporal-field branch requires explicit ray-tracing of its solved profile; the operative point-source triggering channel does not depend on that branch."
+  }
 }

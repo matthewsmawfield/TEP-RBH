@@ -1,0 +1,255 @@
+{
+  "provenance": {
+    "dataset_doi": "10.17909/8d8q-r813",
+    "program_id": "JWST-GO-3149 (PI: Pieter van Dokkum)",
+    "files_audited": [
+      "jw03149-o001_t001_nirspec_g140m-f100lp_s3d.fits",
+      "jw03149-o001_t002_nirspec_g140m-f100lp_s3d.fits",
+      "jw03149-o001_t001_nirspec_g140m-f100lp_x1d.fits",
+      "jw03149-o001_t002_nirspec_g140m-f100lp_x1d.fits"
+    ]
+  },
+  "calibration_and_header_audit": {
+    "cal_ver": "3.0.0",
+    "sdp_ver": "2026_2a",
+    "crds_ver": "13.2.6",
+    "crds_ctx": "jwst_1584.pmap",
+    "date_obs": "2024-07-24",
+    "effexptm_s": 14005.336,
+    "pa_v3_deg": 249.26547607463556,
+    "cube_shape_nwave_ny_nx": [
+      1447,
+      53,
+      51
+    ],
+    "spaxel_scale_arcsec": 0.10000000149011605,
+    "wavelength_step_A": 6.36000011581927,
+    "pipeline_step_flags": {
+      "S_TRCMOD": "SKIPPED",
+      "S_CLNFNS": "SKIPPED",
+      "S_BPXSLF": "SKIPPED",
+      "S_BKDSUB": "SKIPPED",
+      "S_PXREPL": "SKIPPED",
+      "S_OUTLIR": "COMPLETE",
+      "S_IFUCUB": "COMPLETE",
+      "S_WCS": "COMPLETE"
+    }
+  },
+  "wcs_nod_geometry": {
+    "wakepos1_crval_deg": [
+      40.440513536,
+      -8.350359881500001
+    ],
+    "wakepos2_crval_deg": [
+      40.44026525900001,
+      -8.350523788
+    ],
+    "dra_arcsec": 0.8843216318212046,
+    "ddec_arcsec": 0.5900633999971205,
+    "nod_separation_arcsec": 1.0631084443851813,
+    "nod_position_angle_deg": 56.28680938534915,
+    "wake_axis_position_angle_deg": 146.28680938534916,
+    "pixel_offset_wakepos1_to_wakepos2": [
+      -8.843216186539017,
+      5.90063112945024
+    ],
+    "co_spatial_tip_knot_t001_pixel": [
+      26.0,
+      22.0
+    ],
+    "co_spatial_tip_knot_ra_dec_deg": [
+      40.44048546057298,
+      -8.350470992611783
+    ]
+  },
+  "x1d_noise_inflation_audit": {
+    "t001_x1d": {
+      "formal_median_sb_error_MJy_sr": 0.06265377133627067,
+      "empirical_channel_diff_mad_MJy_sr": 3.338848233966928,
+      "noise_inflation_ratio": 53.29045902196229
+    },
+    "t002_x1d": {
+      "formal_median_sb_error_MJy_sr": 0.06298104459297933,
+      "empirical_channel_diff_mad_MJy_sr": 3.2606925418383725,
+      "noise_inflation_ratio": 51.77260178694862
+    }
+  },
+  "oiii_5007_tip_audit": {
+    "observed_wavelength_A": 9833.439652,
+    "velocity_step_per_pixel_km_s": 193.8975714580147,
+    "stsci_009029_1p2_to_2p0_pix_shift_km_s": [
+      232.67708574961765,
+      387.7951429160294
+    ],
+    "s3d_formal_median_err_MJy_sr": 0.05685307830572128,
+    "s3d_empirical_median_mad_MJy_sr": 1.4106805706016718,
+    "s3d_noise_inflation_ratio_median": 22.863385726909243,
+    "s3d_noise_inflation_ratio_iqr": [
+      19.304296482719447,
+      26.780828619166833
+    ],
+    "tip_3x3_aperture_noise_MJy_sr_spax": 4.027338205350697,
+    "tip_3x3_peak_velocity_km_s": -93.27093499900586,
+    "tip_3x3_peak_flux_MJy_sr_spax": 17.75050822016783,
+    "tip_3x3_peak_snr": 4.407503744429662,
+    "tip_3x3_moment1_centroid_km_s": -35.692314479555996,
+    "tip_3x3_moment2_sigma_km_s": 215.08340408008175,
+    "tip_3x3_gaussian_fit": {
+      "v0_km_s": -74.30524825442087,
+      "v0_err_km_s": 551.1060619665617,
+      "sigma_obs_km_s": 63.11992412457259,
+      "sigma_obs_err_km_s": 219.82977336965078,
+      "lsf_sigma_km_s": 127.0,
+      "sigma_deconvolved_intrinsic_km_s": 0.0
+    },
+    "tip_3x5_spaxel_centroid_mean_km_s": -153.59730166133212,
+    "tip_3x5_spaxel_centroid_std_km_s": 98.15498495937666,
+    "tip_3x5_spaxel_centroid_min_max_km_s": [
+      -359.20259995591783,
+      6.911028741833541
+    ],
+    "tip_3x5_spaxel_centroid_span_km_s": 366.1136286977514,
+    "max_single_spaxel_shift_int_vs_subpixel_nod_km_s": 70.58072182639512,
+    "spectrum_velocities_km_s": [
+      -868.86,
+      -674.96,
+      -481.07,
+      -287.17,
+      -93.27,
+      100.63,
+      294.52,
+      488.42,
+      682.32,
+      876.22
+    ],
+    "spectrum_flux_int_nod_MJy_sr_spax": [
+      -0.434,
+      1.926,
+      2.442,
+      -0.191,
+      17.751,
+      0.192,
+      6.31,
+      1.866,
+      3.723,
+      2.341
+    ],
+    "spectrum_flux_subpix_nod_MJy_sr_spax": [
+      -1.0,
+      1.458,
+      2.717,
+      0.062,
+      17.481,
+      0.393,
+      6.182,
+      2.597,
+      3.702,
+      2.505
+    ]
+  },
+  "halpha_6563_tip_audit": {
+    "observed_wavelength_A": 12889.376516,
+    "velocity_step_per_pixel_km_s": 147.92647768764618,
+    "stsci_009029_1p2_to_2p0_pix_shift_km_s": [
+      177.5117732251754,
+      295.85295537529237
+    ],
+    "s3d_formal_median_err_MJy_sr": 0.043108836747705936,
+    "s3d_empirical_median_mad_MJy_sr": 1.0955022346243668,
+    "s3d_noise_inflation_ratio_median": 22.622095863789156,
+    "s3d_noise_inflation_ratio_iqr": [
+      19.904182020304585,
+      26.17999156709157
+    ],
+    "tip_3x3_aperture_noise_MJy_sr_spax": 3.793388653459819,
+    "tip_3x3_peak_velocity_km_s": -144.11601762330125,
+    "tip_3x3_peak_flux_MJy_sr_spax": 14.345003680326045,
+    "tip_3x3_peak_snr": 3.7815802678806616,
+    "tip_3x3_moment1_centroid_km_s": -82.4822461787359,
+    "tip_3x3_moment2_sigma_km_s": 198.99413547275213,
+    "tip_3x3_gaussian_fit": {
+      "v0_km_s": -150.99987671201603,
+      "v0_err_km_s": 45.855110955325884,
+      "sigma_obs_km_s": 170.75837993256337,
+      "sigma_obs_err_km_s": 46.86971768237426,
+      "lsf_sigma_km_s": 116.0,
+      "sigma_deconvolved_intrinsic_km_s": 125.30931456676979
+    },
+    "tip_3x5_spaxel_centroid_mean_km_s": -154.7080136617722,
+    "tip_3x5_spaxel_centroid_std_km_s": 67.11915682615587,
+    "tip_3x5_spaxel_centroid_min_max_km_s": [
+      -273.883833557392,
+      -46.23561531726537
+    ],
+    "tip_3x5_spaxel_centroid_span_km_s": 227.64821824012662,
+    "max_single_spaxel_shift_int_vs_subpixel_nod_km_s": 27.650263610740637,
+    "spectrum_velocities_km_s": [
+      -883.75,
+      -735.82,
+      -587.9,
+      -439.97,
+      -292.04,
+      -144.12,
+      3.81,
+      151.74,
+      299.66,
+      447.59,
+      595.52,
+      743.44,
+      891.37
+    ],
+    "spectrum_flux_int_nod_MJy_sr_spax": [
+      -1.758,
+      -5.344,
+      -4.077,
+      1.06,
+      10.957,
+      14.345,
+      7.91,
+      3.484,
+      5.392,
+      0.037,
+      -2.908,
+      0.438,
+      0.147
+    ],
+    "spectrum_flux_subpix_nod_MJy_sr_spax": [
+      -1.611,
+      -5.19,
+      -3.724,
+      1.398,
+      11.173,
+      14.124,
+      8.218,
+      3.323,
+      5.501,
+      -0.057,
+      -3.284,
+      0.175,
+      0.225
+    ]
+  },
+  "distortion_corrected_span_budget": {
+    "method": "quadrature subtraction of the minimum documented JWST-STScI-009029 across-slice shift from each measured across-spaxel centroid span; this is a conservative indicative envelope pending corrective re-reduction",
+    "oiii_exact_residual_span_km_s": 282.66687617281946,
+    "halpha_exact_residual_span_km_s": 142.5246702657411,
+    "adopted_rounded_indicative_band_km_s": [
+      150.0,
+      280.0
+    ],
+    "not_a_confidence_interval": true
+  },
+  "key_findings": {
+    "skipped_pipeline_mitigations": [
+      "S_TRCMOD (Build 12.3 Adaptive Trace Model for slice-distortion correction)",
+      "S_CLNFNS (1/f flicker noise removal / NSClean)",
+      "S_BPXSLF (Bad-pixel self-calibration)",
+      "S_BKDSUB (Nod background subtraction)",
+      "S_PXREPL (Bad-pixel replacement)"
+    ],
+    "s3d_empirical_over_formal_err_ratio": 22.863385726909243,
+    "x1d_empirical_over_formal_err_ratio": 53.29045902196229,
+    "oiii_tip_single_channel_concentration": "At the co-spatial tip knot (RA=40.440485, Dec=-8.350471), [O III]5007 peaks in a single 6.36 A (193.9 km/s) channel at v = -93.3 km/s (SNR = 4.45) with adjacent channels at SNR = -0.04 and +0.05, confirming a spectrally unresolved narrow line consistent with the Keck/LRIS sigma = 31 +/- 4 km/s measurement.",
+    "halpha_deconvolved_width_and_span": "Co-spatial H-alpha peaks at v0 = -151.0 +/- 45.9 km/s with deconvolved width sigma_int = 125.3 km/s and an across-spaxel centroid span across the 0.3\"x0.5\" tip of 227.6 km/s (std = 67.1 km/s) -- 3x smaller than the claimed 650 km/s jump and comparable to the 177-388 km/s JWST-STScI-009029 across-slice distortion shift."
+  }
+}

@@ -1,19 +1,47 @@
 {
+  "role": "isolated_control_and_normalization_audit",
+  "canonical_closure_reference": "results/step_07_efe_jeans.json",
+  "validation_controls": {
+    "unit_response_y_eq_1_additive": 3.0,
+    "unit_response_bare_coupling_expected": 3.0,
+    "unit_response_additive_matches_bare_limit": true,
+    "unit_response_noncanonical_quadrature": 2.23606797749979,
+    "deep_tail_asymptotic_y_sqrt_4gN_over_a0": 0.9999992894826121,
+    "deep_tail_asymptotic_formula": "y_tb -> sqrt(a_0 / (4 g_N)) as g_N -> 0"
+  },
   "ambient": {
     "T_K": 10000.0,
     "n_cm3": 0.001,
     "c_s_kms": 15.14250125831614,
-    "M_J_Newtonian_Msun": 1296072871.911541,
-    "lambda_J_kpc": 46.436622565990135,
+    "M_J_Newtonian_shorthand_Msun": 1296072871.911541,
+    "lambda_J_shorthand_kpc": 46.436622565990135,
     "M_J_tilde_bare_Msun": 249429340.4958332,
     "lambda_J_tilde_kpc": 26.810196538731457,
-    "two_branch_selected_action": {
+    "isolated_fixed_scale_control_0p5kpc": {
+      "label": "fixed_scale_instability_control_not_self_consistent_jeans_mass",
       "R_clump_kpc": 0.5,
       "y_two_branch": 64.48045450407476,
-      "G_eff_over_G": 128.96478609375592,
-      "M_J_two_branch_Msun": 884958.0971386911,
-      "lambda_J_two_branch_kpc": 4.089074790261071,
-      "rho_crit_reduction_factor": 2144931.4960023384
+      "G_eff_over_G_additive": 129.9609090081495,
+      "G_eff_over_G_coupled_gradient": 129.46966039973526,
+      "G_eff_over_G_noncanonical_quadrature_comparator": 128.96478609375592,
+      "M_J_additive_Msun": 874803.0932014527,
+      "lambda_J_additive_kpc": 4.073373698757932
+    },
+    "isolated_self_consistent_additive_shorthand_NJ1": {
+      "y_two_branch": 25.375484506939262,
+      "G_eff_over_G": 51.750969013878525,
+      "lambda_J_kpc": 6.455750814158835,
+      "R_clump_kpc": 3.2278754070794173,
+      "M_J_Msun": 3481382.09384027,
+      "relative_root_residual": 4.934849200263404e-16
+    },
+    "isolated_self_consistent_additive_dispersion_NJ_sqrt_pi": {
+      "y_two_branch": 17.375571892299103,
+      "G_eff_over_G": 35.751143784598206,
+      "lambda_J_kpc": 13.766893975841807,
+      "R_clump_kpc": 6.8834469879209035,
+      "M_J_Msun": 33761312.23619455,
+      "relative_root_residual": 1.5427424078980753e-16
     }
   },
   "bare_coupling": {
@@ -27,61 +55,198 @@
     "core_transit_days": 1.1574074074074074,
     "wake_transit_Myr": 0.9778943899409335,
     "free_fall_Myr_at_n_0p1_cm3": 299.8851505470236,
-    "free_fall_two_branch_Myr_at_n_0p1_cm3": 83.40500548962382,
+    "free_fall_additive_fixed_0p5kpc_Myr_at_n_0p1_cm3": 80.46702555336454,
+    "free_fall_self_consistent_additive_Myr_at_n_0p1_cm3": 85.96277031640027,
     "wake_to_free_fall_ratio": 0.0032608963403394473,
-    "interpretation": "Under the selected two-branch action (P_,X = k sqrt(xi) + 2 xi, k = 16.03), G_eff/G reaches 129x in the ambient CGM (n = 1e-3 cm^-3) and 12.9x at n = 0.1 cm^-3, reducing the Jeans mass across n = 1e-3 to 10 cm^-3 into the narrow band 0.89e6 - 6.25e6 M_sun (matching the observed RBH-1 wake clumps with zero free parameters) and cutting the n = 0.1 cm^-3 free-fall time to 83 Myr."
+    "interpretation": "Isolated-clump additive control (G_eff/G = 1 + 2 y_tb, reducing exactly to 3.0 at y = 1; low-gradient asymptote y_tb -> sqrt(a_0 / (4 g_N))): solving R = lambda_J/2 self-consistently across n = 1e-3 to 100 cm^-3 yields a nearly density-independent predicted fragmentation band of 1.17e+06-3.48e+06 M_sun (shorthand N_J = 1) or 8.48e+06-3.38e+07 M_sun (standard dispersion convention N_J = sqrt(pi)), and cuts the n = 0.1 cm^-3 isolated free-fall time to 86.0 Myr. Because GX's external gravitational field dominates clump self-gravity throughout the outer halo, this isolated solve is archived strictly as an algebraic/scale control; the canonical embedded-environment closure is the EFE-truncated profile in results/step_07_efe_jeans.json (G_eff/G = 1.69 -> 25.86 from 2 to 70.9 kpc)."
+  },
+  "embedded_efe_canonical_reference": {
+    "source": "results/step_07_efe_jeans.json",
+    "r_core_kpc": 2,
+    "coupling_core": 1.6938111105394191,
+    "r_tip_kpc": 70.9,
+    "coupling_tip": 25.856352709234045,
+    "filament_n_cm3": 1.0,
+    "filament_M_J_Newtonian_Msun": 89649486.32015581,
+    "filament_M_J_tip_Msun": 681862.6631430855,
+    "status": "canonical_embedded_environment_closure"
   },
   "compressed_density_table": [
     {
       "n_cm3": 0.001,
       "M_J_Msun": 1296072871.911541,
       "M_J_tilde_Msun": 249429340.4958332,
-      "y_two_branch": 64.48045450407476,
-      "G_eff_over_G_two_branch": 128.96478609375592,
-      "M_J_two_branch_Msun": 884958.0971386911,
-      "lambda_J_two_branch_kpc": 4.089074790261071,
-      "rho_crit_reduction_two_branch": 2144931.4960023384
+      "y_two_branch_fixed_0p5kpc": 64.48045450407476,
+      "G_eff_over_G_additive_fixed_0p5kpc": 129.9609090081495,
+      "G_eff_over_G_coupled_fixed_0p5kpc": 129.46966039973526,
+      "G_eff_over_G_noncanonical_quadrature_comparator": 128.96478609375592,
+      "M_J_additive_fixed_0p5kpc_Msun": 874803.0932014527,
+      "lambda_J_additive_fixed_0p5kpc_kpc": 4.073373698757932,
+      "self_consistent_additive_shorthand_NJ1": {
+        "y_two_branch": 25.375484506939262,
+        "G_eff_over_G": 51.750969013878525,
+        "lambda_J_kpc": 6.455750814158835,
+        "R_clump_kpc": 3.2278754070794173,
+        "M_J_Msun": 3481382.09384027,
+        "relative_root_residual": 4.934849200263404e-16
+      },
+      "self_consistent_additive_dispersion_NJ_sqrt_pi": {
+        "y_two_branch": 17.375571892299103,
+        "G_eff_over_G": 35.751143784598206,
+        "lambda_J_kpc": 13.766893975841807,
+        "R_clump_kpc": 6.8834469879209035,
+        "M_J_Msun": 33761312.23619455,
+        "relative_root_residual": 1.5427424078980753e-16
+      },
+      "self_consistent_coupled_gradient_shorthand_NJ1": {
+        "y_two_branch": 25.295432291780532,
+        "G_eff_over_G": 51.10111529527566,
+        "lambda_J_kpc": 6.496670076735374,
+        "R_clump_kpc": 3.248335038367687,
+        "M_J_Msun": 3548001.969654454,
+        "relative_root_residual": 0.0
+      }
     },
     {
       "n_cm3": 0.1,
       "M_J_Msun": 129607287.19115405,
       "M_J_tilde_Msun": 24942934.04958331,
-      "y_two_branch": 6.444548748179206,
-      "G_eff_over_G_two_branch": 12.927831769892144,
-      "M_J_two_branch_Msun": 2788308.884289558,
-      "lambda_J_two_branch_kpc": 1.2915100174087084,
-      "rho_crit_reduction_two_branch": 2160.6134533489235
+      "y_two_branch_fixed_0p5kpc": 6.444548748179206,
+      "G_eff_over_G_additive_fixed_0p5kpc": 13.889097496358412,
+      "G_eff_over_G_coupled_fixed_0p5kpc": 13.40655775318231,
+      "G_eff_over_G_noncanonical_quadrature_comparator": 12.927831769892144,
+      "M_J_additive_fixed_0p5kpc_Msun": 2503908.074938886,
+      "lambda_J_additive_fixed_0p5kpc_kpc": 1.2460159790551384,
+      "self_consistent_additive_shorthand_NJ1": {
+        "y_two_branch": 5.584979519405788,
+        "G_eff_over_G": 12.169959038811577,
+        "lambda_J_kpc": 1.3312555872821372,
+        "R_clump_kpc": 0.6656277936410686,
+        "M_J_Msun": 3052781.6726559526,
+        "relative_root_residual": 0.0
+      },
+      "self_consistent_additive_dispersion_NJ_sqrt_pi": {
+        "y_two_branch": 3.85793311753867,
+        "G_eff_over_G": 8.715866235077339,
+        "lambda_J_kpc": 2.788211152097983,
+        "R_clump_kpc": 1.3941055760489915,
+        "M_J_Msun": 28047127.900084402,
+        "relative_root_residual": 0.0
+      },
+      "self_consistent_coupled_gradient_shorthand_NJ1": {
+        "y_two_branch": 5.511444030037458,
+        "G_eff_over_G": 11.541983941168164,
+        "lambda_J_kpc": 1.3669913577047699,
+        "R_clump_kpc": 0.6834956788523849,
+        "M_J_Msun": 3305283.54790436,
+        "relative_root_residual": 1.942109129097604e-16
+      }
     },
     {
       "n_cm3": 1.0,
       "M_J_Msun": 40985422.88796139,
       "M_J_tilde_Msun": 7887648.312405052,
-      "y_two_branch": 2.0353008389865312,
-      "G_eff_over_G_two_branch": 4.191634289953873,
-      "M_J_two_branch_Msun": 4775890.312038265,
-      "lambda_J_two_branch_kpc": 0.7172473177578608,
-      "rho_crit_reduction_two_branch": 73.64616785120153
+      "y_two_branch_fixed_0p5kpc": 2.0353008389865312,
+      "G_eff_over_G_additive_fixed_0p5kpc": 5.0706016779730625,
+      "G_eff_over_G_coupled_fixed_0p5kpc": 4.6088834619179755,
+      "G_eff_over_G_noncanonical_quadrature_comparator": 4.191634289953873,
+      "M_J_additive_fixed_0p5kpc_Msun": 3589551.402206767,
+      "lambda_J_additive_fixed_0p5kpc_kpc": 0.6521250411776521,
+      "self_consistent_additive_shorthand_NJ1": {
+        "y_two_branch": 2.6651835805476045,
+        "G_eff_over_G": 6.330367161095209,
+        "lambda_J_kpc": 0.583702497937716,
+        "R_clump_kpc": 0.291851248968858,
+        "M_J_Msun": 2573274.2299210075,
+        "relative_root_residual": 4.4232089608147754e-14
+      },
+      "self_consistent_additive_dispersion_NJ_sqrt_pi": {
+        "y_two_branch": 1.8588419058959598,
+        "G_eff_over_G": 4.71768381179192,
+        "lambda_J_kpc": 1.1984406265646834,
+        "R_clump_kpc": 0.5992203132823417,
+        "M_J_Msun": 22272090.576315634,
+        "relative_root_residual": 4.430501330393062e-16
+      },
+      "self_consistent_coupled_gradient_shorthand_NJ1": {
+        "y_two_branch": 2.5996258151516702,
+        "G_eff_over_G": 5.730957057685389,
+        "lambda_J_kpc": 0.6134687216011523,
+        "R_clump_kpc": 0.30673436080057614,
+        "M_J_Msun": 2987367.755501711,
+        "relative_root_residual": 0.0
+      }
     },
     {
       "n_cm3": 10.0,
       "M_J_Msun": 12960728.719115404,
       "M_J_tilde_Msun": 2494293.4049583306,
-      "y_two_branch": 0.6410093913543304,
-      "G_eff_over_G_two_branch": 1.62590656534064,
-      "M_J_two_branch_Msun": 6251526.024052313,
-      "lambda_J_two_branch_kpc": 0.3641772672590958,
-      "rho_crit_reduction_two_branch": 4.298201329623947
+      "y_two_branch_fixed_0p5kpc": 0.6410093913543304,
+      "G_eff_over_G_additive_fixed_0p5kpc": 2.282018782708661,
+      "G_eff_over_G_coupled_fixed_0p5kpc": 1.8832181065769433,
+      "G_eff_over_G_noncanonical_quadrature_comparator": 1.62590656534064,
+      "M_J_additive_fixed_0p5kpc_Msun": 3759677.544737777,
+      "lambda_J_additive_fixed_0p5kpc_kpc": 0.3073979859635819,
+      "self_consistent_additive_shorthand_NJ1": {
+        "y_two_branch": 1.2994318567227114,
+        "G_eff_over_G": 3.598863713445423,
+        "lambda_J_kpc": 0.2448067010547987,
+        "R_clump_kpc": 0.12240335052739935,
+        "M_J_Msun": 1898372.000332089,
+        "relative_root_residual": 2.033374482620133e-15
+      },
+      "self_consistent_additive_dispersion_NJ_sqrt_pi": {
+        "y_two_branch": 0.9185820668180938,
+        "G_eff_over_G": 2.837164133636188,
+        "lambda_J_kpc": 0.4886959136756936,
+        "R_clump_kpc": 0.2443479568378468,
+        "M_J_Msun": 15101759.092723535,
+        "relative_root_residual": 1.3581279896672928e-15
+      },
+      "self_consistent_coupled_gradient_shorthand_NJ1": {
+        "y_two_branch": 1.2466743943670122,
+        "G_eff_over_G": 3.0505611170670015,
+        "lambda_J_kpc": 0.26589865257992856,
+        "R_clump_kpc": 0.13294932628996428,
+        "M_J_Msun": 2432539.073150683,
+        "relative_root_residual": 3.0078094371402415e-14
+      }
     },
     {
       "n_cm3": 100.0,
       "M_J_Msun": 4098542.2887961394,
       "M_J_tilde_Msun": 788764.8312405053,
-      "y_two_branch": 0.20020079952623818,
-      "G_eff_over_G_two_branch": 1.0771821761075422,
-      "M_J_two_branch_Msun": 3666027.197354703,
-      "lambda_J_two_branch_kpc": 0.14148683957113348,
-      "rho_crit_reduction_two_branch": 1.2498775742876436
+      "y_two_branch_fixed_0p5kpc": 0.20020079952623818,
+      "G_eff_over_G_additive_fixed_0p5kpc": 1.4004015990524763,
+      "G_eff_over_G_coupled_fixed_0p5kpc": 1.1452357964622162,
+      "G_eff_over_G_noncanonical_quadrature_comparator": 1.0771821761075422,
+      "M_J_additive_fixed_0p5kpc_Msun": 2473150.374610012,
+      "lambda_J_additive_fixed_0p5kpc_kpc": 0.12408929753954491,
+      "self_consistent_additive_shorthand_NJ1": {
+        "y_two_branch": 0.6516960603216847,
+        "G_eff_over_G": 2.3033921206433696,
+        "lambda_J_kpc": 0.09676583829801005,
+        "R_clump_kpc": 0.04838291914900503,
+        "M_J_Msun": 1172404.846798415,
+        "relative_root_residual": 0.0
+      },
+      "self_consistent_additive_dispersion_NJ_sqrt_pi": {
+        "y_two_branch": 0.467591788928754,
+        "G_eff_over_G": 1.935183577857508,
+        "lambda_J_kpc": 0.18711984677082547,
+        "R_clump_kpc": 0.09355992338541273,
+        "M_J_Msun": 8477562.000765856,
+        "relative_root_residual": 0.0
+      },
+      "self_consistent_coupled_gradient_shorthand_NJ1": {
+        "y_two_branch": 0.6155551974451766,
+        "G_eff_over_G": 1.835874518729943,
+        "lambda_J_kpc": 0.1083888241156673,
+        "R_clump_kpc": 0.05419441205783365,
+        "M_J_Msun": 1647649.87389822,
+        "relative_root_residual": 0.0
+      }
     }
   ],
-  "contingency": "Closed on the selected two-branch kinetic action P_,X = k sqrt(xi) + 2 xi (k = 16.03, zero free parameters): low-gradient amplification y_tb ~ sqrt(a_0 / 2 g_N) places M_J in the 0.89e6 - 6.25e6 M_sun clump regime across all wake densities n = 1e-3 to 10 cm^-3 without free transfer parameters."
+  "observational_provenance_note": "No measured individual clump-mass spectrum exists in the public RBH-1 catalog; van Dokkum et al. (2023, 2025) constrain knot sizes (<= 1 kpc) and total wake stellar mass (~2-3e8 M_sun). Fragmentation masses reported here are theoretical scale predictions, not direct matches to measured individual clump masses."
 }

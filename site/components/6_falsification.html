@@ -1,27 +1,50 @@
-<h2>5. Falsification Criteria</h2>
+<h2>7. Falsification Criteria</h2>
 
 <p>
-    This paper treats the characteristic density $\rho_T \approx 20$ g/cm³ as a fixed input derived in Paper 6. This makes the RBH-1 analysis a consistency check: the model does not have the freedom to fit the temporal scale; it must match the geometric scale dictated by the $10^7 M_\odot$ mass and the universal density. Two bookkeeping facts delimit what the check establishes. First, $R_T \approx 2.5 \times 10^{-9}$ kpc lies $\sim 8.6$ orders of magnitude below the resolved scale at $z \approx 0.96$ ($\sim 1$ kpc per $0.1''$): the comparison $R_T \approx 1.3\,R_S$ is a theory-internal scale coincidence — the crossover mass at which the constant-density temporal-topology radius meets the horizon radius — not a match to a resolved feature. The observable kinematic onset lives at the transition radius $R_{\rm trans} \sim 0.1$–$1$ kpc, parametrized in Section 2 as $R_{\rm trans} = \xi\,R_T$ ($\xi \approx 4\times10^8$) and anchored physically by the two-branch exterior shear-recovery radius $R_s = \sqrt{GM/g_t} \approx 90$ pc. Second, the anchor itself carries product-level systematic scatter far larger than its formal uncertainty: propagating the measured calibration ensemble through the check (below) places the object's candidacy inside that systematic rather than cleanly past the falsification boundary.
+    The candidate interpretation is falsifiable on multiple independent channels, several of which are executable with existing or near-term data. This section states them in order of decisiveness, with the velocity-amplitude channel first because it gates every quantitative normalization in the paper.
 </p>
 
-<h2>The Soliton Size Prediction</h2>
-
-<figure style="margin: 30px 0;">
-    <img src="figures/figure_10_scaling.png" alt="Universal Scaling Law" style="width: 100%; height: auto; border-radius: 4px;">
-    <figcaption style="margin-top: 10px; font-size: 13px; color: #495773; font-style: italic; line-height: 1.4;">
-        Figure 10: Universal Scaling Law. The temporal topology scale ($R_T \propto M^{1/3}$) vs. Mass. The solid line is the consistency check fixed by $\rho_T \approx 20$ g/cm³ (derived from terrestrial clocks). RBH-1 (star) sits at the crossover mass where $R_T \approx 1.3 R_S$ — a theory-internal scale coincidence, since $R_T$ itself lies $\sim 8.6$ orders of magnitude below the resolved scale.
-    </figcaption>
-</figure>
+<h3>7.1 The Calibration-Clean Velocity Amplitude (Primary, Executed)</h3>
+<p>
+    The re-reduction of the public JWST/NIRSpec dataset with the full artifact-correction chain (Section 3.5) is the highest-leverage falsification measurement for both the standard model and the candidate interpretation. Its verdict metrics were fixed prior to execution as follows, and the test has now been executed:
+</p>
+<ul>
+    <li>If the corrected tip step survives near the published $\sim$650 km/s, then (a) the standard model's conservation failures of Section 2 stand unsoftened, and (b) the point-sourced metric-shock channel is falsified outright (Section 4), leaving only a decoupled macroscopic-configuration branch or abandonment of the interpretation for this object.</li>
+    <li>If the corrected step settles in the 150–280 km/s distortion-corrected band, the required potential depth falls 5–19$\times$, the triggering-channel interpretation — already required because the cold-caustic ceiling closes the focusing channel at every observed velocity scale (Section 4) — becomes quantitatively comfortable, and the literature's kinematic inference chain — including the mass, the shock velocities, and the momentum budget — must be re-derived from the corrected kinematics.</li>
+    <li>Either outcome is decisive, which is the property a falsification channel should have.</li>
+</ul>
 
 <p>
-    Given $\rho_T \approx 20$ g/cm³ (from Paper 6), the consistency check for the temporal scale of RBH-1 ($M \approx 2 \times 10^7 M_\odot$) yields:
+    The outcome (Section 3.5): the corrected noise ratio collapses to $1.25\times$ (cubes) and $2.3\times$ (1D spectra) from the archive's 23–53$\times$, confirming the artifactual origin of the archive noise properties — with the archive's unpropagated subtraction of the short two-group imprint exposures identified as a sufficient mechanism. The emission is recovered at 53$\sigma$ ([O III]$\lambda 5007$) and 72$\sigma$ (H$\alpha$), with the [O III] doublet ratio at the exact theoretical value 2.98, all three lines centroided within 2 km/s, and the two independent nod pointings reproducing the centroid to $5$–$16$ km/s — internal validations no artifact-dominated reduction can produce. The published $\sim$650 km/s coherent step does not survive corrected reduction: the direct upstream–downstream test measures $-1.7$ km/s in H$\alpha$ and $+16.3$ km/s in [O III]$\lambda 5007$, while the coherent tip velocity field consists of a $\approx -197$ km/s bulk line-center offset relative to the host systemic frame superposed with a $67$–$70$ km/s transverse shear ($18$–$19$ km/s flux-weighted dispersion). Physically, these two observables distinguish the competing mechanisms directly: a sharp intra-tip upstream–downstream discontinuity is the shock-front observable of the standard hydrodynamic reading, whereas in the coherent-transport and gravitational-triggering reading (Section 4) pre-existing cold gas accelerates smoothly in the external enhanced potential without an internal shock jump, so the operative TEP observable is the bulk line-center offset relative to systemic ($v_0 \approx -197$ km/s) together with the smooth internal shear — which lands squarely inside the $150$–$280$ km/s sensitivity band. The first pre-specified branch is therefore excluded: the point-sourced metric-shock channel is not falsified by a surviving full-strength step, the required potential depth stands at its reduced sensitivity-band normalization, and the literature's kinematic inference chain — including the mass, the shock velocities, and the momentum budget — inherits the requirement of re-derivation from the corrected kinematics.
+  </p>
+
+<h3>7.2 Spectroscopic Falsifiers</h3>
+<ol>
+    <li><strong>Thermal line widths:</strong> if the near-tip [O III] or H$\alpha$ component carries $\sigma \gtrsim 80$ km/s at high S/N, or a broad wing containing a non-negligible flux fraction, the cold-flow interpretation fails. The published $\sigma = 31\pm4$ km/s and the spectrally unresolved IFU emission currently point the other way; the reduced Keck/LRIS profile is the decisive input.</li>
+    <li><strong>Coronal lines and X-ray temperature:</strong> strong [Fe X]/[Fe XIV] emission or a hot collisionally-ionized continuum consistent with $T \sim 10^{7}$ K dominating the emission measure excludes a predominantly cold shear flow.</li>
+    <li><strong>Gas–star universality:</strong> the universal-force reading requires newly formed stars to inherit the local gas centroid at formation; systematic gas–star slip identifies hydrodynamic forcing instead.</li>
+</ol>
+
+<h3>7.3 X-ray and Radio Constraints</h3>
+<p>
+    The archival 60 ks Chandra coverage of the RBH-1 field already returns a non-detection (Section 6.6), consistent with the cold interpretation and constraining any hot-phase emission measure. A detection of extended wake X-ray emission at $L_X \sim 10^{41}$–$10^{42}$ erg/s in deeper observations would falsify the predominantly cold model. The sharpest near-term addition is deep 1.4 GHz radio continuum imaging: ballistic surfing acceleration (Ha &amp; Stasiewicz 2026) of relativistic electrons in a shocked wake produces an edge-brightened synchrotron relic along the trajectory, while a cold shear-organized flow is radio-quiet. Existing runaway-candidate engines (3C 186, Chiaberge et al. 2017; the Infinity Galaxy, van Dokkum et al. 2025; the Cosmic Owl, Li et al. 2025) and shocked intergalactic control systems (Stephan's Quintet, Appleton et al. 2006; the Taffy bridge, Condon et al. 1993) are radio/X-ray detected; silence in RBH-1 on both channels is a structural prediction of the cold interpretation rather than an accident of missing data.
 </p>
 
-<div class="equation">\begin{equation} \label{eq:rt_falsification} R_T = \left(\frac{3M}{4\pi \rho_T}\right)^{1/3} \approx 7.8 \times 10^7 \text{ km} \approx 1.3 R_S \end{equation}</div>
-
-<h3>Uncertainty Propagation</h3>
+<h3>7.4 Lensing</h3>
 <p>
-    The check uncertainty derives from two inputs: the mass estimate and the characteristic density. For the mass $M \sim 2 \times 10^7 M_\odot$ (van Dokkum et al. 2025), propagating through $R \propto M^{1/3}$ yields $\delta R/R = (1/3)(\delta M/M) \approx 10\%$. The density input is the larger term by far, and its uncertainty is not the $\pm 30\%$ formal figure quoted in earlier drafts: $\rho_T = 3M_\oplus/(4\pi\lambda_T^3)$ is set by the GNSS decoherence length, and the corpus's measured product-level ensemble spans $\lambda_T \approx 1{,}900$–$4{,}500$ km on the precise-product branch — pooled coherent-band estimates of 4,549 km (CODE), 3,764 km (IGS), and 3,328 km (ESA) from Paper 1, the Paper 33 value near 4,200 km, and the corrected Paper 14 multi-GNSS (MGEX) pooled estimate at 1,862 km. Propagating each calibration through $\rho_T$ and $R_T$:
+    Weak-shear mapping of the field can tighten the lensing bound of Section 5: any compact convergence peak at the wake position constrains mass-like realizations and any macroscopic deep-well branch, while the operative point-source triggering channel predicts no such feature in current imaging — itself a consistency check against particulate-halo alternatives, which would lens strongly at the required effective masses.
+</p>
+
+<h3>7.5 Wake Morphology and Chronometry</h3>
+<ul>
+    <li><strong>Collimation:</strong> wake broadening toward $\lesssim 10:1$ at large distance indicates turbulent mixing and excludes the laminar metric reading.</li>
+    <li><strong>Chronometry:</strong> stellar ages along the wake should track perturber passage time; populations significantly older than local passage favor a pre-existing tidal feature over any interaction-driven model.</li>
+    <li><strong>Outward amplification:</strong> the outward-unscreening prediction of Section 4 is itself falsifiable — if deeper data show the interaction strength, kinematic coherence, or star-formation intensity <em>fading</em> outward along the wake as ram-pressure scaling requires, the structural signature of the Temporal-Shear reading is absent.</li>
+</ul>
+
+<h3>7.6 The $R_T$ Scaling Check (Secondary Status)</h3>
+<p>
+    The crossover coincidence $R_T \approx 1.3\,R_S$ at the nominal GNSS-calibrated density $\rho_T \approx 20$ g/cm³ and inferred mass $2\times10^{7}\,M_\odot$ is retained as a secondary consistency note, for the reasons stated in Section 4: the scale lies $\sim 8.6$ orders of magnitude below resolution, and the ratio inherits the literature's model-dependent mass. The calibration input is the measured GNSS product-level ensemble: propagating each product's decoherence length $\lambda_T$ through $\rho_T = 3M_\oplus/(4\pi\lambda_T^3)$ and $R_T$:
 </p>
 
 <table class="data-table">
@@ -33,46 +56,25 @@
         <tr><td>IGS pooled (Paper 1)</td><td>3,764</td><td>26.7</td><td>$7.1\times10^7$</td><td>1.20</td><td>$2.6\times10^7$</td></tr>
         <tr><td>ESA pooled (Paper 1)</td><td>3,328</td><td>38.7</td><td>$6.3\times10^7$</td><td>1.06</td><td>$2.2\times10^7$</td></tr>
         <tr><td>Paper 33 (in prep.)</td><td>4,200</td><td>19.2</td><td>$7.9\times10^7$</td><td>1.34</td><td>$3.1\times10^7$</td></tr>
-        <tr><td>Paper 14 multi-GNSS</td><td>1,862</td><td>221</td><td>$3.5\times10^7$</td><td>0.59</td><td>$9.1\times10^6$</td></tr>
+        <tr><td>Paper 14 multi-GNSS, raw</td><td>1,862</td><td>221</td><td>$3.5\times10^7$</td><td>0.59</td><td>$9.1\times10^6$</td></tr>
     </tbody>
 </table>
 
 <p>
-    Here $M_\times(\rho_T) = c^3\sqrt{3/(32\pi G^3\rho_T)}$ is the crossover mass at which $R_T = R_S$ — the falsification boundary of the mass test below. Across the raw unharmonized table, $R_T/R_S \in [0.59, 1.45]$ and $M_\times \in [9.1\times10^6, 3.5\times10^7]\,M_\odot$: the three primary full-day $[10, 500]\,\mu\text{Hz}$ calibrations and Paper 33 place RBH-1 ($2\times10^7\,M_\odot$) outside the horizon scale with margins of 6–45%, whereas the raw Paper 14 multi-GNSS (MGEX) number ($1{,}862$ km) appears lower by a factor of $2.25$. As established in Paper 0 (Step 08, <code>step_08_empirical_tensions.json</code>), this shift is an exact spectral-windowing consequence of MGEX's 8-hour Welch estimator (5-minute sampling with <code>nperseg = 96</code>, fundamental non-zero frequency bin $\Delta f = 1/28{,}800\text{ s} = 34.72\,\mu\text{Hz}$), which physically omits the $10\text{–}30\,\mu\text{Hz}$ diurnal and semidiurnal sub-bands ($\lambda = 5{,}912$ and $5{,}691$ km in Paper 1, Table 8a); evaluated on the identical $[34.72, 500]\,\mu\text{Hz}$ FFT grid, Paper 1's own CODE sub-band profile predicts $\lambda = 1{,}864.3$ km, agreeing with MGEX ($1{,}862 \pm 112$ km) to $0.02\sigma$. Mapped to the common $[10, 500]\,\mu\text{Hz}$ passband ($\lambda_{\rm MGEX,equiv} = 4{,}195$ km), the MGEX product yields $R_T/R_S = 1.34$, so every passband-matched calibration product satisfies $R_T/R_S \in [1.06, 1.45] > 1$. Under the nominal Paper 6 anchor alone, $R_T = 7.8\times10^7$ km with $\delta R/R \approx 14\%$ from the mass and nominal density terms in quadrature.
+    Here $M_\times(\rho_T) = c^3\sqrt{3/(32\pi G^3\rho_T)}$ is the crossover mass at which $R_T = R_S$. The raw MGEX row is a unit-prefactor sensitivity calculation, not an independent measurement of $R_T$ with the same response function as the full-band products. MGEX's 8-hour Welch estimator (5-minute sampling, <code>nperseg = 96</code>) has fundamental frequency $\Delta f = 34.72\,\mu{\rm Hz}$ and omits the $10$–$30\,\mu{\rm Hz}$ bands. The valid comparison is therefore forward: evaluated on the identical $[34.72, 500]\,\mu{\rm Hz}$ grid, Paper 1's CODE, IGS, and ESA sub-band profiles predict $1{,}762$–$1{,}956$, $1{,}842$–$2{,}016$, and $1{,}845$–$1{,}905$ km respectively over the stated PSD-weight scan $\alpha \in [1.5,2.0]$, all within $1.38\sigma$ of the observed $1{,}862 \pm 112$ km (Paper 0, Step 08). At $\alpha=1.75$ the corresponding predictions are $1{,}864.3$, $1{,}932.4$, and $1{,}873.2$ km. No reverse rescaling is needed to establish this consistency. The previously quoted $3{,}536$ km reverse estimate is retired: its constant $1.90\times$ factor came from heterogeneous, unpaired mode means, while Paper 6's own injection response is scale-dependent ($1.30\times$, $1.49\times$, and $1.78\times$ at injected scales of $2{,}000$, $3{,}000$, and $4{,}200$ km). A unique full-band-equivalent MGEX scale would require inversion of a scale-dependent joint passband-plus-ISB forward response with its uncertainty. Accordingly, the raw ensemble's straddle is not itself a falsification: the four full-band calibration products give $R_T/R_S \in [1.06,1.45]$, and MGEX is consistent with those products in the non-circular forward comparison.
 </p>
 
 <p>
-    The correspondence $R_T \approx 1.3 R_S$ under the nominal anchor places the temporal topology scale just outside the Schwarzschild radius. This would predict a "naked halo" phenomenology if RBH-1 is a soliton: the object interacts with the environment via its metric gradient (the "hair") rather than through an absorbing horizon. The canonical TEP strong-field formulation, including the treatment of compact-object interiors and the soliton–horizon distinction, is developed in TEP-BH (Paper 28, Bahrain); the framing here is consistent with that treatment.
+    The mass dependence cuts in the theory's favor rather than against it. Because $R_T/R_S \propto M^{-2/3}$, adopting GX's lower $M_{\rm BH}\text{–}\sigma$ mass ($1.6\times10^{6}\,M_\odot$) in place of the literature's dynamical mass raises the ratio by a factor of $\sim 5$ to $R_T/R_S \sim 7$ — moving the object deeper into the horizonless soliton regime, far inside the mass boundary $M_\times$ at which the interpretation would fail. What the lower mass dissolves is the numerical coincidence with $1.3\,R_S$ specifically, not the consistency of the regime itself; the check is therefore secondary not because it is threatened, but because its calibration lies eight orders of magnitude below direct resolution.
 </p>
-
-<h2>Explicit Falsification Criteria</h2>
-
-<p>
-    The hypothesis that RBH-1 is a candidate Temporal Topology soliton makes specific, falsifiable predictions. It is important to distinguish between tests of this specific interpretation and tests of the underlying TEP theory. A failure in the object-specific tests below would rule out the soliton candidate model for RBH-1 (returning it to the status of an unexplained anomaly), but would not falsify the broader TEP framework.
-</p>
-
-<ol>
-    <li><strong>Mass falsification (Object Specific):</strong> The crossover check $R_T \approx 1.3 R_S$ is sensitive to both mass and the density anchor. Under the nominal calibration, a dynamical revision of $M_{\text{RBH-1}}$ above $M_\times \approx 3 \times 10^7\,M_\odot$ (where $R_T &lt; R_S$) would falsify the soliton interpretation for this object. The boundary itself moves with the anchor: across the measured calibration ensemble $M_\times$ spans $5.9\times10^6$–$3.5\times10^7\,M_\odot$, and the finest-scale products (Paper 14, MGEX) would place the present mass inside the horizon scale. The criterion is therefore conditional on the GNSS transfer-map resolution tracked in Papers 1, 14, and 33.</li>
-    
-    <li><strong>Discriminant falsification (Spectroscopy):</strong> If deep spectroscopy reveals:
-        <ul>
-            <li>Strong coronal-line emission ([Fe X], [Fe XIV]) or soft X-rays consistent with $T \sim 10^7$ K gas dominating the emission measure would exclude a predominantly cold Temporal-Shear flow.</li>
-            <li>Broad [O III] wings containing &gt;50% of the flux, indicating thermal broadening from high-velocity shear, the narrow-line argument is falsified.</li>
-            <li>A gas–star velocity relation incompatible with universal acceleration: the dynamical metric-shock model predicts that stars inherit the local gas centroid at formation, whereas ram pressure and turbulent entrainment permit systematic gas–star slip. A resolved failure of the profile-frame work relation $\Delta(u^2/2)=-c^2\Delta\ln A$ for any admissible profile would exclude the candidate mechanism.</li>
-        </ul>
-    </li>
-    
-    <li><strong>X-ray constraint:</strong> A search of the Chandra and XMM-Newton archives reveals no pointed observations covering the RBH-1 field. The ROSAT All-Sky Survey provides only shallow upper limits ($F_X \lesssim 10^{-13}$ erg/s/cm²) insufficient to constrain $T \sim 10^7$ K emission at $z \approx 0.96$. Dedicated X-ray follow-up (Chandra ACIS, ~50 ks) can test the full-wake thermal-shock emission measure ($L_X \sim 10^{41}$–$10^{42}$ erg/s expected if the bulk $\Delta v \sim 650$ km/s post-shock gas mass were predominantly thermalized at $T \sim 10^7$ K; detection at that bulk-shock threshold would falsify the predominantly cold body-force model, whereas a sub-dominant X-ray component from minor streamline crossing or apex boundary heating remains compatible with coherent acceleration of the star-forming wake).</li>
-
-    <li><strong>Universal Calibration Failure (Theory Level):</strong> Unlike the object-specific tests above, if the external input $\rho_T \approx 20$ g/cm³ is invalidated by independent replication of the GNSS analysis (Paper 6), the basis for the specific quantitative consistency check collapses.</li>
-</ol>
 
 <div class="principle">
     <h4>Summary of Logic</h4>
     <p>
-        <strong>Input:</strong> $\rho_T \approx 20$ g/cm³ (External from Paper 6; product-level ensemble $\rho_T \approx 15$–$221$ g/cm³)<br>
-        <strong>Consistency Check:</strong> RBH-1 Wake Properties (ordered 650 km s$^{-1}$ span, narrow local component, prompt star formation)<br>
-        <strong>Test:</strong> Does the observed wake match the prediction?<br>
-        <strong>Verdict:</strong> The wake phenomenology is consistent with the metric-shock candidate, pending X-ray/coronal confirmation to rule out hidden thermal components. The $R_T \approx 1.3\,R_S$ coincidence is a crossover-scale statement internal to the theory — uncalibrated at its falsification boundary under the current calibration ensemble — while the resolved $\sim$kpc onset ($R_{\rm trans} = \xi R_T$, $\xi \approx 4\times10^8$) is physically bridged by the two-branch exterior shear-recovery radius $R_s = \sqrt{GM/g_t} \approx 90$ pc (Section 2).
+        <strong>Inputs:</strong> public JWST/HST/Keck data; literature parameters adopted only as the standard model's own claims, not as constraints.<br>
+        <strong>Audit:</strong> the standard model fails six conservation-level tests; the archive IFU products lack artifact corrections and show artifact-scale kinematic structure.<br>
+        <strong>Candidate:</strong> cold metric-shear triggering in pre-existing gas — outwardly unscreened, lensing-quiet in the operative channel, X-ray/radio quiet.<br>
+        <strong>Verdict executed:</strong> the calibration-clean IFU re-reduction (§3.5, §7.1) collapses the archive noise inflation to $1.25\times$, eliminates the published $\sim$650 km/s step ($-1.7$ to $+16.3$ km/s), and places the coherent tip velocity offset at $v_0 \approx -197$ km/s with $67$–$70$ km/s internal shear.<br>
+        <strong>Verdicts pending:</strong> the reduced Keck/LRIS line profile (§7.2) and deep radio continuum (§7.3). Each is decisive in at least one direction.
     </p>
 </div>

@@ -64,3 +64,10 @@ data/
 
 .devin/
 manuscripts/
+
+# Research working notes — not for publication
+/research
+
+# Cleanup / hygiene rules
+.pytest_cache/
+.venv*/

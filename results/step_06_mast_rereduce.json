@@ -1,0 +1,555 @@
+{
+  "status": "complete",
+  "cube_pair": [
+    "wakepos1",
+    "wakepos2"
+  ],
+  "pipeline_step_flags": {
+    "S_BPXSLF": "COMPLETE",
+    "S_CLNFNS": "COMPLETE",
+    "S_TRCMOD": "COMPLETE",
+    "S_PXREPL": "COMPLETE",
+    "S_OUTLIR": "COMPLETE",
+    "S_IFUCUB": "COMPLETE",
+    "S_WCS": "COMPLETE",
+    "S_IMPRNT": "SKIPPED",
+    "S_BKDSUB": "SKIPPED"
+  },
+  "nod_shift_px": [
+    -8.843216186539017,
+    5.90063112945024
+  ],
+  "imprint_exposure_noise_audit": {
+    "science_exposure": {
+      "file": "jw03149001001_02101_00001_nrs1_rate.fits",
+      "effexptm_s": 3501.334,
+      "nints": 3,
+      "ngroups": 16,
+      "is_imprint": false,
+      "empirical_mad_dn_s": 0.004594904074911028,
+      "median_formal_err_dn_s": 0.002224305644631386,
+      "mad_over_err_ratio": 2.0657700914446497,
+      "unflagged_pixels_above_5_dn_s": 25
+    },
+    "imprint_exposure": {
+      "file": "jw03149001001_06101_00001_nrs1_rate.fits",
+      "effexptm_s": 145.889,
+      "nints": 1,
+      "ngroups": 2,
+      "is_imprint": true,
+      "empirical_mad_dn_s": 0.06657288800105453,
+      "median_formal_err_dn_s": 0.06253030151128769,
+      "mad_over_err_ratio": 1.0646500399336327,
+      "unflagged_pixels_above_5_dn_s": 14717,
+      "dither1_dither2_spike_overlap_pixels": 221
+    },
+    "archive_imprint_subtraction_defect": {
+      "exposure_time_ratio_sci_over_imp": 23.999986290947223,
+      "empirical_read_noise_ratio_imp_over_sci": 14.488417367525477,
+      "sci_minus_imp_empirical_mad_dn_s": 0.06612610352053307,
+      "unpropagated_formal_err_dn_s": 0.002224305644631386,
+      "unpropagated_mad_over_err_inflation_ratio": 29.728874572672115,
+      "quadrature_propagated_err_dn_s": 0.06257374076232596,
+      "quadrature_propagated_mad_over_err_ratio": 1.0567708229511172,
+      "mechanism": "jwst.imprint.ImprintStep executes output_model.data -= match_model.data without propagating match_model.err/var_rnoise into output_model.err; subtracting the 145.9s NGROUPS=2 leakcal from the 3501.3s NGROUPS=16,NINTS=3 science exposure injects 14.5x higher read noise and ~15,000 unrejectable 2-group cosmic rays per dither while leaving the formal error array at the 3501.3s science value."
+    }
+  },
+  "lines": {
+    "oiii_5007": {
+      "continuum_channels_total": 34,
+      "continuum_channels_blue": 16,
+      "continuum_channels_red": 18,
+      "empirical_over_formal_err_ratio_median": 1.2541817500319028,
+      "aperture_noise_MJy_sr_spax": 0.27438409267169783,
+      "peak_velocity_km_s": -287.16850645702056,
+      "peak_flux": 14.657047571180716,
+      "peak_snr": 53.41799310763237,
+      "gaussian_fit": {
+        "amp": 16.67447949122268,
+        "amp_err": 0.29354164274723127,
+        "v0_km_s": -198.25546815385604,
+        "v0_err_km_s": 3.014627567696335,
+        "sigma_obs_km_s": 158.13526992745597,
+        "sigma_obs_err_km_s": 3.3773796403658998,
+        "lsf_sigma_km_s": 127.0,
+        "sigma_intrinsic_km_s": 94.2218849048848,
+        "sigma_intrinsic_stat_err_km_s": 5.668352332538265,
+        "sigma_intrinsic_shear_deconvolved_km_s": 92.2977375779787
+      },
+      "per_nod_independent_fits": {
+        "wakepos1_only": {
+          "amp": 16.592165882907217,
+          "amp_err": 0.3887271080650391,
+          "v0_km_s": -189.27769118130328,
+          "v0_err_km_s": 4.505558660427803,
+          "sigma_obs_km_s": 171.27581326098422,
+          "sigma_obs_err_km_s": 4.782506901597499,
+          "column_mean_centroids_x25_26_27_km_s": [
+            -156.3,
+            -205.2,
+            -206.2
+          ]
+        },
+        "wakepos2_only": {
+          "amp": 16.89239865277049,
+          "amp_err": 0.456942152516196,
+          "v0_km_s": -205.72152658559972,
+          "v0_err_km_s": 3.9705203474700164,
+          "sigma_obs_km_s": 144.8232209208791,
+          "sigma_obs_err_km_s": 4.873365749280896,
+          "column_mean_centroids_x25_26_27_km_s": [
+            -167.4,
+            -195.0,
+            -181.7
+          ]
+        }
+      },
+      "nod1_minus_nod2_v0_diff_km_s": 16.443835404296436,
+      "registration_robustness": {
+        "int_vs_subpix_per_spaxel_rms_km_s": 3.947564985579589,
+        "int_vs_subpix_per_spaxel_max_km_s": 11.282263110268786,
+        "perturbation_0p1_to_0p2_px_rms_median_km_s": 4.310608029231426,
+        "perturbation_0p1_to_0p2_px_rms_max_km_s": 6.847334126666828
+      },
+      "tip_3x5_centroid_grid_km_s": [
+        [
+          -164.7,
+          -198.7,
+          -212.8
+        ],
+        [
+          -180.8,
+          -194.5,
+          -213.3
+        ],
+        [
+          -161.3,
+          -194.1,
+          -214.2
+        ],
+        [
+          -153.2,
+          -193.7,
+          -174.3
+        ],
+        [
+          -143.9,
+          -207.9,
+          -146.5
+        ]
+      ],
+      "tip_3x5_flux_grid": [
+        [
+          14.59,
+          9.42,
+          2.89
+        ],
+        [
+          7.81,
+          8.43,
+          3.84
+        ],
+        [
+          2.87,
+          4.13,
+          2.29
+        ],
+        [
+          1.78,
+          1.62,
+          1.08
+        ],
+        [
+          0.66,
+          0.62,
+          0.8
+        ]
+      ],
+      "tip_3x5_column_mean_centroids_x25_26_27_km_s": [
+        -160.8,
+        -197.8,
+        -192.2
+      ],
+      "tip_3x5_centroid_span_km_s": 70.38399590854692,
+      "tip_3x5_centroid_std_km_s": 24.01037311740139,
+      "tip_3x5_fluxweighted_mean_km_s": -185.12049637097306,
+      "tip_3x5_fluxweighted_dispersion_km_s": 18.9444248531313,
+      "upstream_downstream_step_km_s": 16.345319120894175,
+      "spectrum_velocities_km_s": [
+        -868.86,
+        -674.96,
+        -481.07,
+        -287.17,
+        -93.27,
+        100.63,
+        294.52,
+        488.42,
+        682.32,
+        876.22
+      ],
+      "spectrum_flux": [
+        -0.041,
+        -0.472,
+        2.774,
+        14.657,
+        12.934,
+        3.48,
+        0.363,
+        0.863,
+        0.124,
+        -0.262
+      ]
+    },
+    "oiii_4959": {
+      "continuum_channels_total": 20,
+      "continuum_channels_blue": 2,
+      "continuum_channels_red": 18,
+      "empirical_over_formal_err_ratio_median": 1.2192988787263352,
+      "aperture_noise_MJy_sr_spax": 0.277228461615778,
+      "peak_velocity_km_s": -133.00527206894503,
+      "peak_flux": 5.076220673686795,
+      "peak_snr": 18.310604344521206,
+      "gaussian_fit": {
+        "amp": 5.601299924751556,
+        "amp_err": 0.2852609160783303,
+        "v0_km_s": -196.3401497373407,
+        "v0_err_km_s": 9.333860804592737,
+        "sigma_obs_km_s": 162.3384230787149,
+        "sigma_obs_err_km_s": 9.740107678140864,
+        "lsf_sigma_km_s": 128.0,
+        "sigma_intrinsic_km_s": 99.84870358539379,
+        "sigma_intrinsic_stat_err_km_s": 15.835896354267472,
+        "sigma_intrinsic_shear_deconvolved_km_s": 95.50532647067361
+      },
+      "per_nod_independent_fits": {
+        "wakepos1_only": {
+          "amp": 5.742972401220487,
+          "amp_err": 0.41001212856303787,
+          "v0_km_s": -180.01711741056235,
+          "v0_err_km_s": 12.618591830796948,
+          "sigma_obs_km_s": 151.5019186183369,
+          "sigma_obs_err_km_s": 12.498609772663157,
+          "column_mean_centroids_x25_26_27_km_s": [
+            -164.6,
+            -183.1,
+            -222.8
+          ]
+        },
+        "wakepos2_only": {
+          "amp": 5.496546991494843,
+          "amp_err": 0.388332681206663,
+          "v0_km_s": -215.63897055376273,
+          "v0_err_km_s": 13.97238985706474,
+          "sigma_obs_km_s": 174.95653332342033,
+          "sigma_obs_err_km_s": 14.631139583967027,
+          "column_mean_centroids_x25_26_27_km_s": [
+            -187.7,
+            -215.9,
+            -220.6
+          ]
+        }
+      },
+      "nod1_minus_nod2_v0_diff_km_s": 35.62185314320038,
+      "registration_robustness": {
+        "int_vs_subpix_per_spaxel_rms_km_s": 6.1042901363172835,
+        "int_vs_subpix_per_spaxel_max_km_s": 15.659547899711981,
+        "perturbation_0p1_to_0p2_px_rms_median_km_s": 7.414232929408547,
+        "perturbation_0p1_to_0p2_px_rms_max_km_s": 11.9244176154256
+      },
+      "tip_3x5_centroid_grid_km_s": [
+        [
+          -160.8,
+          -169.5,
+          -172.4
+        ],
+        [
+          -179.4,
+          -194.1,
+          -191.8
+        ],
+        [
+          -128.8,
+          -204.4,
+          -229.7
+        ],
+        [
+          -152.8,
+          -198.9,
+          -249.0
+        ],
+        [
+          -184.4,
+          -278.7,
+          -245.6
+        ]
+      ],
+      "tip_3x5_flux_grid": [
+        [
+          4.75,
+          2.9,
+          0.81
+        ],
+        [
+          2.37,
+          2.61,
+          1.07
+        ],
+        [
+          0.76,
+          1.57,
+          0.86
+        ],
+        [
+          0.66,
+          0.86,
+          0.66
+        ],
+        [
+          0.27,
+          0.48,
+          0.39
+        ]
+      ],
+      "tip_3x5_column_mean_centroids_x25_26_27_km_s": [
+        -161.3,
+        -209.1,
+        -217.7
+      ],
+      "tip_3x5_centroid_span_km_s": 149.8247795578992,
+      "tip_3x5_centroid_std_km_s": 38.83141438600454,
+      "tip_3x5_fluxweighted_mean_km_s": -183.8167048620512,
+      "tip_3x5_fluxweighted_dispersion_km_s": 29.12895850204543,
+      "upstream_downstream_step_km_s": -41.07346894575258,
+      "spectrum_velocities_km_s": [
+        -720.32,
+        -524.55,
+        -328.78,
+        -133.01,
+        62.77,
+        258.54,
+        454.31,
+        650.08,
+        845.85
+      ],
+      "spectrum_flux": [
+        -0.372,
+        0.456,
+        4.163,
+        5.076,
+        1.697,
+        0.087,
+        0.292,
+        -0.139,
+        0.31
+      ]
+    },
+    "halpha_6563": {
+      "continuum_channels_total": 48,
+      "continuum_channels_blue": 24,
+      "continuum_channels_red": 24,
+      "empirical_over_formal_err_ratio_median": 1.2527987057869219,
+      "aperture_noise_MJy_sr_spax": 0.2622963261412964,
+      "peak_velocity_km_s": -144.11601762330125,
+      "peak_flux": 18.811495541610167,
+      "peak_snr": 71.7184865619376,
+      "gaussian_fit": {
+        "amp": 20.885909199469214,
+        "amp_err": 0.26964350546734056,
+        "v0_km_s": -196.74800209608597,
+        "v0_err_km_s": 1.795435405727021,
+        "sigma_obs_km_s": 123.97785657271454,
+        "sigma_obs_err_km_s": 1.8953501553478007,
+        "lsf_sigma_km_s": 116.0,
+        "sigma_intrinsic_km_s": 43.755101649574286,
+        "sigma_intrinsic_stat_err_km_s": 5.370378329747706,
+        "sigma_intrinsic_shear_deconvolved_km_s": 40.02977160486919
+      },
+      "per_nod_independent_fits": {
+        "wakepos1_only": {
+          "amp": 20.642871861097014,
+          "amp_err": 0.3722615355323394,
+          "v0_km_s": -194.23430106353786,
+          "v0_err_km_s": 2.616797342128149,
+          "sigma_obs_km_s": 127.92177704763566,
+          "sigma_obs_err_km_s": 2.7116973064103047,
+          "column_mean_centroids_x25_26_27_km_s": [
+            -159.0,
+            -203.9,
+            -209.7
+          ]
+        },
+        "wakepos2_only": {
+          "amp": 21.164480515489892,
+          "amp_err": 0.39272473473360414,
+          "v0_km_s": -199.25084008435792,
+          "v0_err_km_s": 2.4549312146686626,
+          "sigma_obs_km_s": 119.97621582674648,
+          "sigma_obs_err_km_s": 2.663696118241997,
+          "column_mean_centroids_x25_26_27_km_s": [
+            -170.2,
+            -197.2,
+            -203.0
+          ]
+        }
+      },
+      "nod1_minus_nod2_v0_diff_km_s": 5.016539020820062,
+      "registration_robustness": {
+        "int_vs_subpix_per_spaxel_rms_km_s": 1.8757399849684164,
+        "int_vs_subpix_per_spaxel_max_km_s": 3.8022020642871155,
+        "perturbation_0p1_to_0p2_px_rms_median_km_s": 2.3932945942484123,
+        "perturbation_0p1_to_0p2_px_rms_max_km_s": 3.5507273296900794
+      },
+      "tip_3x5_centroid_grid_km_s": [
+        [
+          -168.2,
+          -192.2,
+          -210.2
+        ],
+        [
+          -176.5,
+          -192.6,
+          -212.0
+        ],
+        [
+          -167.2,
+          -195.7,
+          -219.3
+        ],
+        [
+          -152.0,
+          -212.8,
+          -208.5
+        ],
+        [
+          -156.8,
+          -208.8,
+          -185.6
+        ]
+      ],
+      "tip_3x5_flux_grid": [
+        [
+          14.34,
+          10.88,
+          3.73
+        ],
+        [
+          8.68,
+          10.68,
+          5.44
+        ],
+        [
+          3.65,
+          5.72,
+          3.47
+        ],
+        [
+          2.1,
+          2.21,
+          1.81
+        ],
+        [
+          1.07,
+          1.12,
+          1.54
+        ]
+      ],
+      "tip_3x5_column_mean_centroids_x25_26_27_km_s": [
+        -164.1,
+        -200.4,
+        -207.1
+      ],
+      "tip_3x5_centroid_span_km_s": 67.26197567563517,
+      "tip_3x5_centroid_std_km_s": 21.20717316248623,
+      "tip_3x5_fluxweighted_mean_km_s": -188.0355489212499,
+      "tip_3x5_fluxweighted_dispersion_km_s": 17.667096694889818,
+      "upstream_downstream_step_km_s": -1.6518799664860921,
+      "spectrum_velocities_km_s": [
+        -883.75,
+        -735.82,
+        -587.9,
+        -439.97,
+        -292.04,
+        -144.12,
+        3.81,
+        151.74,
+        299.66,
+        447.59,
+        595.52,
+        743.44,
+        891.37
+      ],
+      "spectrum_flux": [
+        0.486,
+        0.255,
+        -0.073,
+        2.47,
+        15.883,
+        18.811,
+        5.947,
+        0.457,
+        -0.27,
+        -0.082,
+        0.1,
+        0.572,
+        0.343
+      ]
+    }
+  },
+  "x1d_noise_audit": {
+    "wakepos1_x1d": {
+      "empirical_channel_diff_mad": 0.0054968563964475445,
+      "formal_median_sb_error": 0.002378988154632742,
+      "noise_inflation_ratio": 2.310585862204987
+    },
+    "wakepos2_x1d": {
+      "empirical_channel_diff_mad": 0.005836606171200993,
+      "formal_median_sb_error": 0.002488008061789783,
+      "noise_inflation_ratio": 2.345895200597682
+    }
+  },
+  "verdict_summary": {
+    "noise_inflation_collapse": "archive 22.9x/53x (s3d/x1d) -> corrected ~1.25x/2.3x",
+    "tri_line_velocity_consistency_km_s": {
+      "oiii_5007_v0": -198.25546815385604,
+      "oiii_4959_v0": -196.3401497373407,
+      "halpha_v0": -196.74800209608597
+    },
+    "per_nod_v0_agreement_km_s": {
+      "halpha_wakepos1_v0": -194.23430106353786,
+      "halpha_wakepos2_v0": -199.25084008435792,
+      "halpha_nod_diff_km_s": 5.016539020820062,
+      "oiii_5007_wakepos1_v0": -189.27769118130328,
+      "oiii_5007_wakepos2_v0": -205.72152658559972,
+      "oiii_5007_nod_diff_km_s": 16.443835404296436
+    },
+    "doublet_ratio_5007_over_4959": 2.9768945986162794,
+    "across_tip_coherent_shear_span_km_s": 70.38399590854692,
+    "registration_perturbation_rms_km_s": {
+      "oiii_5007_int_vs_subpix_rms": 3.947564985579589,
+      "halpha_int_vs_subpix_rms": 1.8757399849684164,
+      "oiii_5007_pert_0p1_0p2_px_rms": 4.310608029231426,
+      "halpha_pert_0p1_0p2_px_rms": 2.3932945942484123
+    },
+    "upstream_downstream_step_halpha_km_s": -1.6518799664860921,
+    "upstream_downstream_step_oiii_km_s": 16.345319120894175,
+    "intrinsic_width_halpha_km_s": 43.755101649574286,
+    "intrinsic_width_halpha_stat_err_km_s": 5.370378329747706,
+    "intrinsic_width_halpha_shear_deconvolved_km_s": 40.02977160486919,
+    "intrinsic_width_oiii_km_s": 94.2218849048848,
+    "intrinsic_width_oiii_stat_err_km_s": 5.668352332538265,
+    "intrinsic_width_oiii_shear_deconvolved_km_s": 92.2977375779787
+  },
+  "provenance": {
+    "inputs": "MAST 10.17909/8d8q-r813 Level-1b *_rate.fits: 8 science exposures (02101=WAKEPOS1, 04101=WAKEPOS2; EFFEXPTM=3501.3s, NINTS=3, NGROUPS=16, IS_IMPRT=False) separated from 8 short MSA imprint exposures (06101/08101; EFFEXPTM=145.9s, NINTS=1, NGROUPS=2, IS_IMPRT=True)",
+    "corrections_enabled": [
+      "badpix_selfcal (S_BPXSLF=COMPLETE, 8-science-exposure selfcal pool)",
+      "clean_flicker_noise (S_CLNFNS=COMPLETE)",
+      "outlier_detection (S_OUTLIR=COMPLETE, Spec3 mode='ifu')",
+      "adaptive_trace_model (S_TRCMOD=COMPLETE, oversample=3 per CRDS pars-adaptivetracemodelstep)",
+      "pixel_replace (S_PXREPL=COMPLETE)",
+      "wavecorr",
+      "nod-pair difference cube (integer + WCS sub-pixel + 16-point perturbation grid)"
+    ],
+    "archive_baseline": "results/step_04_mast_ifu_audit.json (CAL_VER=3.0.0 archive cubes, mitigations SKIPPED)"
+  }
+}

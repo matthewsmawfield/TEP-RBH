@@ -84,7 +84,8 @@ BETA_A = -1.0
 M_PL_GEV = 2.435e18          # reduced Planck mass, GeV
 KG_GEV = 5.60958885e26       # GeV per kg
 HBAR_C_GEV_M = 1.973269804e-16  # GeV m
-LAMBDA_REF = 7.526e-71       # corpus reference quartic coupling (tep_model)
+LAMBDA_REF = 7.526e-71       # corpus reference quartic coupling (historical tep_model)
+LAMBDA_CASSINI = 7.526e-66   # operative Cassini-compatible quartic coupling (core.constants)
 
 # ----------------------------------------------------------------------------
 # required configuration (step_01 / manuscript)
@@ -243,8 +244,10 @@ def main() -> None:
                                -1000.0, 100.0, xtol=1e-15))
 
     rho_cgm_g_cm3 = 1.0e-3 * 1.6726219e-24  # g/cm^3 (n=1e-3 cm^-3)
-    varphi_interior = equilibrium_varphi(RHO_T / 1.0e3, LAMBDA_REF)   # 20 g/cm3
-    varphi_cgm = equilibrium_varphi(rho_cgm_g_cm3, LAMBDA_REF)
+    varphi_interior = equilibrium_varphi(RHO_T / 1.0e3, LAMBDA_CASSINI)   # 20 g/cm3 (operative Cassini branch)
+    varphi_cgm = equilibrium_varphi(rho_cgm_g_cm3, LAMBDA_CASSINI)
+    varphi_interior_ref = equilibrium_varphi(RHO_T / 1.0e3, LAMBDA_REF)
+    varphi_cgm_ref = equilibrium_varphi(rho_cgm_g_cm3, LAMBDA_REF)
 
     # lambda that would place the interior equilibrium at the required depth
     def lambda_for_depth(varphi_req: float, rho_g_cm3: float) -> float:
@@ -276,6 +279,82 @@ def main() -> None:
     profile_vs_point = deep_depth / phi_N_kpc
 
     ambient_ratios = {eta: d / VARPHI_GAL_AMBIENT for eta, d in req_depth.items()}
+
+    # ------------------------------------------------------------------
+    # 5. GX Radial Outward-Unscreening Profile (TEP v0.6 positive prediction)
+    # ------------------------------------------------------------------
+    M_GX_STAR = 7.0e9 * M_SUN
+    SIGMA_GX = 60.0e3
+    R_TIP_3D_KPC = 62.0 / math.cos(math.radians(29.0))  # 70.89 kpc
+    gx_radii_kpc = [1.0, 5.0, 10.0, 20.0, 40.0, 62.0, R_TIP_3D_KPC]
+    gx_unscreening_profile = []
+    for rk in gx_radii_kpc:
+        rm = rk * KPC
+        g_bar_gx = G * M_GX_STAR / (rm * rm)
+        y_gx = float(screening_y_two_branch(g_bar_gx))
+        a_phi_gx = 2.0 * BETA_A**2 * y_gx * g_bar_gx
+        g_tot_gx = g_bar_gx + a_phi_gx
+        gx_unscreening_profile.append({
+            "r_kpc": round(rk, 2),
+            "g_bar_m_s2": g_bar_gx,
+            "g_bar_over_g_t": g_bar_gx / g_t,
+            "y_two_branch_gx": y_gx,
+            "a_phi_gx_m_s2": a_phi_gx,
+            "u0_ext_baryonic": g_bar_gx / g_t,
+            "u0_ext_with_scalar_halo": a_phi_gx / g_t,
+            "regime": (
+                "screened/transition" if g_bar_gx >= g_t
+                else ("intermediate" if g_bar_gx >= 0.01 * g_t else "deeply_unscreened_outer_halo")
+            ),
+        })
+
+    # ------------------------------------------------------------------
+    # 6. Source Ontology & HST Cycle 30 Point-Mass-Equivalent Lensing Scale Audit
+    # ------------------------------------------------------------------
+    # At z_L = 0.964, angular diameter distance D_L ~ 1650 Mpc (1" ~ 8.0 kpc,
+    # so R_core = 1.0 kpc corresponds to theta_core = 0.125").
+    # For a typical background galaxy at z_S = 2.0, D_LS / D_S ~ 0.42.
+    ARCSEC_RAD = math.pi / (180.0 * 3600.0)
+    D_L_M = 1.65e9 * PC
+    DLS_OVER_DS = 0.42
+    THETA_CORE_ARCSEC = (1.0 * KPC / D_L_M) / ARCSEC_RAD  # ~0.125"
+
+    def lensing_check(delta_v_kms: float) -> dict[str, float]:
+        depth_val = 0.5 * (delta_v_kms * 1.0e3 / C) ** 2
+        m_eff_kg = depth_val * C**2 * (1.0 * KPC) / G
+        # Point-mass Einstein radius: theta_E = sqrt( (4 G M_lens / c^2) * (D_LS / (D_L D_S)) )
+        # Half-weight branch (Dynamic Time / conformal cancelation: M_lens = 0.5 M_eff) vs full-weight (M_lens = M_eff)
+        theta_E_full_rad = math.sqrt((4.0 * G * m_eff_kg / C**2) * (DLS_OVER_DS / D_L_M))
+        theta_E_half_rad = math.sqrt((2.0 * G * m_eff_kg / C**2) * (DLS_OVER_DS / D_L_M))
+        theta_E_full_arcsec = theta_E_full_rad / ARCSEC_RAD
+        theta_E_half_arcsec = theta_E_half_rad / ARCSEC_RAD
+        # These are point-mass-equivalent scale audits only. The convergence
+        # of a smooth temporal-field configuration is profile-dependent and
+        # cannot be inferred from M_eff without explicit two-dimensional
+        # ray-tracing of the solved configuration.
+        return {
+            "delta_v_km_s": delta_v_kms,
+            "required_depth_ln_A": depth_val,
+            "dynamical_equivalent_mass_msun": m_eff_kg / M_SUN,
+            "theta_E_half_weight_arcsec": theta_E_half_arcsec,
+            "theta_E_full_weight_arcsec": theta_E_full_arcsec,
+            "theta_core_1kpc_arcsec": THETA_CORE_ARCSEC,
+            "theta_E_over_theta_core_half_weight": theta_E_half_arcsec / THETA_CORE_ARCSEC,
+            "theta_E_over_theta_core_full_weight": theta_E_full_arcsec / THETA_CORE_ARCSEC,
+            "interpretation": (
+                "point-mass-equivalent scale, not a scalar-lensing prediction; "
+                "values approaching or exceeding theta_core mean compact mass-like "
+                "realizations are lensing-constrained and cannot be declared "
+                "sub-critical a priori"
+            ),
+        }
+
+    lensing_table = {
+        "keck_seeing_bound_107kms": lensing_check(107.4),
+        "nirspec_distortion_corrected_150kms": lensing_check(150.0),
+        "nirspec_distortion_corrected_280kms": lensing_check(280.0),
+        "published_rest_entry_650kms": lensing_check(650.0),
+    }
 
     result = {
         "provenance": {
@@ -350,15 +429,16 @@ def main() -> None:
                     "the swept CGM mass moves R_shear into the band",
         },
         "amplitude_sector_quartic": {
-            "lambda_ref": LAMBDA_REF,
+            "lambda_cassini_operative": LAMBDA_CASSINI,
             "varphi_min_interior_rhoT": varphi_interior,
             "varphi_ambient_cgm": varphi_cgm,
             "interior_vs_halo_ceiling": varphi_interior / deep_depth,
+            "lambda_ref_historical": LAMBDA_REF,
+            "varphi_min_interior_rhoT_lambda_ref": varphi_interior_ref,
+            "varphi_ambient_cgm_lambda_ref": varphi_cgm_ref,
+            "interior_vs_halo_ceiling_lambda_ref": varphi_interior_ref / deep_depth,
             "lambda_conditioned_for_required_depth": lam_conditioned,
-            "lambda_status": "corpus-open parameter (issue 0-29); the "
-                             "interior channel is not the operative one "
-                             "for the wake gas, which samples the exterior "
-                             "halo",
+            "lambda_status": "fixed corpus-wide on the Cassini-compatible branch lambda_Cassini = 7.526e-66 (varphi_min = 6.88e-9 at rho_T = 20 g/cm3); historical lambda_ref = 7.526e-71 retained as reference only; the interior channel is not the operative one for the wake gas, which samples the exterior halo",
         },
         "transit_coherence": {
             "t_field_Rshear_over_c_yr": t_field,
@@ -401,6 +481,40 @@ def main() -> None:
             "(i) depth normalization, (ii) non-spherical translating "
             "extension, (iii) uniqueness within the wider K(X) class."
         ),
+        "gx_radial_outward_unscreening": {
+            "host_galaxy_M_star_msun": 7.0e9,
+            "host_galaxy_sigma_km_s": 60.0,
+            "tip_deprojected_distance_kpc": round(R_TIP_3D_KPC, 2),
+            "g_bar_core_1kpc_over_g_t": gx_unscreening_profile[0]["g_bar_over_g_t"],
+            "g_bar_tip_71kpc_over_g_t": gx_unscreening_profile[-1]["g_bar_over_g_t"],
+            "baryonic_field_drop_factor_core_to_tip": (
+                gx_unscreening_profile[0]["g_bar_m_s2"]
+                / gx_unscreening_profile[-1]["g_bar_m_s2"]
+            ),
+            "radial_profile": gx_unscreening_profile,
+            "physical_prediction": (
+                "Whereas a collisional ram-pressure bow shock (rho_CGM v^2) fades outward "
+                "as circumgalactic density drops toward GX's virial edge (R_vir ~ 71-83 kpc), "
+                "TEP Temporal Shear unscreens outward from g_bar/g_t = 2.85 inside GX's core "
+                "(r = 1 kpc) to g_bar/g_t = 5.7e-4 at RBH-1's tip (r = 70.9 kpc), explaining "
+                "why the leading tip is brightest and sharpest (>40x HST cutoff) at the outer halo edge."
+            ),
+        },
+        "source_ontology_and_lensing_bounds": {
+            "theta_core_1kpc_arcsec": THETA_CORE_ARCSEC,
+            "lensing_regimes": lensing_table,
+            "conclusion": (
+                "The equivalent-mass audit is a scale comparison, not a lensing prediction. "
+                "For the adopted 150-280 km/s distortion-corrected band, the half-weight "
+                "point-mass Einstein radius is 0.052-0.097 arcsec and the full-weight value "
+                "is 0.074-0.137 arcsec; at the full 650 km/s depth the values are 0.226-0.319 "
+                "arcsec, comparable to or larger than the 0.125 arcsec angular scale of a "
+                "1 kpc core. Compact mass-like realizations of the deep potential are therefore "
+                "lensing-constrained and cannot be declared sub-critical a priori. A smooth "
+                "macroscopic temporal-field branch requires explicit ray-tracing of its solved "
+                "profile; the operative point-source triggering channel does not depend on that branch."
+            ),
+        },
     }
 
     output = Path(__file__).resolve().parents[2] / "results" / "step_02_soliton_existence.json"
@@ -419,7 +533,7 @@ def main() -> None:
     print(f"  residual factor:       {residual[ETA_MIN]:.1f} "
           f"({residual[ETA_MAX]:.1f} at eta=1.94)")
     print(f"  interior varphi_min:   {varphi_interior:.3e} "
-          f"(lambda_ref); ambient CGM {varphi_cgm:.3e}")
+          f"(Cassini branch; lambda_ref comparison {varphi_interior_ref:.3e})")
     print(f"  conditioned lambda:    {lam_conditioned[ETA_MIN]:.3e}")
     print(f"  field relaxation:      {t_field:.0f} yr "
           f"vs transit {t_transit:.2e} yr")

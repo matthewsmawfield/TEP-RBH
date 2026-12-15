@@ -63,8 +63,7 @@ LAMBDA_PRODUCTS = {
     "IGS pooled (Paper 1)": 3764.0,
     "ESA pooled (Paper 1)": 3328.0,
     "Paper 33": 4200.0,
-    "Paper 14 multi-GNSS": 1862.0,
-    "MGEX held-out (6-7)": 1396.0,
+    "Paper 14 multi-GNSS (raw 8h Welch)": 1862.0,
 }
 
 M_RBH_MSUN = 2.0e7       # RBH-1 baryonic mass, van Dokkum et al. 2025
@@ -114,19 +113,32 @@ def main():
     ratios = [p["R_T_over_R_S"] for p in products]
     rhos = [p["rho_T_g_cm3"] for p in products]
 
-    # Passband-matched ensemble: MGEX uses 5-min data with Welch nperseg = 96
-    # (8-hour segment, fundamental bin df = 34.72 uHz), which omits the 10-30 uHz
-    # diurnal/semidiurnal bands present in Paper 1's full-day [10, 500] uHz passband.
-    # Evaluated on the MGEX [34.72, 500] uHz FFT grid, Paper 1 CODE sub-bands predict
-    # 1,864.3 km (matching MGEX 1,862 +- 112 km to 0.02sigma). Mapping MGEX to the
-    # full [10, 500] uHz passband via the Paper 1 transfer ratio (4200 / 1864.3 = 2.2529)
-    # gives lambda_MGEX_fullband_equiv = 4,194.8 km (R_T/R_S = 1.34 > 1).
-    fullband_products = [p for p in products if "MGEX" not in p["product"] and "Paper 14" not in p["product"]]
-    mgex_transfer_ratio = 4200.0 / 1864.3
-    mgex_fullband_equiv_km = 1862.0 * mgex_transfer_ratio
-    rho_mgex_equiv = rho_T_from_lambda(mgex_fullband_equiv_km)
-    rt_mgex_equiv = r_T(m, rho_mgex_equiv)
-    passband_matched_ratios = [p["R_T_over_R_S"] for p in fullband_products] + [rt_mgex_equiv / rs]
+    # Forward passband comparison (non-circular). Paper 1's full-day [10, 500]
+    # uHz correlation profiles evaluated on the MGEX 8-hour Welch grid predict
+    # 1,864-1,932 km at alpha = 1.75, consistent with MGEX 1,862 +/- 112 km.
+    # Do not invert MGEX with the legacy constant 1.90 factor: Paper 6's own
+    # injection grid has a scale-dependent response (1.30x at an injected
+    # 2,000 km, 1.49x at 3,000 km, and 1.78x at 4,200 km). A unique reverse
+    # mapping requires a joint passband+ISB forward response at the observed scale.
+    fullband_products = [p for p in products if "Paper 14" not in p["product"]]
+    fullband_ratios = [p["R_T_over_R_S"] for p in fullband_products]
+    mgex_observed_km = 1862.0
+    mgex_observed_err_km = 112.0
+    paper1_mgex_grid_predictions_km = {
+        "CODE_alpha_1.75": 1864.3,
+        "IGS_alpha_1.75": 1932.4,
+        "ESA_alpha_1.75": 1873.2,
+    }
+    legacy_constant_factor = 1.8993966289073145
+    legacy_constant_factor_scale_km = mgex_observed_km * legacy_constant_factor
+    mc_isb_scale_response = [
+        {"injected_L_c_km": 2000.0, "recovered_mgex_km": 1520.728390793332,
+         "compression_ratio": 1.2987643826937798},
+        {"injected_L_c_km": 3000.0, "recovered_mgex_km": 1949.200406421132,
+         "compression_ratio": 1.49406376673925},
+        {"injected_L_c_km": 4200.0, "recovered_mgex_km": 2276.6782392724126,
+         "compression_ratio": 1.782998312666347},
+    ]
 
     # resolution bookkeeping
     rt_nominal = r_T(m, 2.0e4)                # rho_T = 20 g/cm^3
@@ -179,17 +191,31 @@ def main():
                 max(p["M_cross_msun"] for p in products)],
             "straddles_falsification_boundary": bool(
                 min(ratios) < 1.0 < max(ratios)),
-            "passband_matched_fullband_10_500_uHz": {
+            "mgex_forward_response_check": {
                 "mgex_8hr_welch_f_min_uHz": 34.72,
-                "paper1_prediction_on_mgex_grid_km": 1864.3,
-                "mgex_observed_km": 1862.0,
-                "mgex_fullband_equivalent_km": round(mgex_fullband_equiv_km, 1),
-                "R_T_over_R_S_mgex_fullband_equiv": round(rt_mgex_equiv / rs, 4),
-                "R_T_over_R_S_range_passband_matched": [
-                    round(min(passband_matched_ratios), 4),
-                    round(max(passband_matched_ratios), 4),
-                ],
-                "all_pass_RT_gt_RS_when_passband_matched": bool(min(passband_matched_ratios) > 1.0),
+                "paper1_forward_predictions_on_mgex_grid_km": paper1_mgex_grid_predictions_km,
+                "mgex_observed_km": mgex_observed_km,
+                "mgex_observed_err_km": mgex_observed_err_km,
+                "maximum_absolute_tension_sigma": round(max(
+                    abs(v - mgex_observed_km) / mgex_observed_err_km
+                    for v in paper1_mgex_grid_predictions_km.values()), 4),
+                "fullband_R_T_over_R_S_range": [
+                    round(min(fullband_ratios), 4), round(max(fullband_ratios), 4)],
+                "conclusion": ("The non-circular forward comparison is consistent with every "
+                               "full-band calibration product; the raw MGEX unit-prefactor "
+                               "ratio is not an independent falsification measurement."),
+            },
+            "retired_reverse_constant_factor_audit": {
+                "legacy_cross_mode_ratio": legacy_constant_factor,
+                "legacy_constant_factor_scale_km": legacy_constant_factor_scale_km,
+                "valid_as_unique_inverse": False,
+                "reason": ("The ratio came from heterogeneous, unpaired mode means and the "
+                           "Paper 6 injection response is scale-dependent. It also models ISB "
+                           "projection rather than a validated joint ISB+passband response."),
+                "paper6_isb_scale_response": mc_isb_scale_response,
+                "required_replacement": ("Invert a scale-dependent joint passband+ISB forward "
+                                         "response, with transfer uncertainty, before assigning "
+                                         "a unique full-band-equivalent MGEX scale."),
             },
         },
         "resolution": resolution,
@@ -200,16 +226,17 @@ def main():
             "rho_T = 20 g/cm^3, and RBH-1 (2e7 Msun) sits at that single "
             "crossover point. R_T ~ 2.5e-9 kpc lies ~8.6 orders below the "
             "~1 kpc resolved scale, so the check cannot match resolved "
-            "morphology; the observable onset is R_trans. Propagating the "
-            "product-level calibration ensemble (rho_T ~ 15-524 g/cm^3) "
-            "returns R_T/R_S in [0.44, 1.45] and M_x in [5.8e6, 3.5e7] Msun "
-            "-- the ensemble straddles the paper's own falsification "
-            "boundary, so the object's candidacy sits inside the anchor's "
-            "systematic uncertainty rather than passing cleanly. The "
-            "transition parametrization R_trans = xi R_T requires "
-            "xi ~ 4e8, ~3e6x the constant-density recovery radius; this "
-            "quantifies the shear-recovery transfer function that the "
-            "soliton profile must supply."
+            "morphology; the observable onset is R_trans. The four full-band "
+            "calibration products give R_T/R_S = 1.06-1.45. Raw MGEX gives "
+            "0.59 only under a unit-prefactor inversion that ignores its "
+            "instrument response; in the valid forward direction, the full-band "
+            "profiles predict 1,864-1,932 km on the MGEX grid, consistent with "
+            "the observed 1,862 +/- 112 km. The legacy 3,536 km constant-factor "
+            "reverse estimate is retained only as an audit value, not as a unique "
+            "calibration, because the simulated transfer is scale-dependent. "
+            "The transition parametrization R_trans = xi R_T requires xi ~ 4e8, "
+            "~3e7x the constant-density recovery radius; this quantifies the "
+            "shear-recovery transfer function that the soliton profile must supply."
         ),
     }
 

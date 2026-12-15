@@ -1,0 +1,57 @@
+{
+  "line_name": "[O III] 5007 (JWST NIRSpec tip)",
+  "n_channels": 16,
+  "sigma_lsf_kms": 127.0,
+  "sigma2_broad_int_kms": 90.0,
+  "single_component": {
+    "A1": 16.74909963946502,
+    "A1_err": 0.2965640879042918,
+    "v0_kms": -197.98881891325496,
+    "v0_err_kms": 2.9983448199754554,
+    "sigma_obs_kms": 158.1058808438919,
+    "sigma_obs_err_kms": 3.5664951480002505,
+    "sigma_int_kms": 94.17255203838823,
+    "sigma_int_err_kms": 5.9877729199712695,
+    "continuum": -0.05478318758408011,
+    "chi2": 39.00259667914696,
+    "dof": 12,
+    "chi2_red": 3.2502163899289136,
+    "bic": 50.09295156810609,
+    "aic": 47.00259667914696
+  },
+  "two_component_lsf": {
+    "A1": 0.0,
+    "v0_kms": -198.23381525307008,
+    "sigma1_int_kms": 71.42693274098234,
+    "A2": 16.85683865147317,
+    "sigma2_int_fixed_kms": 90.0,
+    "continuum": -0.035183746648696765,
+    "f_broad_best": 1.0,
+    "chi2": 39.46233732078412,
+    "dof": 11,
+    "chi2_red": 3.587485210980375,
+    "bic": 53.32528093198303,
+    "aic": 49.46233732078412
+  },
+  "model_selection": {
+    "delta_bic_2comp_minus_1comp": 3.232329363876943,
+    "delta_aic_2comp_minus_1comp": 2.459740641637161,
+    "preferred_model": "single_component",
+    "lsf_resolution_regime": "LSF-limited (sigma_lsf > sigma_broad_int; single vs two-component separation is weakly constrained by G140M resolution and must be quantified by the profile upper limit)"
+  },
+  "broad_wing_profile_limits": {
+    "s1_free_0_to_85_kms": {
+      "f_broad_best": 0.99,
+      "f_broad_upper_95cl": 1.0,
+      "delta_chi2_null_vs_min": 1.6691369136998802,
+      "chi2_min": 39.47305995491642
+    },
+    "s1_fixed_keck_31_kms": {
+      "f_broad_best": 0.99,
+      "f_broad_upper_95cl": 1.0,
+      "delta_chi2_null_vs_min": 53.22768149920816,
+      "chi2_min": 39.55319586368111
+    }
+  },
+  "input_file": "data/rbh1_oiii_5007_cube_noddiff.dat"
+}

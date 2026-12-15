@@ -153,70 +153,198 @@ import json, os, sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from core.scalar_field import screening_y_two_branch
+A0_MOND = 1.2e-10  # m/s^2, matching core/scalar_field.py screening_y_two_branch
 
 # Selected two-branch kinetic action P_{,X} = k sqrt(xi) + 2 xi (k = 16.03, zero free parameters):
-# For a condensing clump of radius R_clump = 0.5 kpc (half the 1 kpc wake width),
-# g_N = (4*pi/3) * G * rho * R_clump (in SI), y_tb = screening_y_two_branch(g_N),
-# and under orthogonal two-sector quadrature G_eff / G = sqrt(1 + (2 * y_tb)^2).
+# Under the action-derived additive force law (Paper 0, g_obs = g_N + a_phi),
+# the radial effective-coupling ratio is G_eff / G = 1 + 2 * y_tb (recovering
+# 1 + alpha_0^2 = 3 at unit linear response y_tb = 1).
+#
+# Isolated-clump evaluations are archived here strictly as algebraic/scale controls
+# alongside the coupled-gradient additive comparator and the noncanonical quadrature
+# comparator; the canonical embedded-environment closure in GX's outer halo is computed
+# in scripts/steps/step_07_efe_jeans.py (results/step_07_efe_jeans.json).
 G_SI = 6.6743e-11
 m_p_SI = 1.6726219e-27
 kpc_m = 3.08567758e19
 R_clump_m = 0.5 * kpc_m
+from scipy.optimize import brentq
+
+
+def coupled_gradient_ratio(g_n_si):
+    """Deep-tail coupled-gradient additive ratio r satisfying r(1 + r) = a_0 / g_N
+    (Paper 0 / Paper 6 coupled-gradient comparator), returning G_eff/G = 1 + r."""
+    q = A0_MOND / max(g_n_si, 1e-30)
+    r = 0.5 * (-1.0 + np.sqrt(1.0 + 4.0 * q))
+    return float(1.0 + r)
+
 
 def two_branch_boost(n_cm3_val):
     rho_si = n_cm3_val * 1e6 * m_p_SI
     g_n_si = (4.0 / 3.0) * np.pi * G_SI * rho_si * R_clump_m
     y_tb = float(screening_y_two_branch(g_n_si))
-    g_eff_ratio = float(np.sqrt(1.0 + (2.0 * y_tb) ** 2))
-    return y_tb, g_eff_ratio
+    g_eff_ratio_add = float(1.0 + 2.0 * y_tb)
+    g_eff_ratio_coupled = coupled_gradient_ratio(g_n_si)
+    g_eff_ratio_quad = float(np.sqrt(1.0 + (2.0 * y_tb) ** 2))
+    return y_tb, g_eff_ratio_add, g_eff_ratio_coupled, g_eff_ratio_quad
 
-y_tb_amb, G_eff_tb_amb = two_branch_boost(n_amb)
+
+def self_consistent_jeans(n_cm3_val, norm_factor=1.0, force_mode="additive_uncoupled"):
+    """Self-consistent isolated-clump Jeans solve:
+        lambda_J = norm_factor * c_s / sqrt(G_eff(R) * rho),  R = lambda_J / 2,
+        g_N(R) = (4 pi / 3) G rho R.
+    norm_factor = 1.0 gives the shorthand convention; norm_factor = sqrt(pi) gives
+    the standard linear dispersion-relation convention (M_J = pi^{5/2}/6 c_s^3 / (G_eff^{3/2} rho^{1/2})).
+    """
+    rho_cgs = n_cm3_val * m_p
+    rho_si = n_cm3_val * 1e6 * m_p_SI
+    l_j_newt_m = (norm_factor * c_s_amb / np.sqrt(G * rho_cgs)) / 100.0
+
+    def g_eff_of_r(r_m):
+        g_n = (4.0 / 3.0) * np.pi * G_SI * rho_si * r_m
+        if force_mode == "coupled_gradient":
+            return coupled_gradient_ratio(g_n), float(screening_y_two_branch(g_n))
+        y_val = float(screening_y_two_branch(g_n))
+        return float(1.0 + 2.0 * y_val), y_val
+
+    def resid(r_m):
+        geff, _ = g_eff_of_r(r_m)
+        return r_m - 0.5 * l_j_newt_m / np.sqrt(geff)
+
+    r_sc_m = brentq(resid, 1e-4 * kpc_m, 200.0 * kpc_m, xtol=1e-12, rtol=1e-12)
+    res_check = abs(resid(r_sc_m)) / r_sc_m
+    geff_sc, y_sc = g_eff_of_r(r_sc_m)
+    l_j_sc_kpc = 2.0 * r_sc_m / kpc_m
+    m_j_sc_msun = (4.0 / 3.0) * np.pi * (r_sc_m * 100.0) ** 3 * rho_cgs / M_sun_g
+    return {
+        "y_two_branch": float(y_sc),
+        "G_eff_over_G": float(geff_sc),
+        "lambda_J_kpc": float(l_j_sc_kpc),
+        "R_clump_kpc": float(0.5 * l_j_sc_kpc),
+        "M_J_Msun": float(m_j_sc_msun),
+        "relative_root_residual": float(res_check),
+    }
+
+
+# Algebraic validation controls (unit-response bare limit & deep-tail asymptotic)
+unit_y = 1.0
+unit_geff_additive = 1.0 + 2.0 * unit_y
+unit_geff_quadrature = float(np.sqrt(1.0 + (2.0 * unit_y) ** 2))
+g_deep_test = 1e-18
+y_deep_test = float(screening_y_two_branch(g_deep_test))
+deep_asymp_ratio = float(y_deep_test * np.sqrt(4.0 * g_deep_test / A0_MOND))
+
+y_tb_amb, G_eff_tb_amb, G_eff_cpl_amb, G_eff_tb_amb_quad = two_branch_boost(n_amb)
 M_J_tb_amb = float(M_J_amb / (G_eff_tb_amb ** 1.5))
 L_J_tb_amb = float(L_J_amb / np.sqrt(G_eff_tb_amb))
 rho_crit_tb_amb = float(G_eff_tb_amb ** 3)
+sc_shorthand_amb = self_consistent_jeans(n_amb, norm_factor=1.0, force_mode="additive_uncoupled")
+sc_dispersion_amb = self_consistent_jeans(n_amb, norm_factor=np.sqrt(np.pi), force_mode="additive_uncoupled")
 
 for row in compressed_table:
-    ytb, geff = two_branch_boost(row["n_cm3"])
-    row["y_two_branch"] = ytb
-    row["G_eff_over_G_two_branch"] = geff
-    row["M_J_two_branch_Msun"] = float(row["M_J_Msun"] / (geff ** 1.5))
-    row["lambda_J_two_branch_kpc"] = float((c_s_amb / np.sqrt(G * (row["n_cm3"] * m_p)) / kpc_cm) / np.sqrt(geff))
-    row["rho_crit_reduction_two_branch"] = float(geff ** 3)
+    ytb, geff, geff_cpl, geff_q = two_branch_boost(row["n_cm3"])
+    sc_sh = self_consistent_jeans(row["n_cm3"], norm_factor=1.0, force_mode="additive_uncoupled")
+    sc_disp = self_consistent_jeans(row["n_cm3"], norm_factor=np.sqrt(np.pi), force_mode="additive_uncoupled")
+    sc_cpl = self_consistent_jeans(row["n_cm3"], norm_factor=1.0, force_mode="coupled_gradient")
+    row["y_two_branch_fixed_0p5kpc"] = ytb
+    row["G_eff_over_G_additive_fixed_0p5kpc"] = geff
+    row["G_eff_over_G_coupled_fixed_0p5kpc"] = geff_cpl
+    row["G_eff_over_G_noncanonical_quadrature_comparator"] = geff_q
+    row["M_J_additive_fixed_0p5kpc_Msun"] = float(row["M_J_Msun"] / (geff ** 1.5))
+    row["lambda_J_additive_fixed_0p5kpc_kpc"] = float((c_s_amb / np.sqrt(G * (row["n_cm3"] * m_p)) / kpc_cm) / np.sqrt(geff))
+    row["self_consistent_additive_shorthand_NJ1"] = sc_sh
+    row["self_consistent_additive_dispersion_NJ_sqrt_pi"] = sc_disp
+    row["self_consistent_coupled_gradient_shorthand_NJ1"] = sc_cpl
+
+# Cross-reference canonical embedded-environment EFE closure from step_07_efe_jeans.json
+efe_summary = None
+efe_path = Path(__file__).resolve().parents[2] / "results" / "step_07_efe_jeans.json"
+if efe_path.exists():
+    efe_data = json.loads(efe_path.read_text())
+    fil_prof = efe_data["filament_interior_track"]["profile"]
+    efe_summary = {
+        "source": "results/step_07_efe_jeans.json",
+        "r_core_kpc": fil_prof[0]["r_kpc"],
+        "coupling_core": fil_prof[0]["coupling_over_G"],
+        "r_tip_kpc": fil_prof[-1]["r_kpc"],
+        "coupling_tip": fil_prof[-1]["coupling_over_G"],
+        "filament_n_cm3": efe_data["filament_interior_track"]["n_cm3"],
+        "filament_M_J_Newtonian_Msun": efe_data["filament_interior_track"]["newtonian_jeans_mass_msun"],
+        "filament_M_J_tip_Msun": efe_data["filament_interior_track"]["jeans_mass_at_tip_msun"],
+        "status": "canonical_embedded_environment_closure",
+    }
+
+sc_masses_sh = [r["self_consistent_additive_shorthand_NJ1"]["M_J_Msun"] for r in compressed_table]
+sc_masses_disp = [r["self_consistent_additive_dispersion_NJ_sqrt_pi"]["M_J_Msun"] for r in compressed_table]
+t_ff_0p1_add_myr = float((t_ff_yr / 1e6) / np.sqrt(two_branch_boost(0.1)[1]))
+t_ff_0p1_sc_myr = float((t_ff_yr / 1e6) / np.sqrt(compressed_table[1]["self_consistent_additive_shorthand_NJ1"]["G_eff_over_G"]))
 
 out = {
+    "role": "isolated_control_and_normalization_audit",
+    "canonical_closure_reference": "results/step_07_efe_jeans.json",
+    "validation_controls": {
+        "unit_response_y_eq_1_additive": float(unit_geff_additive),
+        "unit_response_bare_coupling_expected": float(1.0 + alpha0_sq),
+        "unit_response_additive_matches_bare_limit": bool(np.isclose(unit_geff_additive, 1.0 + alpha0_sq)),
+        "unit_response_noncanonical_quadrature": float(unit_geff_quadrature),
+        "deep_tail_asymptotic_y_sqrt_4gN_over_a0": deep_asymp_ratio,
+        "deep_tail_asymptotic_formula": "y_tb -> sqrt(a_0 / (4 g_N)) as g_N -> 0",
+    },
     "ambient": {
-        "T_K": T_amb, "n_cm3": n_amb, "c_s_kms": float(c_s_amb/1e5),
-        "M_J_Newtonian_Msun": float(M_J_amb),
-        "lambda_J_kpc": float(L_J_amb),
+        "T_K": T_amb, "n_cm3": n_amb, "c_s_kms": float(c_s_amb / 1e5),
+        "M_J_Newtonian_shorthand_Msun": float(M_J_amb),
+        "lambda_J_shorthand_kpc": float(L_J_amb),
         "M_J_tilde_bare_Msun": float(M_J_tilde_amb),
-        "lambda_J_tilde_kpc": float(L_J_amb/np.sqrt(1+alpha0_sq)),
-        "two_branch_selected_action": {
+        "lambda_J_tilde_kpc": float(L_J_amb / np.sqrt(1 + alpha0_sq)),
+        "isolated_fixed_scale_control_0p5kpc": {
+            "label": "fixed_scale_instability_control_not_self_consistent_jeans_mass",
             "R_clump_kpc": 0.5,
             "y_two_branch": y_tb_amb,
-            "G_eff_over_G": G_eff_tb_amb,
-            "M_J_two_branch_Msun": M_J_tb_amb,
-            "lambda_J_two_branch_kpc": L_J_tb_amb,
-            "rho_crit_reduction_factor": rho_crit_tb_amb,
+            "G_eff_over_G_additive": G_eff_tb_amb,
+            "G_eff_over_G_coupled_gradient": G_eff_cpl_amb,
+            "G_eff_over_G_noncanonical_quadrature_comparator": G_eff_tb_amb_quad,
+            "M_J_additive_Msun": M_J_tb_amb,
+            "lambda_J_additive_kpc": L_J_tb_amb,
         },
+        "isolated_self_consistent_additive_shorthand_NJ1": sc_shorthand_amb,
+        "isolated_self_consistent_additive_dispersion_NJ_sqrt_pi": sc_dispersion_amb,
     },
     "bare_coupling": {
         "beta_A": beta_A, "alpha0_sq": alpha0_sq,
         "G_eff_over_G": 1 + alpha0_sq,
-        "M_J_reduction_factor": float(1/reduction),
+        "M_J_reduction_factor": float(1 / reduction),
         "rho_crit_reduction_factor": float(rho_crit_factor),
     },
     "timescales": {
         "core_transit_days": float(t_core_days),
-        "wake_transit_Myr": float(t_wake_yr/1e6),
-        "free_fall_Myr_at_n_0p1_cm3": float(t_ff_yr/1e6),
-        "free_fall_two_branch_Myr_at_n_0p1_cm3": float((t_ff_yr/1e6) / np.sqrt(two_branch_boost(0.1)[1])),
-        "wake_to_free_fall_ratio": float(t_wake_yr/t_ff_yr),
-        "interpretation": "Under the selected two-branch action (P_,X = k sqrt(xi) + 2 xi, k = 16.03), G_eff/G reaches 129x in the ambient CGM (n = 1e-3 cm^-3) and 12.9x at n = 0.1 cm^-3, reducing the Jeans mass across n = 1e-3 to 10 cm^-3 into the narrow band 0.89e6 - 6.25e6 M_sun (matching the observed RBH-1 wake clumps with zero free parameters) and cutting the n = 0.1 cm^-3 free-fall time to 83 Myr.",
+        "wake_transit_Myr": float(t_wake_yr / 1e6),
+        "free_fall_Myr_at_n_0p1_cm3": float(t_ff_yr / 1e6),
+        "free_fall_additive_fixed_0p5kpc_Myr_at_n_0p1_cm3": t_ff_0p1_add_myr,
+        "free_fall_self_consistent_additive_Myr_at_n_0p1_cm3": t_ff_0p1_sc_myr,
+        "wake_to_free_fall_ratio": float(t_wake_yr / t_ff_yr),
+        "interpretation": (
+            f"Isolated-clump additive control (G_eff/G = 1 + 2 y_tb, reducing exactly to 3.0 at y = 1; "
+            f"low-gradient asymptote y_tb -> sqrt(a_0 / (4 g_N))): solving R = lambda_J/2 self-consistently "
+            f"across n = 1e-3 to 100 cm^-3 yields a nearly density-independent predicted fragmentation band of "
+            f"{min(sc_masses_sh):.2e}-{max(sc_masses_sh):.2e} M_sun (shorthand N_J = 1) or "
+            f"{min(sc_masses_disp):.2e}-{max(sc_masses_disp):.2e} M_sun (standard dispersion convention N_J = sqrt(pi)), "
+            f"and cuts the n = 0.1 cm^-3 isolated free-fall time to {t_ff_0p1_sc_myr:.1f} Myr. "
+            "Because GX's external gravitational field dominates clump self-gravity throughout the outer halo, "
+            "this isolated solve is archived strictly as an algebraic/scale control; the canonical embedded-environment "
+            "closure is the EFE-truncated profile in results/step_07_efe_jeans.json (G_eff/G = 1.69 -> 25.86 from 2 to 70.9 kpc)."
+        ),
     },
+    "embedded_efe_canonical_reference": efe_summary,
     "compressed_density_table": compressed_table,
-    "contingency": "Closed on the selected two-branch kinetic action P_,X = k sqrt(xi) + 2 xi (k = 16.03, zero free parameters): low-gradient amplification y_tb ~ sqrt(a_0 / 2 g_N) places M_J in the 0.89e6 - 6.25e6 M_sun clump regime across all wake densities n = 1e-3 to 10 cm^-3 without free transfer parameters.",
+    "observational_provenance_note": (
+        "No measured individual clump-mass spectrum exists in the public RBH-1 catalog; "
+        "van Dokkum et al. (2023, 2025) constrain knot sizes (<= 1 kpc) and total wake stellar mass "
+        "(~2-3e8 M_sun). Fragmentation masses reported here are theoretical scale predictions, not direct matches "
+        "to measured individual clump masses."
+    ),
 }
-os.makedirs("results", exist_ok=True)
-with open("results/jeans_analysis.json", "w") as f:
+out_path = Path(__file__).resolve().parents[2] / "results" / "jeans_analysis.json"
+out_path.parent.mkdir(parents=True, exist_ok=True)
+with open(out_path, "w") as f:
     json.dump(out, f, indent=2)
-print("Wrote results/jeans_analysis.json")
+print(f"Wrote {out_path}")

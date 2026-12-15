@@ -599,17 +599,295 @@ Two Component (Thermal):
     return results
 
 
+# --- LSF-Convolved Real-Data Forward Model & Upper Limit ---
+def fit_lsf_convolved_line_profile(
+    velocity,
+    flux,
+    flux_err,
+    sigma_lsf=127.0,
+    sigma2_broad_int=90.0,
+    line_name="[O III] λ5007 (JWST NIRSpec)",
+):
+    """Forward-model the instrument LSF directly inside single-component and
+    two-component (narrow core + broad thermal wing) line-profile fits:
+
+        sigma_1,obs = sqrt(sigma_1,int^2 + sigma_lsf^2),
+        sigma_2,obs = sqrt(sigma_2,int^2 + sigma_lsf^2).
+
+    Enforces physical non-negative amplitudes (A1 >= 0, A2 >= 0) and computes:
+      - deconvolved intrinsic width sigma_1,int and uncertainty,
+      - single vs two-component Delta BIC / Delta AIC (fixed sigma_2,int = 90 km/s),
+      - exact profile-likelihood 95% CL upper limit (Delta chi2 = 2.706 one-sided
+        / 3.841 two-sided) on the broad-wing flux fraction f_broad = F_2 / (F_1 + F_2).
+    """
+    v = np.asarray(velocity, dtype=float)
+    f = np.asarray(flux, dtype=float)
+    fe = np.asarray(flux_err, dtype=float)
+    ok = np.isfinite(v) & np.isfinite(f) & np.isfinite(fe) & (fe > 0)
+    v, f, fe = v[ok], f[ok], fe[ok]
+    n = len(v)
+    if n < 6:
+        raise ValueError(f"Insufficient valid spectral channels ({n}) for line-profile fit.")
+
+    cont_mask = np.abs(v) > 500.0
+    c0 = float(np.median(f[cont_mask])) if np.sum(cont_mask) >= 3 else float(np.median(f))
+    pk_i = int(np.argmax(f - c0))
+    A0 = max(float(f[pk_i] - c0), 1e-6)
+    v0_init = float(v[pk_i])
+
+    # 1. Single-component LSF-convolved fit: params = [A1, v0, sigma1_int, cont]
+    def model_1(vv, A1, v0, s1_int, cont):
+        s1_obs = np.sqrt(s1_int ** 2 + sigma_lsf ** 2)
+        return A1 * np.exp(-0.5 * ((vv - v0) / s1_obs) ** 2) + cont
+
+    def chi2_1(p):
+        return float(np.sum(((f - model_1(v, *p)) / fe) ** 2))
+
+    res1 = minimize(
+        chi2_1,
+        [A0, v0_init, 50.0, c0],
+        method="L-BFGS-B",
+        bounds=[(0.0, None), (v0_init - 400.0, v0_init + 400.0), (0.0, 400.0), (None, None)],
+    )
+    # Also try curve_fit around optimum for covariance
+    p1 = res1.x
+    s1_obs_best = float(np.sqrt(p1[2] ** 2 + sigma_lsf ** 2))
+    c2_1 = float(res1.fun)
+    dof1 = max(n - 4, 1)
+    bic1 = float(c2_1 + 4.0 * np.log(n))
+    aic1 = float(c2_1 + 8.0)
+
+    # Observed-width fit directly for clean uncertainty propagation on sigma_obs
+    try:
+        popt_obs, pcov_obs = curve_fit(
+            single_component,
+            v, f,
+            p0=[max(p1[0], 1e-6), p1[1], max(s1_obs_best, 20.0), p1[3]],
+            sigma=fe,
+            absolute_sigma=True,
+            bounds=([0.0, v0_init - 400.0, 10.0, -np.inf], [np.inf, v0_init + 400.0, 600.0, np.inf]),
+            maxfev=10000,
+        )
+        perr_obs = np.sqrt(np.maximum(np.diag(pcov_obs), 0.0))
+        sig_obs_val = float(popt_obs[2])
+        sig_obs_err = float(perr_obs[2])
+        v0_val = float(popt_obs[1])
+        v0_err = float(perr_obs[1])
+        amp1_val = float(popt_obs[0])
+        amp1_err = float(perr_obs[0])
+    except Exception:
+        sig_obs_val, sig_obs_err = s1_obs_best, float("nan")
+        v0_val, v0_err = float(p1[1]), float("nan")
+        amp1_val, amp1_err = float(p1[0]), float("nan")
+
+    if sig_obs_val > sigma_lsf:
+        sig_int_val = float(np.sqrt(sig_obs_val ** 2 - sigma_lsf ** 2))
+        sig_int_err = float((sig_obs_val / sig_int_val) * sig_obs_err) if np.isfinite(sig_obs_err) else float("nan")
+    else:
+        sig_int_val = 0.0
+        sig_int_err = float("nan")
+
+    # 2. Two-component LSF-convolved fit with non-negative broad wing at fixed sigma2_broad_int
+    s2_obs = float(np.sqrt(sigma2_broad_int ** 2 + sigma_lsf ** 2))
+
+    def model_2(vv, A1, v0, s1_int, A2, cont):
+        s1_obs = np.sqrt(s1_int ** 2 + sigma_lsf ** 2)
+        return (
+            A1 * np.exp(-0.5 * ((vv - v0) / s1_obs) ** 2)
+            + A2 * np.exp(-0.5 * ((vv - v0) / s2_obs) ** 2)
+            + cont
+        )
+
+    def chi2_2(p):
+        return float(np.sum(((f - model_2(v, *p)) / fe) ** 2))
+
+    best2 = None
+    for s1_try in (20.0, 31.0, 60.0):
+        for a2_frac in (0.0, 0.05, 0.2):
+            r = minimize(
+                chi2_2,
+                [A0 * (1.0 - a2_frac), v0_val, s1_try, A0 * a2_frac, p1[3]],
+                method="L-BFGS-B",
+                bounds=[
+                    (0.0, None),
+                    (v0_val - 300.0, v0_val + 300.0),
+                    (0.0, min(sigma2_broad_int - 5.0, 85.0)),
+                    (0.0, None),
+                    (None, None),
+                ],
+            )
+            if best2 is None or r.fun < best2.fun:
+                best2 = r
+
+    p2 = best2.x
+    c2_2 = float(best2.fun)
+    dof2 = max(n - 5, 1)
+    bic2 = float(c2_2 + 5.0 * np.log(n))
+    aic2 = float(c2_2 + 10.0)
+    delta_bic = float(bic2 - bic1)
+    delta_aic = float(aic2 - aic1)
+
+    s1_obs_2 = float(np.sqrt(p2[2] ** 2 + sigma_lsf ** 2))
+    F1_2 = float(p2[0] * s1_obs_2)
+    F2_2 = float(p2[3] * s2_obs)
+    f_broad_best = float(F2_2 / (F1_2 + F2_2)) if (F1_2 + F2_2) > 0 else 0.0
+
+    # 3. Profile-likelihood upper limit on broad-wing flux fraction f_broad (fixing s1_int = 31 km/s Keck prior
+    #    and also profiling s1_int free in [0, 85] km/s), with O(1) normalized optimization variables.
+    def profile_fbroad_upper_limit(s1_fixed=None):
+        f_grid = np.linspace(0.0, 0.99, 100)
+        chi2_prof = np.empty_like(f_grid)
+        F0 = max(amp1_val * sig_obs_val, 1e-6)
+        s1_start = float(np.clip(sig_int_val if np.isfinite(sig_int_val) else 40.0, 5.0, 80.0))
+        for idx_f, fb in enumerate(f_grid):
+            def obj_fb(q):
+                if s1_fixed is not None:
+                    f_rel, dv0, cont = q[0], q[1] * 100.0, q[2]
+                    s1_i = s1_fixed
+                else:
+                    f_rel, dv0, s1_i, cont = q[0], q[1] * 100.0, q[2] * 50.0, q[3]
+                F_tot = f_rel * F0
+                v0 = v0_val + dv0
+                s1_o = np.sqrt(s1_i ** 2 + sigma_lsf ** 2)
+                A1 = F_tot * (1.0 - fb) / s1_o
+                A2 = F_tot * fb / s2_obs
+                pred = A1 * np.exp(-0.5 * ((v - v0) / s1_o) ** 2) + A2 * np.exp(-0.5 * ((v - v0) / s2_obs) ** 2) + cont
+                return float(np.sum(((f - pred) / fe) ** 2))
+
+            if s1_fixed is not None:
+                x0 = [1.0, 0.0, float(p1[3])]
+                bnds = [(0.0, 10.0), (-2.0, 2.0), (-10.0 * abs(A0), 10.0 * abs(A0))]
+            else:
+                x0 = [1.0, 0.0, s1_start / 50.0, float(p1[3])]
+                bnds = [(0.0, 10.0), (-2.0, 2.0), (0.0, 85.0 / 50.0), (-10.0 * abs(A0), 10.0 * abs(A0))]
+            r = minimize(obj_fb, x0, method="L-BFGS-B", bounds=bnds)
+            chi2_prof[idx_f] = r.fun
+        c2_min = float(np.min(chi2_prof))
+        i_min = int(np.argmin(chi2_prof))
+        above = np.where((np.arange(len(f_grid)) >= i_min) & (chi2_prof - c2_min >= 2.706))[0]
+        ul_95 = float(f_grid[above[0]]) if len(above) > 0 else 1.0
+        dchi2_vs_zero = float(chi2_prof[0] - c2_min)
+        return {
+            "f_broad_best": float(f_grid[i_min]),
+            "f_broad_upper_95cl": ul_95,
+            "delta_chi2_null_vs_min": dchi2_vs_zero,
+            "chi2_min": c2_min,
+        }
+
+    prof_free = profile_fbroad_upper_limit(s1_fixed=None)
+    prof_keck31 = profile_fbroad_upper_limit(s1_fixed=31.0)
+
+    return {
+        "line_name": line_name,
+        "n_channels": int(n),
+        "sigma_lsf_kms": float(sigma_lsf),
+        "sigma2_broad_int_kms": float(sigma2_broad_int),
+        "single_component": {
+            "A1": amp1_val,
+            "A1_err": amp1_err,
+            "v0_kms": v0_val,
+            "v0_err_kms": v0_err,
+            "sigma_obs_kms": sig_obs_val,
+            "sigma_obs_err_kms": sig_obs_err,
+            "sigma_int_kms": sig_int_val,
+            "sigma_int_err_kms": sig_int_err,
+            "continuum": float(p1[3]),
+            "chi2": c2_1,
+            "dof": int(dof1),
+            "chi2_red": float(c2_1 / dof1),
+            "bic": bic1,
+            "aic": aic1,
+        },
+        "two_component_lsf": {
+            "A1": float(p2[0]),
+            "v0_kms": float(p2[1]),
+            "sigma1_int_kms": float(p2[2]),
+            "A2": float(p2[3]),
+            "sigma2_int_fixed_kms": float(sigma2_broad_int),
+            "continuum": float(p2[4]),
+            "f_broad_best": f_broad_best,
+            "chi2": c2_2,
+            "dof": int(dof2),
+            "chi2_red": float(c2_2 / dof2),
+            "bic": bic2,
+            "aic": aic2,
+        },
+        "model_selection": {
+            "delta_bic_2comp_minus_1comp": delta_bic,
+            "delta_aic_2comp_minus_1comp": delta_aic,
+            "preferred_model": "single_component" if delta_bic > 0 else "two_component",
+            "lsf_resolution_regime": (
+                "LSF-limited (sigma_lsf > sigma_broad_int; single vs two-component separation "
+                "is weakly constrained by G140M resolution and must be quantified by the profile upper limit)"
+                if sigma_lsf > sigma2_broad_int else "spectrally_resolved"
+            ),
+        },
+        "broad_wing_profile_limits": {
+            "s1_free_0_to_85_kms": prof_free,
+            "s1_fixed_keck_31_kms": prof_keck31,
+        },
+    }
+
+
 # --- Main Execution ---
 if __name__ == '__main__':
+    import argparse
+    import json
     import os
-    output_dir = '../site/figures'
+    from pathlib import Path
+
+    parser = argparse.ArgumentParser(description="RBH-1 Line-Profile Decomposition Analysis")
+    parser.add_argument("--data", type=str, default=None, help="Path to extracted 3-column spectrum (velocity, flux, flux_err)")
+    parser.add_argument("--output-dir", type=str, default="../site/figures", help="Directory for output figures")
+    parser.add_argument("--output-json", type=str, default=None, help="Path to write machine-readable JSON fit summary")
+    parser.add_argument("--line-name", type=str, default="[O III] λ5007 (RBH-1 JWST)", help="Line label")
+    parser.add_argument("--sigma-lsf", type=float, default=127.0, help="Instrumental Gaussian LSF sigma in km/s (127 for G140M [OIII], 116 for Halpha, 0 for deconvolved)")
+    parser.add_argument("--sigma2-thermal", type=float, default=90.0, help="Fixed broad thermal width (km/s)")
+    parser.add_argument("--synthetic", action="store_true", help="Run synthetic injection-recovery validation suite instead of real JWST data")
+    args = parser.parse_args()
+
+    output_dir = args.output_dir
     os.makedirs(output_dir, exist_ok=True)
-    
+
+    # Default to real extracted JWST spectrum if --data not explicitly provided and --synthetic not set
+    if args.data is None and not args.synthetic:
+        repo_root = Path(__file__).resolve().parents[1]
+        default_real = repo_root / "data" / "rbh1_oiii_5007_cube_noddiff.dat"
+        if default_real.exists():
+            args.data = str(default_real)
+            if args.output_json is None:
+                args.output_json = str(repo_root / "results" / "line_profile_real_jwst.json")
+
+    if args.data is not None:
+        data_arr = np.loadtxt(args.data)
+        velocity = data_arr[:, 0]
+        flux = data_arr[:, 1]
+        flux_err = data_arr[:, 2]
+        res_lsf = fit_lsf_convolved_line_profile(
+            velocity,
+            flux,
+            flux_err,
+            sigma_lsf=args.sigma_lsf,
+            sigma2_broad_int=args.sigma2_thermal,
+            line_name=args.line_name,
+        )
+        res_lsf["input_file"] = str(args.data)
+        print(json.dumps(res_lsf, indent=2))
+        if args.output_json:
+            out_j = Path(args.output_json)
+            out_j.parent.mkdir(parents=True, exist_ok=True)
+            out_j.write_text(json.dumps(res_lsf, indent=2))
+            print(f"Saved real-data line-profile fit JSON to {out_j}")
+        sys.exit(0)
+
+    if not args.synthetic:
+        print("ERROR: No real spectrum supplied via --data and default extracted spectrum not found. "
+              "Run scripts/extract_oiii_profile.py first or pass --synthetic for methodology validation.")
+        sys.exit(1)
+
     print("\n" + "="*80)
-    print("RBH-1 LINE-PROFILE DECOMPOSITION: SYNTHETIC DATA TEST")
+    print("RBH-1 LINE-PROFILE DECOMPOSITION: SYNTHETIC VALIDATION SUITE (--synthetic)")
     print("="*80)
-    print("\nNOTE: Real RBH-1 spectral data not yet available.")
-    print("Generating synthetic spectrum to demonstrate methodology...")
     
     # Test Case 1: Pure cold gas (Soliton model prediction)
     print("\n\n" + "="*80)

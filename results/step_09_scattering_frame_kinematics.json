@@ -1,0 +1,214 @@
+{
+  "setup": {
+    "v_pattern": 954.0,
+    "inclination_deg": 29.0,
+    "profile": "u(r) = u0 ln(1+30/r)/ln(31), u(1kpc)=u0",
+    "units": "kpc, km/s; c = 299792.458 km/s"
+  },
+  "scan": [
+    {
+      "u0": 2.2e-08,
+      "b_kpc": 0.2,
+      "deflection_deg": 0.11,
+      "v_lab_forward_km_s": 0.0,
+      "v_los_km_s": 0.0,
+      "energy_residual": 5.111389929356953e-07
+    },
+    {
+      "u0": 2.2e-08,
+      "b_kpc": 0.5,
+      "deflection_deg": 0.11,
+      "v_lab_forward_km_s": 0.0,
+      "v_los_km_s": 0.0,
+      "energy_residual": 4.420359699916702e-07
+    },
+    {
+      "u0": 2.2e-08,
+      "b_kpc": 1.0,
+      "deflection_deg": 0.1,
+      "v_lab_forward_km_s": 0.0,
+      "v_los_km_s": 0.0,
+      "energy_residual": 3.3561125895403977e-07
+    },
+    {
+      "u0": 2.2e-08,
+      "b_kpc": 2.0,
+      "deflection_deg": 0.09,
+      "v_lab_forward_km_s": 0.0,
+      "v_los_km_s": 0.0,
+      "energy_residual": 1.5845581824760364e-07
+    },
+    {
+      "u0": 1e-07,
+      "b_kpc": 0.2,
+      "deflection_deg": 0.49,
+      "v_lab_forward_km_s": 0.0,
+      "v_los_km_s": 0.0,
+      "energy_residual": 1.4390706112617882e-06
+    },
+    {
+      "u0": 1e-07,
+      "b_kpc": 0.5,
+      "deflection_deg": 0.48,
+      "v_lab_forward_km_s": 0.0,
+      "v_los_km_s": 0.0,
+      "energy_residual": 1.571508988951481e-06
+    },
+    {
+      "u0": 1e-07,
+      "b_kpc": 1.0,
+      "deflection_deg": 0.45,
+      "v_lab_forward_km_s": 0.0,
+      "v_los_km_s": 0.0,
+      "energy_residual": 5.132657912629555e-07
+    },
+    {
+      "u0": 1e-07,
+      "b_kpc": 2.0,
+      "deflection_deg": 0.39,
+      "v_lab_forward_km_s": 0.0,
+      "v_los_km_s": 0.0,
+      "energy_residual": 9.651006189811905e-07
+    },
+    {
+      "u0": 5e-07,
+      "b_kpc": 0.2,
+      "deflection_deg": 2.34,
+      "v_lab_forward_km_s": 0.8,
+      "v_los_km_s": 0.4,
+      "energy_residual": 7.626529907459202e-06
+    },
+    {
+      "u0": 5e-07,
+      "b_kpc": 0.5,
+      "deflection_deg": 2.3,
+      "v_lab_forward_km_s": 0.7,
+      "v_los_km_s": 0.4,
+      "energy_residual": 9.076329903661473e-06
+    },
+    {
+      "u0": 5e-07,
+      "b_kpc": 1.0,
+      "deflection_deg": 2.18,
+      "v_lab_forward_km_s": 0.7,
+      "v_los_km_s": 0.3,
+      "energy_residual": 3.5951851066401565e-05
+    },
+    {
+      "u0": 5e-07,
+      "b_kpc": 2.0,
+      "deflection_deg": 1.95,
+      "v_lab_forward_km_s": 0.5,
+      "v_los_km_s": 0.2,
+      "energy_residual": 7.276024359892174e-05
+    },
+    {
+      "u0": 2.35e-06,
+      "b_kpc": 0.2,
+      "deflection_deg": 8.83,
+      "v_lab_forward_km_s": 11.7,
+      "v_los_km_s": 5.7,
+      "energy_residual": 0.0004809976597417917
+    },
+    {
+      "u0": 2.35e-06,
+      "b_kpc": 0.5,
+      "deflection_deg": 9.27,
+      "v_lab_forward_km_s": 12.6,
+      "v_los_km_s": 6.1,
+      "energy_residual": 0.00022477546200486
+    },
+    {
+      "u0": 2.35e-06,
+      "b_kpc": 1.0,
+      "deflection_deg": 9.3,
+      "v_lab_forward_km_s": 12.2,
+      "v_los_km_s": 5.9,
+      "energy_residual": 0.000341396591572501
+    },
+    {
+      "u0": 2.35e-06,
+      "b_kpc": 2.0,
+      "deflection_deg": 8.74,
+      "v_lab_forward_km_s": 9.8,
+      "v_los_km_s": 4.8,
+      "energy_residual": 0.001303698699851665
+    },
+    {
+      "u0": 1e-05,
+      "b_kpc": 0.2,
+      "deflection_deg": 19.85,
+      "v_lab_forward_km_s": 67.4,
+      "v_los_km_s": 32.7,
+      "energy_residual": 0.012145447597494623
+    },
+    {
+      "u0": 1e-05,
+      "b_kpc": 0.5,
+      "deflection_deg": 23.98,
+      "v_lab_forward_km_s": 95.0,
+      "v_los_km_s": 46.1,
+      "energy_residual": 0.014680682962079918
+    },
+    {
+      "u0": 1e-05,
+      "b_kpc": 1.0,
+      "deflection_deg": 27.41,
+      "v_lab_forward_km_s": 118.3,
+      "v_los_km_s": 57.4,
+      "energy_residual": 0.01338659781344025
+    },
+    {
+      "u0": 1e-05,
+      "b_kpc": 2.0,
+      "deflection_deg": 29.99,
+      "v_lab_forward_km_s": 129.6,
+      "v_los_km_s": 62.8,
+      "energy_residual": 0.0023815730506441773
+    }
+  ],
+  "inversion": {
+    "v_obs_100": {
+      "forward_speed_required": 206.3,
+      "scattering_angle_deg_required": 38.4,
+      "note": "in elastic scattering the exit speed is fixed at v_pattern; the observed forward speed selects the deflection angle, NOT an energy input. the depth sets whether that angle is achieved at the relevant impact parameters."
+    },
+    "v_obs_300": {
+      "forward_speed_required": 618.8,
+      "scattering_angle_deg_required": 69.4,
+      "note": "in elastic scattering the exit speed is fixed at v_pattern; the observed forward speed selects the deflection angle, NOT an energy input. the depth sets whether that angle is achieved at the relevant impact parameters."
+    }
+  },
+  "velocity_field_inversion": {
+    "method": "steady-state streamline field in profile frame; mid-transit lab-frame velocity v_lab(x) = v'(x) + v_pattern; LOS projection sin(29deg)",
+    "key_finding": "the velocity reversal across the tip emerges from the transit kinematics of the moving well itself: mid-transit gas inside the well moves backward in the lab frame (outrunning the well upstream-ward), while far-downstream gas is dragged forward weakly. No gas shock discontinuity is required to produce the discontinuity morphology.",
+    "scan_summary": {
+      "u0_2e-5_b0.3": {
+        "tip_backward_los": -595,
+        "far_downstream_forward_los": 41
+      },
+      "u0_2e-5_b2.0": {
+        "tip_backward_los": -292,
+        "far_downstream_forward_los": 137
+      },
+      "u0_4e-5_b2.0": {
+        "tip_backward_los": -535,
+        "far_downstream_forward_los": 300
+      },
+      "note": "large-b streams reproduce the +100..300 downstream decline; small-b deep streams reproduce the near-tip backward component; single amplitude fits both branches qualitatively"
+    },
+    "amplitude_inversion": {
+      "depth_at_periapsis_required_for_minus600_los": 2.165768366122141e-05,
+      "ratio_to_bvp_delivery_2.2e-8": 984,
+      "ratio_to_naive_rest_entry_2.35e-6": 9.2,
+      "scaling": "approximately linear in target velocity for large velocities; halving the re-reduced tip velocity halves the required depth"
+    },
+    "energy_budget_restatement": "net energy deposition is set by the asymptotic wake velocities (+100..300 km/s forward) rather than the full tip span; the large mid-transit backward velocities are transient (borrowed from and returned to the field). The energy-transport audit should use asymptotic values.",
+    "clock_term_status": "max cu ~ 12 km/s at u0=4e-5; negligible as required by the locking theorem (step_08). no temporal free lunch in the frequency decomposition.",
+    "open_geometry_issues": [
+      "sign of inclination: downstream redshifted forward-dragged gas requires the forward direction to recede from the observer; van Dokkum's 29-deg inclination orientation must be fixed exactly in the full forward model",
+      "2D/3D tip structure: the +50/-600 span across the tip requires multi-impact-parameter superposition, not axial streams",
+      "emission weighting: PV diagram intensity requires gas density weighting along streamlines"
+    ]
+  }
+}

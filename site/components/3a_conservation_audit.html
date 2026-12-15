@@ -1,0 +1,70 @@
+  <h2>2. The Conservation-Law Audit of the Standard Model</h2>
+
+  <p>Before any candidate interpretation is examined, the standard shocked-wake model is tested against conservation laws using only its own published inputs. Every quantity in this section is computed reproducibly in <code>scripts/steps/step_03_literature_conservation_audit.py</code> (<code>results/step_03_literature_conservation_audit.json</code>) from the published parameters of van Dokkum et al. (2026), Su &amp; Faucher-Giguère (2026), Kaul &amp; Oh (2026), and Islam et al. (2026). The audit is not a rhetorical comparison of models: each line below is an independent arithmetic failure internal to the standard interpretation.</p>
+
+  <h3>2.1 Momentum Conservation: The Braking Catastrophe</h3>
+  <p>
+    A perturber that transfers its momentum to swept-up gas obeys exact exponential braking in the CGM frame: $v_f = v_0 \exp(-f_p M_{\rm gas}/M_\bullet)$, with compression factor $f_p = 1 - 1/\chi = 2/3$ for a strong shock. To manufacture $2\times10^{8}\,M_\odot$ of wake stars at star-formation efficiency $\epsilon_{\rm SF}$, the black hole must sweep $M_{\rm gas} = 2\times10^{8}/\epsilon_{\rm SF}\,M_\odot$. Over the deprojected wake length $L_{\rm 3D} = 70.9$ kpc and flight time $t_{\rm wake} = 72.7$ Myr:
+  </p>
+  <ul>
+    <li>At $\epsilon_{\rm SF} = 1.0$ (100% efficiency, already unphysical): braking length $L_{\rm brake} = 10.6$ kpc — the perturber stalls after one-seventh of the wake; even the linear (optimistic) rescaling floor requires $v_0 \geq 7,314$ km/s.</li>
+    <li>At $\epsilon_{\rm SF} = 0.2$ (a generous realistic value): $L_{\rm brake} = 2.1$ kpc; linear floor $v_0 \geq 32,754$ km/s — an order of magnitude above the gravitational-wave recoil ceiling.</li>
+    <li>At $\epsilon_{\rm SF} = 0.1$: $L_{\rm brake} = 1.1$ kpc; linear floor $v_0 \geq 64,554$ km/s.</li>
+  </ul>
+  <p>
+    Rescue by mass-to-light revision fails independently. A realistic recoil ($v_0 = 1,500$ km/s) requires the wake stellar mass to be overestimated by $R_{M/L} = 74$–$147\times$ at $\epsilon_{\rm SF} = 0.2$–$0.1$; even the GR super-kick ceiling ($v_0 = 5,000$ km/s) requires $20$–$40\times$. Yet exact Kroupa IMF integration against the 72.7 Myr main-sequence turnoff ($m_{\rm TO} \approx 6\,M_\odot$) caps the bottom-light reduction at $1/0.245 = 4.1\times$ — deleting every star below the turnoff recovers less than one-fifth of the factor required at realistic recoil, and extreme top-heavy slopes gain at most another factor of two. Momentum conservation alone closes the swept-up star-formation channel.
+  </p>
+
+  <h3>2.2 Baryon Conservation and the Tip Radiative-Power Violation</h3>
+  <p>
+    The published interception rate $\dot{M}_{\rm in} = 0.7\,M_\odot\,{\rm yr}^{-1}$ across the $R_{\rm limb} = 4$ kpc bow limb sweeps $5.1\times10^{7}\,M_\odot$ over the 72.7 Myr flight time — one-quarter of the $2\times10^{8}\,M_\odot$ wake stellar mass, a required efficiency of 393%. Across the actual $1.5$ kpc tip aperture the intercepted mass is $7.2\times10^{6}\,M_\odot$, a required efficiency of 2,796%. Baryon conservation therefore independently requires the wake gas to be pre-existing cold material the perturber encounters rather than ambient CGM it sweeps up.
+  </p>
+
+<figure style="margin: 30px 0;">
+    <img src="figures/figure_03_conservation_audit.png" alt="Conservation-law audit" style="width: 100%; height: auto; border-radius: 4px;">
+    <figcaption style="margin-top: 10px; font-size: 13px; color: #495773; font-style: italic; line-height: 1.4;">
+        Figure 3: Conservation-Law Failure of the Standard Model (step\_03). (a) Exact CGM-frame momentum braking truncates the wake within $L_{\rm brake} = 1$–$11$ kpc across the efficiency range; sustaining the full 70.9 kpc length requires initial velocities of $7,300$–$128,000$ km/s across the two mass normalizations even under the linear-rescaling floor, against the gravitational-wave recoil band (realistic $1{,}500$ km/s up to the GR super-kick ceiling of $5{,}000$ km/s); both mass normalizations are shown. (b) The intercepted baryon budget requires conversion efficiencies of 393% at the 4 kpc limb and 2,796% at the 1.5 kpc tip — 4 to 28 times the 100% physical ceiling.
+    </figcaption>
+</figure>
+  <p>
+    The power budget fails in the same direction. The mechanical power entering the tip aperture is $\dot{E}_{\rm kin,tip} = \tfrac{1}{2}\dot{M}_{\rm in,tip} v_\bullet^2 = 2.8\times10^{40}$ erg s$^{-1}$, while the observed tip [O III]$\lambda 5007$ luminosity alone is $1.9\times10^{41}$ erg s$^{-1}$ — $6.7\times$ the total mechanical input. At the standard 1–5% [O III]-to-bolometric conversion for shock emission, the implied bolometric output exceeds the tip mechanical power by $135$–$673\times$, and the full 4 kpc limb power by $19$–$95\times$. The tip radiates far more energy than the standard model supplies to it.
+  </p>
+
+  <h3>2.3 The Reference-Frame Audit</h3>
+  <p>
+    The kinematic inference chain of van Dokkum et al. (2026, Eqs. 1–5) omits the CGM-frame compression factor $(1 - 1/\chi) = 2/3$ in the post-shock velocity projection and the $\cos^2\theta = 0.25$ limb factor at the fitted $\theta = 60^{\circ}$. Restoring both within the model's own assumptions shifts the solution to $v_\bullet \cos i = 1,252$ km/s, $i = 20.3^{\circ}$, $v_\bullet = 1,334$ km/s, and raises the post-shock temperature from $1.24\times10^{7}$ K to $2.43\times10^{7}$ K — a factor of 1.96. Every downstream quantity in the standard analysis (Mach number, cooling length, shock age) inherits this shift; the corrected values worsen the cooling bottleneck rather than relieving it.
+  </p>
+
+  <h3>2.4 The Host-Galaxy Virial Audit</h3>
+  <p>
+    GX's measured properties bound the environment independently of any wake model. The Kormendy &amp; Ho (2013) $M_{\rm BH}$–$\sigma$ relation at $\sigma_{\rm gal} = 60\pm7$ km/s implies $M_{\rm BH} \approx 1.6\times10^{6}\,M_\odot$ ($1.7\times10^{6}\,M_\odot$ on the Reines &amp; Volonteri 2015 star-forming calibration) — the inferred $2\times10^{7}\,M_\odot$ perturber is $12.6\times$ above the scaling relation for its host, an inflation requiring RBH-1's progenitor to have been essentially the entire bulge. The virial temperature of GX's halo is $T_{\rm vir} = (\mu m_p/k_B)\sigma_{\rm gal}^2 = 2.6\times10^{5}$ K and the virial radius at $z = 0.964$ is $R_{\rm vir} \approx 70$ kpc — placing the deprojected wake tip (70.9 kpc) at the virial edge, where the hydrostatic corona assumed by the shock models ($T_{\rm pre} = 1.6\times10^{6}$ K fitted at 64 kpc, $6.1\times$ the virial temperature) cannot exist in pressure equilibrium. The circumgalactic medium at the tip is the low-density halo outskirts, not the hot inner corona the photoionization fits assume.
+  </p>
+
+  <h3>2.5 The Wind-Fuel Audit (Su &amp; Faucher-Giguère 2026)</h3>
+  <p>
+    The wind-driven double-shock alternative requires sustained momentum flux $\dot{p}_{\rm wind} = 6\times10^{32}$ dyn over the wake lifetime. At $v_\bullet = 954$ km/s in an $n = 10^{-3}$ cm$^{-3}$ medium, Bondi accretion delivers $3.8\times10^{-9}\,M_\odot\,{\rm yr}^{-1}$ — a total of $0.28\,M_\odot$ over 72.7 Myr, against a required wind mass of $6.9\times10^{6}\,M_\odot$ at a 1,000 km/s terminal speed. The gravitationally bound radius at the perturber's speed is $R_{\rm bound} = GM_\bullet/v_\bullet^2 = 0.095$ pc, inside which a Toomre-stable disk holds at most $2\times10^{4}$–$2\times10^{5}\,M_\odot$ — the required wind mass exceeds the available bound reservoir by $35$–$346\times$. The engine is starved by more than an order of magnitude even before radiative efficiency is considered. The admitted X-ray luminosity in this picture ($L_{2\text{–}10\,{\rm keV}} \approx 2\times10^{42}$ erg s$^{-1}$) would imply an unobscured UV apparent magnitude $m_{\rm AB} \approx 24.5$ at the tip — four magnitudes brighter than the Cycle 30 HST point-source limit.
+  </p>
+
+  <h3>2.6 The Multiphase Cloud-Survival Collapse</h3>
+  <p>
+    The hydrodynamic prerequisite for wake star formation — cold gas surviving the interaction — fails under current cloud-crushing physics (George, Das, &amp; Gronke 2025). At the post-shock overdensity $\chi \approx 1,400$, Mach $\mathcal{M} \approx 8$, $Z = 0.2\,Z_\odot$ conditions of the wake, the critical survival radius exceeds the tip width (0.6–6 kpc against a $\sim$1 kpc nose), and high-$\chi$ penalties lengthen destruction further. The Kaul &amp; Oh (2026) rescue requires a hand-seeded cold shell already in place — which is precisely the pre-existing-gas configuration the conservation audits independently demand, and which no longer requires the black hole to have manufactured anything.
+  </p>
+
+    <h3>2.7 The Progenitor-Reconstruction Audit (Islam et al. 2026)</h3>
+  <p>
+    Islam et al. (2026) reconstruct the progenitor binary of the recoiling black hole, combining the measured runaway velocity with numerical-relativity and perturbation-theory recoil predictions to infer a precessing binary at mass ratio $m_1/m_2 \lesssim 6$ with a highly spinning primary ($\chi \sim 0.75$), merged $\sim 70$ Myr ago, and concluding that GX formed through a major gas-rich merger at mass ratio $\lesssim 4$. The reconstruction is internally consistent as far as it goes, but three features of its load-bearing structure survive audit poorly.
+  </p>
+  <ul>
+    <li><strong>The inference chain is circular in the audited velocity.</strong> Every constraint in the reconstruction — the mass-ratio ceiling, the high-spin requirement, the precession inference — is keyed to the runaway speed $954^{+110}_{-126}$ km/s, which is not measured independently of the wake kinematics. It is inferred from the same tip velocity discontinuity whose amplitude Section 3 shows to be artifact-contaminated in the archive reduction. A downward revision of the kinematic step propagates nonlinearly through the recoil mapping: lower recoil requires neither the extreme spin nor the finely tuned precessing configuration, and the wet-merger inference weakens with it. The reconstruction therefore inherits the calibration systematic quantified in this paper rather than constraining the object independently of it.</li>
+    <li><strong>The dead engine against the live wind.</strong> The same literature that adopts the recoil reconstruction also requires, in the wind-driven wake model, a sustained radiatively efficient engine powering the interaction. The ejection reconstruction forbids it: a recoiling black hole carries only its gravitationally bound reservoir — computed in Section 2.5 to a Bondi-starved $0.28\,M_\odot$ over the wake lifetime at the inferred speed — and cannot sustain the wind momentum flux the double-shock model requires. The two papers' premises are mutually exclusive: either the engine remained active, in which case it was not ejected with a starved reservoir, or it was ejected as reconstructed, in which case the wind model's power source does not exist.</li>
+    <li><strong>The violent origin against the quiescent medium.</strong> A major gas-rich merger 70 Myr before the observations — short against halo relaxation timescales — should leave a kinematically disturbed circumgalactic environment. The observed wake gas is instead cold and quiescent, with line widths of tens of km/s rather than the merger-driven turbulent widths expected on these timescales. The merger hypothesis sits in tension with the medium it must invoke the gas to reside in — while, notably, independently motivating exactly the abundant cold-gas supply that the pre-existing-filament interpretation requires.</li>
+  </ul>
+  <p>
+    None of this excludes the recoil reconstruction; it establishes that the reconstruction is not independent evidence for the standard picture, since its central input is the quantity the data audit places in question, and its environmental implications are selectively adopted.
+  </p>
+
+<div class="result-box">
+  <p><strong>Audit verdict.</strong> The standard model fails six independent conservation or boundary-condition tests at the order-of-magnitude level: momentum (braking within 1–2 kpc at realistic efficiency), baryon budget (400–2,800% required efficiency), radiative power (6.7–673$\times$ deficit), reference frame (internal inconsistency shifting $v_\bullet$ to 1,334 km/s), host virial structure (hot corona impossible at the tip radius), and engine fuel supply (35–346$\times$ shortfall). These failures do not by themselves validate any alternative. They establish that the published parameter values — in particular the 650 km/s velocity step and the $2\times10^{7}\,M_\odot$ mass — are model-dependent products of an interpretation that violates its own inputs, and cannot be adopted as hard constraints on any theory, including this one.</p>
+  </div>
+
+  

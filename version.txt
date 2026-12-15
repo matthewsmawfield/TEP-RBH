@@ -1,5 +1,5 @@
-v0.5 (Blantyre) — 17 October 2026 — Two-branch kinetic soliton solve, Jeans kinematic audit, and corpus resync
+v0.6 (Blantyre) — 15 December 2026 — JWST NIRSpec IFU re-reduction, external-field Jeans stability, and embedded two-branch wake solver
 
-- Re-solved the forced spherical boundary-value problem under the selected two-branch kinetic sector (P_,X = k sqrt(xi) + 2xi, k = 16.03): two-branch exterior shear enhancement 3.28x at 1 kpc, 32.8x at 10 kpc, with shear-recovery radius R_s = sqrt(GM/g_t)
-- Expanded the Jeans kinematic and emission-line wake analysis and aligned the optical and dynamical sections with the unified (3+1) ADM unstretched-space metric
-- Rolled companion citations forward and synchronized the shared core library
+- Completed direct JWST MAST NIRSpec IFU cube extraction and line-profile audits for [O III] and H-alpha across the RBH-1 wake alongside momentum- and energy-conservation budget tests against runaway-SMBH bow-shock models
+- Solved the embedded two-branch axisymmetric boundary-value profile and external-field Jeans stability criterion across the wake filament geometry
+- Aligned temporal-topology soliton terminology with the standalone chronometric corpus and synchronized companion citations

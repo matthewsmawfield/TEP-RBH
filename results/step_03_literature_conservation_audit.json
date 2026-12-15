@@ -1,0 +1,211 @@
+{
+  "provenance": {
+    "purpose": "TEP-RBH v0.6 forensic conservation-law, kinematic, spectral, and multiphase audit of the 2023-2026 RBH-1 literature",
+    "targets": [
+      "van Dokkum et al. 2026 (ApJL, arXiv:2512.04166v2)",
+      "Su & Faucher-Giguere 2026 (arXiv:2611.21738)",
+      "Kaul & Oh 2026 (MNRAS, arXiv:2604.13155)",
+      "Islam, Venumadhav, & Wadekar 2026 (PRL 137, 031404, arXiv:2601.18986v2)"
+    ]
+  },
+  "momentum_braking_and_imf_audit": {
+    "equation": "v_f = v_0 exp(-f_p M_gas / M_BH), f_p = 1 - 1/chi = 2/3",
+    "deprojected_wake_length_kpc": 70.88795220814585,
+    "wake_flight_time_myr": 72.6558577358538,
+    "braking_table": [
+      {
+        "M_bh_msun": 20000000.0,
+        "epsilon_SF": 1.0,
+        "M_gas_swept_msun": 200000000.0,
+        "braking_exponent_fp_Mgas_over_Mbh": 6.666666666666668,
+        "braking_length_L_brake_kpc": 10.633192831221875,
+        "final_vf_if_v0_5000_km_s": 6.363169006699034,
+        "required_v0_exact_km_s": 749626.4824929569,
+        "required_v0_linear_floor_km_s": 7314.000000000001,
+        "exceeds_gr_superkick_ceiling_even_at_linear_floor": true,
+        "R_ML_reduction_needed_v0_1500": 14.731118633846961,
+        "R_ML_reduction_needed_v0_5000": 4.024478034533093
+      },
+      {
+        "M_bh_msun": 20000000.0,
+        "epsilon_SF": 0.2,
+        "M_gas_swept_msun": 1000000000.0,
+        "braking_exponent_fp_Mgas_over_Mbh": 33.333333333333336,
+        "braking_length_L_brake_kpc": 2.126638566244375,
+        "final_vf_if_v0_5000_km_s": 1.669118897682499e-11,
+        "required_v0_exact_km_s": null,
+        "required_v0_linear_floor_km_s": 32754.000000000004,
+        "exceeds_gr_superkick_ceiling_even_at_linear_floor": true,
+        "R_ML_reduction_needed_v0_1500": 73.6555931692348,
+        "R_ML_reduction_needed_v0_5000": 20.122390172665465
+      },
+      {
+        "M_bh_msun": 20000000.0,
+        "epsilon_SF": 0.1,
+        "M_gas_swept_msun": 2000000000.0,
+        "braking_exponent_fp_Mgas_over_Mbh": 66.66666666666667,
+        "braking_length_L_brake_kpc": 1.0633192831221876,
+        "final_vf_if_v0_5000_km_s": 5.571915789201682e-26,
+        "required_v0_exact_km_s": null,
+        "required_v0_linear_floor_km_s": 64554.00000000001,
+        "exceeds_gr_superkick_ceiling_even_at_linear_floor": true,
+        "R_ML_reduction_needed_v0_1500": 147.3111863384696,
+        "R_ML_reduction_needed_v0_5000": 40.24478034533093
+      },
+      {
+        "M_bh_msun": 10000000.0,
+        "epsilon_SF": 1.0,
+        "M_gas_swept_msun": 200000000.0,
+        "braking_exponent_fp_Mgas_over_Mbh": 13.333333333333336,
+        "braking_length_L_brake_kpc": 5.316596415610937,
+        "final_vf_if_v0_5000_km_s": 0.008097983961563035,
+        "required_v0_exact_km_s": 589035496.0741756,
+        "required_v0_linear_floor_km_s": 13674.000000000002,
+        "exceeds_gr_superkick_ceiling_even_at_linear_floor": true,
+        "R_ML_reduction_needed_v0_1500": 29.462237267693922,
+        "R_ML_reduction_needed_v0_5000": 8.048956069066186
+      },
+      {
+        "M_bh_msun": 10000000.0,
+        "epsilon_SF": 0.2,
+        "M_gas_swept_msun": 1000000000.0,
+        "braking_exponent_fp_Mgas_over_Mbh": 66.66666666666667,
+        "braking_length_L_brake_kpc": 1.0633192831221876,
+        "final_vf_if_v0_5000_km_s": 5.571915789201682e-26,
+        "required_v0_exact_km_s": null,
+        "required_v0_linear_floor_km_s": 64554.00000000001,
+        "exceeds_gr_superkick_ceiling_even_at_linear_floor": true,
+        "R_ML_reduction_needed_v0_1500": 147.3111863384696,
+        "R_ML_reduction_needed_v0_5000": 40.24478034533093
+      },
+      {
+        "M_bh_msun": 10000000.0,
+        "epsilon_SF": 0.1,
+        "M_gas_swept_msun": 2000000000.0,
+        "braking_exponent_fp_Mgas_over_Mbh": 133.33333333333334,
+        "braking_length_L_brake_kpc": 0.5316596415610938,
+        "final_vf_if_v0_5000_km_s": 6.209249112391001e-55,
+        "required_v0_exact_km_s": null,
+        "required_v0_linear_floor_km_s": 128154.00000000001,
+        "exceeds_gr_superkick_ceiling_even_at_linear_floor": true,
+        "R_ML_reduction_needed_v0_1500": 294.6223726769392,
+        "R_ML_reduction_needed_v0_5000": 80.48956069066186
+      }
+    ],
+    "imf_nuclear_burning_ceiling": {
+      "wake_age_myr": 72.6558577358538,
+      "main_sequence_turnoff_mass_msun_at_73myr": 6.0,
+      "kroupa_mass_fraction_above_2msun": 0.41215334236018986,
+      "kroupa_mass_fraction_above_6msun": 0.24462086911893788,
+      "kroupa_mass_fraction_above_8msun": 0.20913713978262283,
+      "max_bottom_light_R_ML_mc_2msun": 2.426281427862541,
+      "max_bottom_light_R_ML_mc_6msun_turnoff_limit": 4.087958658644888,
+      "top_heavy_alpha_1p5_mass_boost_above_6msun": 3.1959399089768965,
+      "top_heavy_alpha_1p0_mass_boost_above_6msun": 3.842057022593337,
+      "verdict": "Deleting every star below the 6 M_sun 73 Myr main-sequence turnoff reduces UV M/L by at most 4.08x (and extreme alpha = 1.0 slopes by ~5-8x), whereas realistic star-formation efficiencies (epsilon_SF = 10-20%) require 20x-295x."
+    }
+  },
+  "baryon_and_radiative_power_audit": {
+    "published_M_dot_in_4kpc_msun_yr": 0.7,
+    "swept_mass_73myr_at_4kpc_msun": 50859100.41509766,
+    "swept_mass_73myr_at_1p5kpc_tip_msun": 7152060.9958731085,
+    "wake_stellar_mass_msun": 200000000.0,
+    "required_SFE_at_4kpc_percent": 393.2432905176385,
+    "required_SFE_at_1p5kpc_tip_percent": 2796.396732569874,
+    "mechanical_power_4kpc_erg_s": 2.007150185318275e+41,
+    "mechanical_power_1p5kpc_tip_erg_s": 2.8225549481038245e+40,
+    "observed_tip_L_OIII_5007_erg_s": 1.9e+41,
+    "tip_L_OIII_over_tip_mechanical_power": 6.7314898555877845,
+    "implied_bolometric_shock_L_over_tip_power_band": [
+      673.1489855587785,
+      134.6297971117557
+    ],
+    "implied_bolometric_shock_L_over_4kpc_power_band": [
+      94.66157609420323,
+      18.932315218840646
+    ]
+  },
+  "reference_frame_kinematic_audit": {
+    "omitted_compression_factor_in_eq4": 0.6666666666666667,
+    "omitted_limb_axial_factor_cos2_60deg": 0.2500000000000001,
+    "published_v_bh_km_s": 954.0,
+    "published_inclination_deg": 29.0,
+    "corrected_v_bh_km_s": 1334.304500734106,
+    "corrected_inclination_deg": 20.28125597220155,
+    "published_post_shock_T_K": 12404057.595657395,
+    "corrected_post_shock_T_K": 24264811.764566433,
+    "temperature_boost_factor": 1.956199540145753
+  },
+  "host_galaxy_gx_and_virial_audit": {
+    "M_star_gx_msun": 7000000000.0,
+    "sigma_gx_km_s": 60.0,
+    "M_bh_kormendy_ho_2013_msun": 1584131.0104786477,
+    "M_bh_reines_volonteri_2015_msun": 1727241.0143078312,
+    "bulge_inflation_over_Mbh_sigma": 12.625218411674782,
+    "T_vir_gx_K": 261678.62759980265,
+    "R_vir_gx_kpc_at_z096": 70.30582245982886,
+    "rbh1_deprojected_distance_kpc": 70.88795220814585,
+    "tip_to_virial_radius_ratio": 1.008279964986536,
+    "vandokkum_fitted_T_pre_64kpc_K": 1600000.0,
+    "T_pre_over_T_vir_ratio": 6.114370190166828
+  },
+  "su_faucher_giguere_wind_fuel_audit": {
+    "bare_gravity_standoff_radius_pc": 0.1890329289591569,
+    "bondi_accretion_rate_msun_yr": 3.789527032534856e-09,
+    "total_bondi_accreted_mass_73myr_msun": 0.2753313369620247,
+    "gravitationally_bound_radius_pc": 0.09451646447957845,
+    "required_wind_momentum_flux_dyn": 6e+32,
+    "required_wind_mass_at_1000kms_msun": 6918418.168999221,
+    "required_wind_mass_at_10000kms_msun": 691841.8168999222,
+    "toomre_bound_disk_mass_band_msun": [
+      20000.0,
+      200000.0
+    ],
+    "wind_mass_over_bound_disk_ratio_1000kms": [
+      34.59209084499611,
+      345.9209084499611
+    ],
+    "admitted_L_2_10keV_erg_s": 2e+42,
+    "implied_L_bol_seyfert_erg_s": 3.5e+43,
+    "implied_unobscured_UV_m_AB_at_z096": 24.5,
+    "hst_cycle30_tip_point_source_limit_m_AB": 28.5,
+    "uv_flux_violation_factor": 39.810717055349734
+  },
+  "recalibrated_cooling_and_mappings_audit": {
+    "t_dyn_1kpc_myr": 1.8334674008794873,
+    "v05_conservative_baseline": {
+      "n_cm3": 0.1,
+      "Z_solar": 1.0,
+      "t_cool_myr": 32.560745523208574,
+      "t_cool_over_t_dyn": 17.759107965371875
+    },
+    "v06_recalibrated_literature_baseline": {
+      "n_cgm_cm3": 0.001,
+      "Z_solar": 0.2,
+      "t_cool_pre_shock_density_myr": 8140.186380802144,
+      "t_cool_post_shock_4x_density_myr": 2035.046595200536,
+      "t_cool_over_t_dyn_pre_shock": 4439.776991342969,
+      "t_cool_over_t_dyn_post_shock_4x": 1109.9442478357423
+    },
+    "mappings_v_incomplete_shock_cooling_length_kpc": {
+      "at_vs_300_km_s": 0.9450000000000001,
+      "at_vs_465_km_s_fitted_apex": 5.454545906250001,
+      "at_vs_954_km_s_normal_nose": 96.63629890320003,
+      "bow_shock_nose_radius_kpc": 1.2,
+      "incomplete_shock_truncation": true
+    },
+    "cloud_crushing_2025_survival_collapse": {
+      "overdensity_chi": 1400.0,
+      "mach_number_range": [
+        6.0,
+        12.0
+      ],
+      "high_chi_threshold_shift_dex": -1.0,
+      "critical_cloud_radius_kpc_band": [
+        0.5,
+        2.0
+      ],
+      "exceeds_tip_half_width": true
+    }
+  }
+}

@@ -1,0 +1,263 @@
+{
+  "description": "EFE-truncated two-branch Jeans enhancement along GX's baryonic trajectory",
+  "filament_interior_track": {
+    "n_cm3": 1.0,
+    "note": "star-forming fragments condense inside the dense cold filament (n ~ 1 cm^-3), not the diffuse CGM; linear_onset_pure_EFE applies at initial infinitesimal delta rho/rho << 1 (M_J = 6.8e5 Msun at tip), while self_consistent_total_field includes the finite clump self-gravity g_self(R_J) alongside g_GX(r), landing directly in the middle of the observed ~1e6-1e7 Msun sub-kpc knot band at the outer tip",
+    "newtonian_jeans_mass_msun": 89649486.32015581,
+    "profile": [
+      {
+        "r_kpc": 2,
+        "coupling_over_G_linear_onset_pure_EFE": 1.6938111105394191,
+        "jeans_mass_linear_onset_msun": 40667768.203547716,
+        "coupling_over_G_self_consistent_total_field": 1.6932965683725103,
+        "jeans_mass_self_consistent_total_field_msun": 40686306.18873609,
+        "jeans_length_self_consistent_kpc": 1.3095546068668191,
+        "g_self_clump_m_s2": 1.322787770232282e-11,
+        "g_tot_m_s2": 2.4428950612533684e-10
+      },
+      {
+        "r_kpc": 5,
+        "coupling_over_G_linear_onset_pure_EFE": 2.7457665597363787,
+        "jeans_mass_linear_onset_msun": 19703908.776863188,
+        "coupling_over_G_self_consistent_total_field": 2.7157047758518837,
+        "jeans_mass_self_consistent_total_field_msun": 20031984.311101597,
+        "jeans_length_self_consistent_kpc": 1.034067404811369,
+        "g_self_clump_m_s2": 1.0445167460049439e-11,
+        "g_tot_m_s2": 4.040250742543689e-11
+      },
+      {
+        "r_kpc": 10,
+        "coupling_over_G_linear_onset_pure_EFE": 4.499189013445932,
+        "jeans_mass_linear_onset_msun": 9393911.139215952,
+        "coupling_over_G_self_consistent_total_field": 4.031878888617472,
+        "jeans_mass_self_consistent_total_field_msun": 11073542.793196544,
+        "jeans_length_self_consistent_kpc": 0.8486651877287377,
+        "g_self_clump_m_s2": 8.572410233700367e-12,
+        "g_tot_m_s2": 1.298807279398973e-11
+      },
+      {
+        "r_kpc": 15,
+        "coupling_over_G_linear_onset_pure_EFE": 6.252639523397322,
+        "jeans_mass_linear_onset_msun": 5733934.376061834,
+        "coupling_over_G_self_consistent_total_field": 4.622629499290125,
+        "jeans_mass_self_consistent_total_field_msun": 9020158.643431814,
+        "jeans_length_self_consistent_kpc": 0.7925845159009401,
+        "g_self_clump_m_s2": 8.005936514687555e-12,
+        "g_tot_m_s2": 9.104982803929371e-12
+      },
+      {
+        "r_kpc": 20,
+        "coupling_over_G_linear_onset_pure_EFE": 8.006097121588088,
+        "jeans_mass_linear_onset_msun": 3957459.910845568,
+        "coupling_over_G_self_consistent_total_field": 4.814079964638108,
+        "jeans_mass_self_consistent_total_field_msun": 8487462.249399045,
+        "jeans_length_self_consistent_kpc": 0.7766645395696701,
+        "g_self_clump_m_s2": 7.845128023900175e-12,
+        "g_tot_m_s2": 8.215611499872008e-12
+      },
+      {
+        "r_kpc": 30,
+        "coupling_over_G_linear_onset_pure_EFE": 11.513019439615295,
+        "jeans_mass_linear_onset_msun": 2294900.964651604,
+        "coupling_over_G_self_consistent_total_field": 4.902180623206172,
+        "jeans_mass_self_consistent_total_field_msun": 8259691.790175445,
+        "jeans_length_self_consistent_kpc": 0.7696538963508438,
+        "g_self_clump_m_s2": 7.774313160108334e-12,
+        "g_tot_m_s2": 7.849541444272318e-12
+      },
+      {
+        "r_kpc": 40,
+        "coupling_over_G_linear_onset_pure_EFE": 15.019945328967161,
+        "jeans_mass_linear_onset_msun": 1540087.0803792125,
+        "coupling_over_G_self_consistent_total_field": 4.918216161989211,
+        "jeans_mass_self_consistent_total_field_msun": 8219329.41543765,
+        "jeans_length_self_consistent_kpc": 0.7683981675600049,
+        "g_self_clump_m_s2": 7.761628979711881e-12,
+        "g_tot_m_s2": 7.78554907065286e-12
+      },
+      {
+        "r_kpc": 50,
+        "coupling_over_G_linear_onset_pure_EFE": 18.526872649884893,
+        "jeans_mass_linear_onset_msun": 1124202.7182436122,
+        "coupling_over_G_self_consistent_total_field": 4.922665633156482,
+        "jeans_mass_self_consistent_total_field_msun": 8208188.072511088,
+        "jeans_length_self_consistent_kpc": 0.7680508213583189,
+        "g_self_clump_m_s2": 7.758120418058802e-12,
+        "g_tot_m_s2": 7.767931418942902e-12
+      },
+      {
+        "r_kpc": 62,
+        "coupling_over_G_linear_onset_pure_EFE": 22.735186350455894,
+        "jeans_mass_linear_onset_msun": 826989.561954518,
+        "coupling_over_G_self_consistent_total_field": 4.924455141078282,
+        "jeans_mass_self_consistent_total_field_msun": 8203714.293388517,
+        "jeans_length_self_consistent_kpc": 0.7679112568910841,
+        "g_self_clump_m_s2": 7.756710670275477e-12,
+        "g_tot_m_s2": 7.760862731966687e-12
+      },
+      {
+        "r_kpc": 70.9,
+        "coupling_over_G_linear_onset_pure_EFE": 25.856352709234045,
+        "jeans_mass_linear_onset_msun": 681862.6631430855,
+        "coupling_over_G_self_consistent_total_field": 4.925000771718164,
+        "jeans_mass_self_consistent_total_field_msun": 8202351.022363607,
+        "jeans_length_self_consistent_kpc": 0.7678687180636345,
+        "g_self_clump_m_s2": 7.756280983415416e-12,
+        "g_tot_m_s2": 7.758709370494194e-12
+      }
+    ],
+    "jeans_mass_linear_onset_at_tip_msun": 681862.6631430855,
+    "jeans_mass_self_consistent_at_tip_msun": 8202351.022363607,
+    "jeans_mass_at_tip_msun": 8202351.022363607
+  },
+  "clump": {
+    "radius_kpc": 0.5,
+    "n_cm3": 0.001,
+    "T_K": 10000.0,
+    "c_s_km_s": 11.729165753741977,
+    "g_self_m_s2": 1.0101050871006625e-14
+  },
+  "gx_mass_msun": 7000000000.0,
+  "g_self_check": {
+    "g_self": 1.0101050871006625e-14,
+    "g_gx_at_tip": 1.9410410120037407e-13,
+    "external dominance at tip": 19.216228457725858
+  },
+  "isolated_clump_claim": {
+    "y_isolated": 54.49370541513929,
+    "coupling_over_G": 109.98741083027858,
+    "jeans_mass_msun": 2457725.285128611,
+    "note": "v0.6 value; inconsistent in outer halo because g_GX >> g_self"
+  },
+  "newtonian_jeans_mass_msun": 2834965678.357995,
+  "collapse_kinematics_budget": {
+    "equation": "v_infall = sqrt(2 G_eff M_enclosed / r), with G_eff = coupling * G",
+    "jeans_clump_scale": {
+      "mass_msun": 5000000.0,
+      "radius_kpc": 0.5,
+      "v_infall_newtonian_km_s": 9.275290696165795,
+      "v_infall_tip_coupling_km_s": 47.1640576326125,
+      "interpretation": "random virial motion contributing to line widths, not coherent centroid offsets"
+    },
+    "filament_assembly_scale": {
+      "coupling": 25.856352709234045,
+      "mass_examples_msun": [
+        100000000.0,
+        200000000.0,
+        400000000.0
+      ],
+      "radius_examples_kpc": [
+        1.0,
+        2.0,
+        3.0
+      ],
+      "v_infall_grid_km_s": {
+        "1.0e+08": {
+          "1.0": 149.14584581450447,
+          "2.0": 105.46203896123934,
+          "3.0": 86.10939422951856
+        },
+        "2.0e+08": {
+          "1.0": 210.9240779224787,
+          "2.0": 149.14584581450447,
+          "3.0": 121.77707316711667
+        },
+        "4.0e+08": {
+          "1.0": 298.29169162900894,
+          "2.0": 210.9240779224787,
+          "3.0": 172.2187884590371
+        }
+      },
+      "interpretation": "for several 1e8 Msun assembling over kpc scales, organized infall is of order 1e2 km/s and reaches the adopted 150-280 km/s distortion-corrected band at high-coupling outer radii, but not the full published 650 km/s step"
+    }
+  },
+  "efe_profile": [
+    {
+      "r_kpc": 2,
+      "g_gx_m_s2": 2.439311092387631e-10,
+      "g_gx_over_g_self": 24149.08234339523,
+      "y_efe": 0.3469055552697096,
+      "coupling_over_G": 1.6938111105394191,
+      "jeans_mass_msun": 1286027748.7898488
+    },
+    {
+      "r_kpc": 5,
+      "g_gx_m_s2": 3.9028977478202105e-11,
+      "g_gx_over_g_self": 3863.8531749432377,
+      "y_efe": 0.8728832798681894,
+      "coupling_over_G": 2.7457665597363787,
+      "jeans_mass_msun": 623092305.430701
+    },
+    {
+      "r_kpc": 10,
+      "g_gx_m_s2": 9.757244369550526e-12,
+      "g_gx_over_g_self": 965.9632937358094,
+      "y_efe": 1.7495945067229657,
+      "coupling_over_G": 4.499189013445932,
+      "jeans_mass_msun": 297061553.371495
+    },
+    {
+      "r_kpc": 15,
+      "g_gx_m_s2": 4.3365530531335664e-12,
+      "g_gx_over_g_self": 429.31701943813744,
+      "y_efe": 2.626319761698661,
+      "coupling_over_G": 6.252639523397322,
+      "jeans_mass_msun": 181322925.82291853
+    },
+    {
+      "r_kpc": 20,
+      "g_gx_m_s2": 2.4393110923876316e-12,
+      "g_gx_over_g_self": 241.49082343395236,
+      "y_efe": 3.5030485607940443,
+      "coupling_over_G": 8.006097121588088,
+      "jeans_mass_msun": 125145870.67078885
+    },
+    {
+      "r_kpc": 30,
+      "g_gx_m_s2": 1.0841382632833916e-12,
+      "g_gx_over_g_self": 107.32925485953436,
+      "y_efe": 5.256509719807648,
+      "coupling_over_G": 11.513019439615295,
+      "jeans_mass_msun": 72571140.52816632
+    },
+    {
+      "r_kpc": 40,
+      "g_gx_m_s2": 6.098277730969079e-13,
+      "g_gx_over_g_self": 60.37270585848809,
+      "y_efe": 7.0099726644835805,
+      "coupling_over_G": 15.019945328967161,
+      "jeans_mass_msun": 48701829.68997126
+    },
+    {
+      "r_kpc": 50,
+      "g_gx_m_s2": 3.9028977478202096e-13,
+      "g_gx_over_g_self": 38.63853174943237,
+      "y_efe": 8.763436324942447,
+      "coupling_over_G": 18.526872649884893,
+      "jeans_mass_msun": 35550411.414023414
+    },
+    {
+      "r_kpc": 62,
+      "g_gx_m_s2": 2.538304986875787e-13,
+      "g_gx_over_g_self": 25.12911794317922,
+      "y_efe": 10.867593175227947,
+      "coupling_over_G": 22.735186350455894,
+      "jeans_mass_msun": 26151706.169612065
+    },
+    {
+      "r_kpc": 70.9,
+      "g_gx_m_s2": 1.9410410120037407e-13,
+      "g_gx_over_g_self": 19.216228457725858,
+      "y_efe": 12.428176354617023,
+      "coupling_over_G": 25.856352709234045,
+      "jeans_mass_msun": 21562390.66960296
+    }
+  ],
+  "headline": {
+    "coupling_at_2kpc": 1.6938111105394191,
+    "coupling_at_tip": 25.856352709234045,
+    "outward_amplification": 15.265192528463052,
+    "jeans_mass_at_tip_msun": 21562390.66960296,
+    "jeans_mass_ratio_newtonian_tip": 131.4773357832959
+  }
+}

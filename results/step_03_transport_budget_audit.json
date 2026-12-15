@@ -1,0 +1,239 @@
+{
+  "audit": "transport energy/momentum budget for the moving-well reading",
+  "anchors": {
+    "v_bh_km_s": 954.0,
+    "v_span_km_s": 650.0,
+    "m_bh_msun": 20000000.0,
+    "l_wake_kpc": 62,
+    "t_wake_myr": 63.54805196185496,
+    "depth_required": 2.35e-06,
+    "depth_pointmass": 7.9e-08
+  },
+  "conduit_physics": {
+    "eps_lambda_J_m3": 5.789762197248557e-10
+  },
+  "scan": {
+    "M3e+08_v325": {
+      "ke_msun_c2": 176.2766238199271,
+      "p_msun_km_s": 97500000000.0,
+      "e_rad_required": 813.8845042792593,
+      "v_esc_required_km_s": 649.9509119925904,
+      "total_cost_required": 990.1611280991864,
+      "e_rad_pointmass": 1495.1845042792593,
+      "v_esc_pointmass_km_s": 119.16814305845334,
+      "total_cost_pointmass": 1671.4611280991865,
+      "channel_A": {
+        "ke_bh_msun_c2": 101.25896695195063,
+        "p_bh_msun_km_s": 19080000000.0,
+        "energy_cover_fraction": 0.10226514056993694,
+        "momentum_cover_fraction": 0.1956923076923077,
+        "note": "even TOTAL braking of the black hole covers at most these fractions; the black hole is observed still moving at 954 km/s, so the realized fraction is far smaller"
+      },
+      "channel_C": {
+        "power_required_W": 8.826015307937552e+34,
+        "power_required_erg_s": 8.826015307937552e+41,
+        "conduit_capacity_W": 5.1931883120632305e+38,
+        "conduit_capacity_erg_s": 5.193188312063231e+45,
+        "headroom": 5883.955704668686,
+        "required_coupling_efficiency": 0.00016995369275240118,
+        "note": "capacity assumes order-unity extraction of the ambient energy flux through the full 1-kpc cross-section at speed c; the actual nonlinear cross-coupling efficiency is what the embedded solve must determine. The required efficiency is the falsifiable output."
+      },
+      "channel_B_momentum_cover": {
+        "at_required_depth": 0.00028375384615384613,
+        "at_pointmass_depth": 3.20671390465578e-07
+      },
+      "channel_B_energy_cover": {
+        "at_required_depth": 29.288162478839517,
+        "at_pointmass_depth": 0.03309867307024671
+      }
+    },
+    "M3e+08_v500": {
+      "ke_msun_c2": 417.2227782720168,
+      "p_msun_km_s": 150000000000.0,
+      "e_rad_required": 813.8845042792593,
+      "v_esc_required_km_s": 649.9509119925904,
+      "total_cost_required": 1231.107282551276,
+      "e_rad_pointmass": 1495.1845042792593,
+      "v_esc_pointmass_km_s": 119.16814305845334,
+      "total_cost_pointmass": 1912.407282551276,
+      "channel_A": {
+        "ke_bh_msun_c2": 101.25896695195063,
+        "p_bh_msun_km_s": 19080000000.0,
+        "energy_cover_fraction": 0.0822503191940408,
+        "momentum_cover_fraction": 0.1272,
+        "note": "even TOTAL braking of the black hole covers at most these fractions; the black hole is observed still moving at 954 km/s, so the realized fraction is far smaller"
+      },
+      "channel_C": {
+        "power_required_W": 1.0973740953020445e+35,
+        "power_required_erg_s": 1.0973740953020445e+42,
+        "conduit_capacity_W": 5.1931883120632305e+38,
+        "conduit_capacity_erg_s": 5.193188312063231e+45,
+        "headroom": 4732.377349069683,
+        "required_coupling_efficiency": 0.00021131028365618088,
+        "note": "capacity assumes order-unity extraction of the ambient energy flux through the full 1-kpc cross-section at speed c; the actual nonlinear cross-coupling efficiency is what the embedded solve must determine. The required efficiency is the falsifiable output."
+      },
+      "channel_B_momentum_cover": {
+        "at_required_depth": 0.00018444,
+        "at_pointmass_depth": 2.084364038026257e-07
+      },
+      "channel_B_energy_cover": {
+        "at_required_depth": 23.55602993420855,
+        "at_pointmass_depth": 0.026620766467975662
+      }
+    },
+    "M1e+09_v325": {
+      "ke_msun_c2": 587.5887460664236,
+      "p_msun_km_s": 325000000000.0,
+      "e_rad_required": 2712.948347597531,
+      "v_esc_required_km_s": 649.9509119925904,
+      "total_cost_required": 3300.5370936639547,
+      "e_rad_pointmass": 4983.948347597531,
+      "v_esc_pointmass_km_s": 119.16814305845334,
+      "total_cost_pointmass": 5571.537093663955,
+      "channel_A": {
+        "ke_bh_msun_c2": 101.25896695195063,
+        "p_bh_msun_km_s": 19080000000.0,
+        "energy_cover_fraction": 0.03067954217098108,
+        "momentum_cover_fraction": 0.05870769230769231,
+        "note": "even TOTAL braking of the black hole covers at most these fractions; the black hole is observed still moving at 954 km/s, so the realized fraction is far smaller"
+      },
+      "channel_C": {
+        "power_required_W": 2.942005102645851e+35,
+        "power_required_erg_s": 2.942005102645851e+42,
+        "conduit_capacity_W": 5.1931883120632305e+38,
+        "conduit_capacity_erg_s": 5.193188312063231e+45,
+        "headroom": 1765.1867114006054,
+        "required_coupling_efficiency": 0.0005665123091746707,
+        "note": "capacity assumes order-unity extraction of the ambient energy flux through the full 1-kpc cross-section at speed c; the actual nonlinear cross-coupling efficiency is what the embedded solve must determine. The required efficiency is the falsifiable output."
+      },
+      "channel_B_momentum_cover": {
+        "at_required_depth": 8.512615384615385e-05,
+        "at_pointmass_depth": 9.62014171396734e-08
+      },
+      "channel_B_energy_cover": {
+        "at_required_depth": 8.786448743651855,
+        "at_pointmass_depth": 0.009929601921074014
+      }
+    },
+    "M1e+09_v500": {
+      "ke_msun_c2": 1390.742594240056,
+      "p_msun_km_s": 500000000000.0,
+      "e_rad_required": 2712.948347597531,
+      "v_esc_required_km_s": 649.9509119925904,
+      "total_cost_required": 4103.690941837587,
+      "e_rad_pointmass": 4983.948347597531,
+      "v_esc_pointmass_km_s": 119.16814305845334,
+      "total_cost_pointmass": 6374.690941837587,
+      "channel_A": {
+        "ke_bh_msun_c2": 101.25896695195063,
+        "p_bh_msun_km_s": 19080000000.0,
+        "energy_cover_fraction": 0.024675095758212237,
+        "momentum_cover_fraction": 0.03816,
+        "note": "even TOTAL braking of the black hole covers at most these fractions; the black hole is observed still moving at 954 km/s, so the realized fraction is far smaller"
+      },
+      "channel_C": {
+        "power_required_W": 3.657913651006816e+35,
+        "power_required_erg_s": 3.6579136510068155e+42,
+        "conduit_capacity_W": 5.1931883120632305e+38,
+        "conduit_capacity_erg_s": 5.193188312063231e+45,
+        "headroom": 1419.7132047209045,
+        "required_coupling_efficiency": 0.0007043676121872697,
+        "note": "capacity assumes order-unity extraction of the ambient energy flux through the full 1-kpc cross-section at speed c; the actual nonlinear cross-coupling efficiency is what the embedded solve must determine. The required efficiency is the falsifiable output."
+      },
+      "channel_B_momentum_cover": {
+        "at_required_depth": 5.5332e-05,
+        "at_pointmass_depth": 6.253092114078771e-08
+      },
+      "channel_B_energy_cover": {
+        "at_required_depth": 7.0668089802625635,
+        "at_pointmass_depth": 0.007986229940392697
+      }
+    },
+    "M3e+09_v325": {
+      "ke_msun_c2": 1762.766238199271,
+      "p_msun_km_s": 975000000000.0,
+      "e_rad_required": 8138.845042792594,
+      "v_esc_required_km_s": 649.9509119925904,
+      "total_cost_required": 9901.611280991865,
+      "e_rad_pointmass": 14951.845042792595,
+      "v_esc_pointmass_km_s": 119.16814305845334,
+      "total_cost_pointmass": 16714.611280991867,
+      "channel_A": {
+        "ke_bh_msun_c2": 101.25896695195063,
+        "p_bh_msun_km_s": 19080000000.0,
+        "energy_cover_fraction": 0.010226514056993692,
+        "momentum_cover_fraction": 0.01956923076923077,
+        "note": "even TOTAL braking of the black hole covers at most these fractions; the black hole is observed still moving at 954 km/s, so the realized fraction is far smaller"
+      },
+      "channel_C": {
+        "power_required_W": 8.826015307937554e+35,
+        "power_required_erg_s": 8.826015307937554e+42,
+        "conduit_capacity_W": 5.1931883120632305e+38,
+        "conduit_capacity_erg_s": 5.193188312063231e+45,
+        "headroom": 588.3955704668684,
+        "required_coupling_efficiency": 0.0016995369275240122,
+        "note": "capacity assumes order-unity extraction of the ambient energy flux through the full 1-kpc cross-section at speed c; the actual nonlinear cross-coupling efficiency is what the embedded solve must determine. The required efficiency is the falsifiable output."
+      },
+      "channel_B_momentum_cover": {
+        "at_required_depth": 2.8375384615384614e-05,
+        "at_pointmass_depth": 3.20671390465578e-08
+      },
+      "channel_B_energy_cover": {
+        "at_required_depth": 2.9288162478839515,
+        "at_pointmass_depth": 0.003309867307024671
+      }
+    },
+    "M3e+09_v500": {
+      "ke_msun_c2": 4172.227782720168,
+      "p_msun_km_s": 1500000000000.0,
+      "e_rad_required": 8138.845042792594,
+      "v_esc_required_km_s": 649.9509119925904,
+      "total_cost_required": 12311.072825512761,
+      "e_rad_pointmass": 14951.845042792595,
+      "v_esc_pointmass_km_s": 119.16814305845334,
+      "total_cost_pointmass": 19124.07282551276,
+      "channel_A": {
+        "ke_bh_msun_c2": 101.25896695195063,
+        "p_bh_msun_km_s": 19080000000.0,
+        "energy_cover_fraction": 0.00822503191940408,
+        "momentum_cover_fraction": 0.01272,
+        "note": "even TOTAL braking of the black hole covers at most these fractions; the black hole is observed still moving at 954 km/s, so the realized fraction is far smaller"
+      },
+      "channel_C": {
+        "power_required_W": 1.0973740953020445e+36,
+        "power_required_erg_s": 1.0973740953020446e+43,
+        "conduit_capacity_W": 5.1931883120632305e+38,
+        "conduit_capacity_erg_s": 5.193188312063231e+45,
+        "headroom": 473.2377349069682,
+        "required_coupling_efficiency": 0.002113102836561809,
+        "note": "capacity assumes order-unity extraction of the ambient energy flux through the full 1-kpc cross-section at speed c; the actual nonlinear cross-coupling efficiency is what the embedded solve must determine. The required efficiency is the falsifiable output."
+      },
+      "channel_B_momentum_cover": {
+        "at_required_depth": 1.8444e-05,
+        "at_pointmass_depth": 2.084364038026257e-08
+      },
+      "channel_B_energy_cover": {
+        "at_required_depth": 2.3556029934208547,
+        "at_pointmass_depth": 0.002662076646797566
+      }
+    }
+  },
+  "channel_D": {
+    "vc_200": {
+      "host_climb_decrement_km_s": 299.41158232598616,
+      "sign": "opposes coherent outward motion"
+    },
+    "vc_300": {
+      "host_climb_decrement_km_s": 449.1173734889793,
+      "sign": "opposes coherent outward motion"
+    },
+    "note": "if the wake is directed away from the host, host gravity DECELERATES outward-moving gas by this scale; the host cannot be the source of the coherent budget in either model"
+  },
+  "verdict_logic": {
+    "channel_A": "decisively insufficient (cover fractions << 1 even at total braking)",
+    "channel_B": "decisively insufficient as a reservoir",
+    "channel_C": "not excluded by capacity; falsifiable content is the required coupling efficiency",
+    "channel_D": "wrong sign for outward-directed wake",
+    "decisive_next_step": "nonlinear cross-coupling efficiency from the embedded boundary-value solve; if the realized efficiency falls below the required value, the coherent-motion reading fails independent of the amplitude audit"
+  }
+}

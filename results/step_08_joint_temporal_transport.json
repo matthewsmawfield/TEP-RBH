@@ -1,0 +1,81 @@
+{
+  "step": "step_08_joint_temporal_transport",
+  "locking_table": [
+    {
+      "u": 2.35e-06,
+      "v_kin_km_s": 649.9345613262186,
+      "v_clock_km_s": 0.7045122762999999,
+      "clock_over_kinetic": 0.0010839741694339399
+    },
+    {
+      "u": 1e-05,
+      "v_kin_km_s": 1340.7126304595013,
+      "v_clock_km_s": 2.9979245800000003,
+      "clock_over_kinetic": 0.00223606797749979
+    },
+    {
+      "u": 0.0001,
+      "v_kin_km_s": 4239.7056000076645,
+      "v_clock_km_s": 29.9792458,
+      "clock_over_kinetic": 0.007071067811865476
+    },
+    {
+      "u": 0.001,
+      "v_kin_km_s": 13407.126304595013,
+      "v_clock_km_s": 299.792458,
+      "clock_over_kinetic": 0.022360679774997897
+    }
+  ],
+  "pure_temporal_reading_of_300km_s_plateau": {
+    "u_required": 0.0010006922855944561,
+    "ballistic_speed_inconsistency_km_s": 13411.766281888451,
+    "verdict": "retired endpoint regime; inconsistent with transport"
+  },
+  "clock_share_requirements": {
+    "frac_0.1": {
+      "u_required": 0.00021681666187879883,
+      "ballistic_speed_at_that_depth_km_s": 6242.83745904056,
+      "ratio_to_dynamical_depth": 92.26240931012717
+    },
+    "frac_0.5": {
+      "u_required": 0.0010840833093939942,
+      "ballistic_speed_at_that_depth_km_s": 13959.40893089675,
+      "ratio_to_dynamical_depth": 461.31204655063584
+    },
+    "frac_1.0": {
+      "u_required": 0.0021681666187879883,
+      "ballistic_speed_at_that_depth_km_s": 19741.58543278629,
+      "ratio_to_dynamical_depth": 922.6240931012717
+    }
+  },
+  "propagation_channel": {
+    "u_2.3e-06": {
+      "dz_prop": 7.47817345024737e-09,
+      "km_s": 0.0022419
+    },
+    "u_1.0e-05": {
+      "dz_prop": 3.1822014681903705e-08,
+      "km_s": 0.00954
+    }
+  },
+  "midpoint_test": {
+    "midpoint_observed_km_s": -275.0,
+    "clock_explanation_requires_negative_depth_u": -0.0009173012617949181,
+    "physical": false,
+    "note": "well depths are positive (slower clocks, redward shift); the blueshifted midpoint cannot be a clock effect, constraining the decomposition rather than freeing it"
+  },
+  "verdict": {
+    "locking_theorem": "for ballistic transit, clock/kinetic = sqrt(u/2); at any dynamically viable depth (u <~ 1e-5) the clock term is < 0.4% of the kinetic term",
+    "free_lunch_exists_for_ballistic_gas": false,
+    "surviving_temporal_channels": {
+      "shocked_or_in_situ_emitters": "requires u ~ 3.3e-4 per 100 km/s, i.e. endpoint-regime depths already excluded by the acceleration argument; not viable for the wake gas",
+      "propagation_isw": "~1e-2 km/s at viable depths; negligible",
+      "midpoint_asymmetry": "sign-forbidden (would require negative depth)"
+    },
+    "positive_output": "the joint decomposition is a CONSTRAINT, not a loophole: downstream redshifts of +100..300 km/s must then be mostly kinetic, which (a) confirms real bulk motion in the wake, (b) keeps the energy-transport audit mandatory, and (c) makes the depth requirement scale with the CORRECTED velocity step -- so the pre-registered re-reduction remains the decisive measurement",
+    "sign_pattern_prediction": {
+      "clock_term_direction": "always redward (positive depth)",
+      "implication": "any blueshifted component is unambiguously kinetic approach motion; the -600 km/s component cannot be temporal, so at least ~600 km/s of real line-of-sight kinetic shear exists at the tip regardless of decomposition"
+    }
+  }
+}

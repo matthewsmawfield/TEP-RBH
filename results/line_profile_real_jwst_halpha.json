@@ -1,0 +1,57 @@
+{
+  "line_name": "Halpha (JWST NIRSpec tip)",
+  "n_channels": 21,
+  "sigma_lsf_kms": 116.0,
+  "sigma2_broad_int_kms": 90.0,
+  "single_component": {
+    "A1": 20.805015892844754,
+    "A1_err": 0.27460488774400366,
+    "v0_kms": -196.01810838729176,
+    "v0_err_kms": 1.7917109371320623,
+    "sigma_obs_kms": 122.71125520881216,
+    "sigma_obs_err_kms": 1.9844794770967122,
+    "sigma_int_kms": 40.025643716525416,
+    "sigma_int_err_kms": 6.084048748730638,
+    "continuum": 0.13345171027713326,
+    "chi2": 22.85584614889634,
+    "dof": 17,
+    "chi2_red": 1.344461538170373,
+    "bic": 35.03393589979003,
+    "aic": 30.85584614889634
+  },
+  "two_component_lsf": {
+    "A1": 20.8050160251163,
+    "v0_kms": -196.0181056277646,
+    "sigma1_int_kms": 40.02563732264906,
+    "A2": 0.0,
+    "sigma2_int_fixed_kms": 90.0,
+    "continuum": 0.1334511441486811,
+    "f_broad_best": 0.0,
+    "chi2": 22.855846148563902,
+    "dof": 16,
+    "chi2_red": 1.4284903842852439,
+    "bic": 38.07845833718102,
+    "aic": 32.8558461485639
+  },
+  "model_selection": {
+    "delta_bic_2comp_minus_1comp": 3.044522437390988,
+    "delta_aic_2comp_minus_1comp": 1.9999999996675584,
+    "preferred_model": "single_component",
+    "lsf_resolution_regime": "LSF-limited (sigma_lsf > sigma_broad_int; single vs two-component separation is weakly constrained by G140M resolution and must be quantified by the profile upper limit)"
+  },
+  "broad_wing_profile_limits": {
+    "s1_free_0_to_85_kms": {
+      "f_broad_best": 0.0,
+      "f_broad_upper_95cl": 0.27,
+      "delta_chi2_null_vs_min": 0.0,
+      "chi2_min": 22.855846148618173
+    },
+    "s1_fixed_keck_31_kms": {
+      "f_broad_best": 0.09,
+      "f_broad_upper_95cl": 0.23,
+      "delta_chi2_null_vs_min": 1.0077910111488109,
+      "chi2_min": 23.727275249694287
+    }
+  },
+  "input_file": "data/rbh1_halpha_cube_noddiff.dat"
+}

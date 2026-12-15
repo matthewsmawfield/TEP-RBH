@@ -1,8 +1,8 @@
 {
   "title": "The Soliton Wake: Exploring RBH-1 as a Temporal Topology Candidate",
-  "version": "v0.5 (Blantyre)",
+  "version": "v0.6 (Blantyre)",
   "first_published": "28 December 2025",
-  "last_updated": "17 October 2026",
+  "last_updated": "15 December 2026",
   "doi": "10.5281/zenodo.18059250",
   "sections": [
     {
@@ -18,58 +18,70 @@
       "order": 2
     },
     {
-      "id": "section-theory",
-      "title": "2. Theoretical Framework: The Soliton/Wake Interpretation",
-      "file": "3_theoretical_framework.html",
+      "id": "section-conservation-audit",
+      "title": "2. The Conservation-Law Audit of the Standard Model",
+      "file": "3a_conservation_audit.html",
       "order": 3
     },
     {
-      "id": "section-forward-model",
-      "title": "3. Forward Model: Metric Shock Parameters",
-      "file": "4_forward_model.html",
+      "id": "section-mast-audit",
+      "title": "3. Direct Audit of the JWST/NIRSpec Dataset",
+      "file": "3b_mast_audit.html",
       "order": 4
     },
     {
-      "id": "section-observational-analysis",
-      "title": "4. Observational Analysis: Confrontation with Data",
-      "file": "5_observational_analysis.html",
+      "id": "section-theory",
+      "title": "4. Theoretical Framework: The Soliton/Wake Interpretation",
+      "file": "3_theoretical_framework.html",
       "order": 5
     },
     {
-      "id": "section-falsification",
-      "title": "5. Falsification Criteria",
-      "file": "6_falsification.html",
+      "id": "section-forward-model",
+      "title": "5. Quantitative Predictions: Testing the Dynamical Metric Shock",
+      "file": "4_forward_model.html",
       "order": 6
     },
     {
-      "id": "section-discussion",
-      "title": "6. Discussion",
-      "file": "7_discussion.html",
+      "id": "section-confrontation",
+      "title": "6. Confrontation with Data: The Candidate Interpretation",
+      "file": "5_observational_analysis.html",
       "order": 7
     },
     {
-      "id": "section-conclusion",
-      "title": "7. Conclusion",
-      "file": "8_conclusion.html",
+      "id": "section-falsification",
+      "title": "7. Falsification Criteria",
+      "file": "6_falsification.html",
       "order": 8
     },
     {
-      "id": "section-references",
-      "title": "8. References",
-      "file": "10_references.html",
+      "id": "section-discussion",
+      "title": "8. Discussion",
+      "file": "7_discussion.html",
       "order": 9
+    },
+    {
+      "id": "section-conclusion",
+      "title": "9. Conclusion",
+      "file": "8_conclusion.html",
+      "order": 10
+    },
+    {
+      "id": "section-references",
+      "title": "References",
+      "file": "10_references.html",
+      "order": 11
     },
     {
       "id": "appendix-future",
       "title": "Appendix A: Future Directions",
       "file": "11_appendix_a_future.html",
-      "order": 10
+      "order": 12
     },
     {
       "id": "section-reproducibility",
       "title": "Data Availability & Reproducibility",
       "file": "11_reproducibility.html",
-      "order": 11
+      "order": 13
     }
   ],
   "icons": [

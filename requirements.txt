@@ -18,6 +18,9 @@ seaborn>=0.12.0
 # Data storage
 h5py>=3.8.0
 
+# MAST/JWST data download (scripts/download_rbh1_data.py)
+astroquery>=0.4.0
+
 # Utilities
 tqdm>=4.65.0
 pyyaml>=6.0

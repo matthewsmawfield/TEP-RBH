@@ -66,5 +66,108 @@
       0.1076923076923077
     ],
     "interpretation": "The endpoint assignment is incompatible with universal matter coupling because the same profile accelerates traversing gas to approximately 2e4 km/s.  Assigning the measured span to coherent matter motion instead fixes |Delta ln A| by the work integral in the profile frame. The rest-entry normalization is 2.35e-6; a collinear benchmark using the published 954 km/s pattern speed is 4.55e-6. Both are hundreds of times shallower than the endpoint assignment. The line dispersion constrains profile non-uniformity only if measured on the same flow component."
+  },
+  "double_sided_2d_well_kinematics": {
+    "collinear_1d_sign_audit": "In 1D collinear motion, decelerating u_in = 954 km/s to u_out = 304 km/s requires Delta ln A = +4.55e-6 > 0 (a repulsive fast-time hill), and exiting any localized 1D profile back to ln A = 0 restores v_x,exit = 0. In 2D across a physical attractive slow-time well (ln A < 0 inside, 0 outside), lateral focusing breaks front-to-back symmetry and produces a permanent trailing wake.",
+    "dimensionless_well_parameter_lambda": 0.8984568999995605,
+    "leading_face_vx_at_1a_km_s": -231.78080623993083,
+    "core_minimum_vx_km_s": -360.4641493779889,
+    "lateral_deflection_angle_at_1a_rad": 0.6829830818279744,
+    "lateral_deflection_angle_at_1a_deg": 39.13204806758108,
+    "trailing_exit_vx_km_s": 213.98838118659802,
+    "trailing_exit_v_perp_km_s": 602.0787357324358,
+    "total_front_to_back_swing_km_s": 574.4525305645869,
+    "polarity_contrast_vs_wind_double_shock": "A moving attractive proper-time well (ln A < 0) pulls leading-face gas backward (-x) and focuses trailing-face gas forward (+x), producing a negative-to-positive velocity polarity flip across the apex -- exact opposite in sign to Su & Faucher-Giguere's (2026) outward-pushing wind double-shock."
+  },
+  "trailing_caustic_and_seeing_bounds": {
+    "trailing_caustic_temperature_full_deflection_K": 4940530.705355684,
+    "trailing_caustic_temperature_strong_shock_K": 8783165.698410103,
+    "cold_caustic_ceiling_T_K": 100000.0,
+    "cold_caustic_max_v_perp_km_s": 85.6577155205542,
+    "cold_caustic_max_deflection_deg": 5.151408807969872,
+    "cold_caustic_dimensionless_well_parameter_lambda": 0.11827438165888815,
+    "cold_caustic_core_vx_km_s": -54.840625241599156,
+    "cold_caustic_trailing_exit_vx_km_s": 3.853297763024533,
+    "cold_caustic_longitudinal_swing_cap_km_s": 58.69392300462369,
+    "keck_lris_seeing_arcsec": [
+      0.7,
+      1.0
+    ],
+    "keck_lris_seeing_projected_kpc": [
+      5.5,
+      8.0
+    ],
+    "keck_lris_integrated_tip_sigma_km_s": 31.0,
+    "keck_lris_tophat_jump_bound_km_s": 107.38715006927039,
+    "nirspec_g140m_lsf_sigma_km_s": 116.0,
+    "nirspec_stsci_009029_slice_shift_pixels": [
+      1.2,
+      2.0
+    ],
+    "nirspec_spurious_shift_oiii_km_s": [
+      233.40891030194928,
+      389.0148505032488
+    ],
+    "nirspec_spurious_shift_ha_km_s": [
+      178.0704986371993,
+      296.7841643953322
+    ],
+    "distortion_corrected_intrinsic_step_band_km_s": [
+      150.0,
+      280.0
+    ],
+    "distortion_corrected_band_source": "rounded conservative envelope from results/step_04_mast_ifu_audit.json distortion_corrected_span_budget; not a calibration-clean measurement",
+    "distortion_corrected_required_depth_band": [
+      1.2517313130603208e-07,
+      4.361588219730184e-07
+    ],
+    "quadratic_depth_reduction_factor_band": [
+      18.777777777777775,
+      5.389030612244897
+    ]
+  },
+  "two_branch_acoustic_metric": {
+    "k_two_branch": 16.03,
+    "xi_star": 64.24022500000001,
+    "pattern_beta_v_over_c": 0.0031822014681903705,
+    "regimes": {
+      "timelike_deep_halo_xi_0": {
+        "cs_over_c": 0.7071067811865476,
+        "cs_km_s": 211985.28000038327,
+        "scalar_mach": 0.004500312474518397,
+        "retardation_M2": 2.0252812368305897e-05
+      },
+      "timelike_transition_xi_star": {
+        "cs_over_c": 0.6324555320336759,
+        "cs_km_s": 189605.39852407342,
+        "scalar_mach": 0.0050315023065067134,
+        "retardation_M2": 2.5316015460382377e-05
+      },
+      "timelike_screened_xi_inf": {
+        "cs_over_c": 0.5773502691896257,
+        "cs_km_s": 173085.25632731957,
+        "scalar_mach": 0.005511734622825999,
+        "retardation_M2": 3.0379218552458857e-05
+      },
+      "spacelike_transverse_all_xi": {
+        "cs_over_c": 1.0,
+        "cs_km_s": 299792.458,
+        "scalar_mach": 0.0031822014681903705,
+        "retardation_M2": 1.012640618415295e-05
+      },
+      "spacelike_parallel_deep_halo_xi_0": {
+        "cs_over_c": 1.4142135623730951,
+        "cs_km_s": 423970.56000076653,
+        "scalar_mach": 0.0022501562372591985,
+        "retardation_M2": 5.063203092076474e-06
+      },
+      "spacelike_parallel_screened_xi_inf": {
+        "cs_over_c": 1.7320508075688772,
+        "cs_km_s": 519255.7689819587,
+        "scalar_mach": 0.001837244874275333,
+        "retardation_M2": 3.375468728050984e-06
+      }
+    },
+    "conclusion": "Scalar perturbations on P_,X = k sqrt(xi) + 2 xi propagate at 0.577c to 1.732c (scalar Mach number M_phi = 1.8e-3 to 5.5e-3), keeping front-to-back field retardation at M_phi^2 ~ 1e-5; the profile moves quasi-statically."
   }
 }

@@ -1,0 +1,31 @@
+{
+  "n_exposures_combined": 2,
+  "combination_method": "inverse_variance_weighted",
+  "files": [
+    {
+      "file": "/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-RBH/data/rbh1_jwst/rereduce/rereduce_wakepos1_g140m-f100lp_x1d.fits",
+      "line_key": "oiii_5007",
+      "tunit_native": "um",
+      "converted_um_to_A": true,
+      "n_points_total_in_window": 18,
+      "n_points_dq_flagged": 0,
+      "n_points_valid": 18,
+      "vel_min_kms": -1644.4515066631236,
+      "vel_max_kms": 1651.8072081231264,
+      "peak_snr_formal": 26.9255286779352
+    },
+    {
+      "file": "/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-RBH/data/rbh1_jwst/rereduce/rereduce_wakepos2_g140m-f100lp_x1d.fits",
+      "line_key": "oiii_5007",
+      "tunit_native": "um",
+      "converted_um_to_A": true,
+      "n_points_total_in_window": 18,
+      "n_points_dq_flagged": 0,
+      "n_points_valid": 18,
+      "vel_min_kms": -1644.4515066631236,
+      "vel_max_kms": 1651.8072081231264,
+      "peak_snr_formal": 31.060019210976154
+    }
+  ],
+  "output_spectrum_file": "/Users/matthewsmawfield/www/Temporal Equivalence Principle/TEP-RBH/data/rbh1_oiii_5007_rereduce_x1d.dat"
+}
