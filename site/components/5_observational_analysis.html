@@ -1,117 +1,117 @@
 <h2>6. Confrontation with Data: The Candidate Interpretation</h2>
 
-  <p>With both baselines audited, the candidate metric-shock interpretation is confronted with the observables. Six independent tests discriminate between thermal shock and metric shock; the X-ray and radio constraints are treated as discriminants rather than afterthoughts.</p>
+ <p>With both baselines audited, the candidate metric-shock interpretation is confronted with the observables. Six independent tests discriminate between thermal shock and metric shock; the X-ray and radio constraints are treated as discriminants rather than afterthoughts.</p>
 
-  <h3>6.1 The Line Width Test</h3>
-  <p>
-    In a single-phase thermal shock with the [O III]-emitting gas predominantly at $T \sim 10^{7}$ K, thermal Doppler motion broadens lines to $\sigma_{\rm th} \approx 80$–$85$ km/s. Higher-resolution Keck/LRIS spectroscopy of the tip knot yields $\sigma = 31\pm4$ km/s after instrumental correction (van Dokkum et al. 2026, Appendix C) — 3$\times$ below the hot-phase scale. Executing the real-data LSF-convolved line-profile pipeline directly on the Step 06 nod-difference JWST NIRSpec tip spectra (<code>scripts/extract_oiii_profile.py</code> and <code>scripts/analyze_line_profiles.py --data</code>; <code>results/line_profile_real_jwst_halpha.json</code> and <code>line_profile_real_jwst_oiii.json</code>) quantifies both lines without synthetic stand-ins. In the 71.7$\sigma$ H$\alpha$ profile ($\sigma_{\rm LSF} = 116$ km/s, 148 km/s velocity channels), a single LSF-convolved Gaussian yields $v_0 = -196.0 \pm 1.8$ km/s and deconvolved intrinsic dispersion $\sigma_{\rm int} = 40.0 \pm 6.1$ km/s ($\chi^2/{\rm dof} = 22.86/17 = 1.34$), consistent within $1.3\sigma$ with the Keck/LRIS width even before subtracting the $17.7$ km/s inter-spaxel shear across the $0.3''$ aperture; adding a fixed $\sigma_{\rm broad,int} = 90$ km/s thermal wing returns zero best-fit broad amplitude ($f_{\rm broad} = 0.00$, $\Delta{\rm BIC} = +3.04$ favouring single-component) and a profile-likelihood 95% CL upper limit of $f_{\rm broad} &lt; 0.27$ with free narrow core ($f_{\rm broad} &lt; 0.23$ when anchored to the Keck 31 km/s core). In [O III]$\lambda 5007$ (53.4$\sigma$, $\sigma_{\rm LSF} = 127$ km/s, 194 km/s channels), single-component is likewise favoured by $\Delta{\rm BIC} = +3.23$ ($v_0 = -198.0 \pm 3.0$ km/s), while the coarser $0.98\,\mu{\rm m}$ velocity sampling renders [O III] alone LSF-limited for separating a 90 km/s wing ($f_{\rm broad,95} = 1.00$). A sharper broad-wing decomposition below the 23–27% JWST H$\alpha$ ceiling requires the reduced higher-resolution Keck/LRIS spectrum.
-  </p>
+ <h3>6.1 The Line Width Test</h3>
+ <p>
+ In a single-phase thermal shock with the [O III]-emitting gas predominantly at $T \sim 10^{7}$ K, thermal Doppler motion broadens lines to $\sigma_{\rm th} \approx 80$–$85$ km/s. Higher-resolution Keck/LRIS spectroscopy of the tip knot yields $\sigma = 31\pm4$ km/s after instrumental correction (van Dokkum et al. 2026, Appendix C) — 3$\times$ below the hot-phase scale. Executing the real-data LSF-convolved line-profile pipeline directly on the Step 06 nod-difference JWST NIRSpec tip spectra (<code>scripts/extract_oiii_profile.py</code> and <code>scripts/analyze_line_profiles.py --data</code>; <code>results/line_profile_real_jwst_halpha.json</code> and <code>line_profile_real_jwst_oiii.json</code>) quantifies both lines without synthetic stand-ins. In the 71.7$\sigma$ H$\alpha$ profile ($\sigma_{\rm LSF} = 116$ km/s, 148 km/s velocity channels), a single LSF-convolved Gaussian yields $v_0 = -196.0 \pm 1.8$ km/s and deconvolved intrinsic dispersion $\sigma_{\rm int} = 40.0 \pm 6.1$ km/s ($\chi^2/{\rm dof} = 22.86/17 = 1.34$), consistent within $1.3\sigma$ with the Keck/LRIS width even before subtracting the $17.7$ km/s inter-spaxel shear across the $0.3''$ aperture; adding a fixed $\sigma_{\rm broad,int} = 90$ km/s thermal wing returns zero best-fit broad amplitude ($f_{\rm broad} = 0.00$, $\Delta{\rm BIC} = +3.04$ favouring single-component) and a profile-likelihood 95% CL upper limit of $f_{\rm broad} &lt; 0.27$ with free narrow core ($f_{\rm broad} &lt; 0.23$ when anchored to the Keck 31 km/s core). In [O III]$\lambda 5007$ (53.4$\sigma$, $\sigma_{\rm LSF} = 127$ km/s, 194 km/s channels), single-component is likewise favoured by $\Delta{\rm BIC} = +3.23$ ($v_0 = -198.0 \pm 3.0$ km/s), while the coarser $0.98\,\mu{\rm m}$ velocity sampling renders [O III] alone LSF-limited for separating a 90 km/s wing ($f_{\rm broad,95} = 1.00$). A sharper broad-wing decomposition below the 23–27% JWST H$\alpha$ ceiling requires the reduced higher-resolution Keck/LRIS spectrum.
+ </p>
 
-  <div class="finding">
-  <p>The narrow tip line width ($31\pm4$ km/s in Keck/LRIS; $40.0\pm6.1$ km/s deconvolved in the 71.7$\sigma$ JWST H$\alpha$ tip profile, with broad-wing flux fraction $f_{\rm broad} &lt; 0.27$ at 95% CL and $\Delta{\rm BIC} = +3.04$ favouring a single cold component) is in tension with a single-phase thermal shock and consistent with coherent shear; sub-20% broad-wing sensitivity awaits the reduced higher-resolution LRIS spectrum.</p>
-  </div>
+ <div class="finding">
+ <p>The narrow tip line width ($31\pm4$ km/s in Keck/LRIS; $40.0\pm6.1$ km/s deconvolved in the 71.7$\sigma$ JWST H$\alpha$ tip profile, with broad-wing flux fraction $f_{\rm broad} &lt; 0.27$ at 95% CL and $\Delta{\rm BIC} = +3.04$ favouring a single cold component) is in tension with a single-phase thermal shock and consistent with coherent shear; sub-20% broad-wing sensitivity awaits the reduced higher-resolution LRIS spectrum.</p>
+ </div>
 
-  <h3>6.2 The Wake Collimation Test</h3>
-  <p>
-    Thermal shocks generate turbulence via Kelvin–Helmholtz instabilities at the wake boundary. Over the 70 Myr wake lifetime, characteristic growth timescales $\tau_{\rm KH} \sim 3$ Myr imply $\sim 22$ e-folding times of boundary disruption. Instead, HST WFC3/UVIS imaging reveals a wake radius $R_{\rm wake} \approx 0.7$ kpc maintained over $L = 62$ kpc — the 50:1 aspect ratio described by the discovery team as strikingly narrow. In the metric-shock interpretation a smooth body force seeds no transverse mixing layer, and the pre-existing-filament geometry required by the baryon audit is itself an elongated initial condition: the collimation constraint weakens further for any model in which the gas was a cold filament before the perturber arrived, because the initial aspect ratio is no longer the perturber's responsibility.
-  </p>
+ <h3>6.2 The Wake Collimation Test</h3>
+ <p>
+ Thermal shocks generate turbulence via Kelvin–Helmholtz instabilities at the wake boundary. Over the 70 Myr wake lifetime, characteristic growth timescales $\tau_{\rm KH} \sim 3$ Myr imply $\sim 22$ e-folding times of boundary disruption. Instead, HST WFC3/UVIS imaging reveals a wake radius $R_{\rm wake} \approx 0.7$ kpc maintained over $L = 62$ kpc — the 50:1 aspect ratio described by the discovery team as strikingly narrow. In the metric-shock interpretation a smooth body force seeds no transverse mixing layer, and the pre-existing-filament geometry required by the baryon audit is itself an elongated initial condition: the collimation constraint weakens further for any model in which the gas was a cold filament before the perturber arrived, because the initial aspect ratio is no longer the perturber's responsibility.
+ </p>
 
-  <h3>6.3 The Stellar Age Gradient Test</h3>
-  <p>
-    In a thermal shock, star formation is delayed by the cooling time — now $t_{\rm cool} \sim 10^{3}$–$10^{4}$ Myr at literature parameters (Section 1), vastly exceeding the wake age, so the entire wake is the delay zone. van Dokkum et al. (2023) reported continuum colors consistent with monotonically increasing age away from the tip, but Cycle 30 HST F200LP–F350LP colors are in tension with simple monotonic aging (Montes et al. 2024), and the confirmation paper revised several early inferences. The age structure is therefore treated as weak evidence in either direction: what is robust is the presence of young stars at the tip itself, which any cooling-delay model struggles to place there.
-  </p>
+ <h3>6.3 The Stellar Age Gradient Test</h3>
+ <p>
+ In a thermal shock, star formation is delayed by the cooling time — now $t_{\rm cool} \sim 10^{3}$–$10^{4}$ Myr at literature parameters (Section 1), vastly exceeding the wake age, so the entire wake is the delay zone. van Dokkum et al. (2023) reported continuum colors consistent with monotonically increasing age away from the tip, but Cycle 30 HST F200LP–F350LP colors are in tension with simple monotonic aging (Montes et al. 2024), and the confirmation paper revised several early inferences. The age structure is therefore treated as weak evidence in either direction: what is robust is the presence of young stars at the tip itself, which any cooling-delay model struggles to place there.
+ </p>
 
-  <h3>6.4 The Ionization Diagnostic, Re-examined</h3>
-  <p>
-    The MAPPINGS V fits require a preshock temperature $T_{\rm pre} \sim 10^{5.6}$ K, forty times standard CGM conditions and six times GX's virial temperature at the tip radius. The correct observations are structural: (i) at the literature's own density and metallicity, the MAPPINGS-class cooling column at $v_s = 465$–954 km/s is 6–104 kpc against a $\sim$1.2 kpc nose, so the complete shock models applied to the tip are physically truncated — the fitted preshock temperature is an artifact of forcing an equilibrium grid onto an incomplete shock (Jin &amp; Raymond 2025; Alarie &amp; Drissen 2019); (ii) collisionless shocks at these Mach numbers do not equilibrate electrons and ions on the relevant scales ($T_e \ll T_i$), violating the equilibration assumption hard-coded into the fits; and (iii) at $Z \approx 0.2\,Z_\odot$ the H II region locus itself shifts on the BPT diagram, degenerating shock versus photoionization assignments (Sánchez Almeida et al. 2026). The anomalous preshock temperature is not a measurement to be explained but a fitting artifact to be dissolved.
-  </p>
+ <h3>6.4 The Ionization Diagnostic, Re-examined</h3>
+ <p>
+ The MAPPINGS V fits require a preshock temperature $T_{\rm pre} \sim 10^{5.6}$ K, forty times standard CGM conditions and six times GX's virial temperature at the tip radius. The correct observations are structural: (i) at the literature's own density and metallicity, the MAPPINGS-class cooling column at $v_s = 465$–954 km/s is 6–104 kpc against a $\sim$1.2 kpc nose, so the complete shock models applied to the tip are physically truncated — the fitted preshock temperature is an artifact of forcing an equilibrium grid onto an incomplete shock (Jin &amp; Raymond 2025; Alarie &amp; Drissen 2019); (ii) collisionless shocks at these Mach numbers do not equilibrate electrons and ions on the relevant scales ($T_e \ll T_i$), violating the equilibration assumption hard-coded into the fits; and (iii) at $Z \approx 0.2\,Z_\odot$ the H II region locus itself shifts on the BPT diagram, degenerating shock versus photoionization assignments (Sánchez Almeida et al. 2026). The anomalous preshock temperature is not a measurement to be explained but a fitting artifact to be dissolved.
+ </p>
 
-  <h3>6.5 The Star-Formation Efficiency Problem</h3>
-  <p>
-    Section 2.2 quantifies the standard model's efficiency requirement exactly: 393% at the 4 kpc limb and 2,796% at the 1.5 kpc tip. In the metric-shock interpretation the resolution is structural rather than parametric: the gas is pre-existing cold filament material (independently required by the standard model's own baryon failure), and the unscreened outer-halo Jeans enhancement compresses the collapse threshold into the $\sim 10^{6}$–$10^{7}\,M_\odot$ sub-kpc knot-fragmentation scale. No conversion efficiency of swept-up ambient gas is involved because essentially no ambient gas needs to be swept up.
-  </p>
+ <h3>6.5 The Star-Formation Efficiency Problem</h3>
+ <p>
+ Section 2.2 quantifies the standard model's efficiency requirement exactly: 393% at the 4 kpc limb and 2,796% at the 1.5 kpc tip. In the metric-shock interpretation the resolution is structural rather than parametric: the gas is pre-existing cold filament material (independently required by the standard model's own baryon failure), and the unscreened outer-halo Jeans enhancement compresses the collapse threshold into the $\sim 10^{6}$–$10^{7}\,M_\odot$ sub-kpc knot-fragmentation scale. No conversion efficiency of swept-up ambient gas is involved because essentially no ambient gas needs to be swept up.
+ </p>
 
-  <h3>6.6 X-ray and Radio Constraints</h3>
-  <p>
-    An archival 60 ks Chandra observation covering the RBH-1 field already exists and yields no detection at the tip or along the wake (van Dokkum et al. 2023; Islam et al. 2026). This is a substantive constraint, not a missing observation: it bounds any accretion-powered engine (Section 2.5), bounds the inverse-Compton and bremsstrahlung output of a hot shocked phase, and is consistent with the cold metric-shock reading in which no $10^{7}$ K plasma is ever produced. Deep radio-continuum imaging is the sharpest near-term discriminant: a shocked or ballistically surfed plasma produces synchrotron relic emission along the wake, while a cold shear-organized flow does not. The archival non-detection elevates deep 1.4 GHz radio-continuum imaging to a primary falsification channel.
-  </p>
+ <h3>6.6 X-ray and Radio Constraints</h3>
+ <p>
+ An archival 60 ks Chandra observation covering the RBH-1 field already exists and yields no detection at the tip or along the wake (van Dokkum et al. 2023; Islam et al. 2026). This is a substantive constraint, not a missing observation: it bounds any accretion-powered engine (Section 2.5), bounds the inverse-Compton and bremsstrahlung output of a hot shocked phase, and is consistent with the cold metric-shock reading in which no $10^{7}$ K plasma is ever produced. Deep radio-continuum imaging is the sharpest near-term discriminant: a shocked or ballistically surfed plasma produces synchrotron relic emission along the wake, while a cold shear-organized flow does not. The archival non-detection elevates deep 1.4 GHz radio-continuum imaging to a primary falsification channel.
+ </p>
 
-  <h3>6.7 Summary of Empirical Tests</h3>
+ <h3>6.7 Summary of Empirical Tests</h3>
 
-  <table class="data-table">
-  <thead>
-  <tr>
-    <th>Observable</th>
-    <th>Thermal Prediction</th>
-    <th>Metric Prediction</th>
-    <th>Observed Value</th>
-    <th>Implication</th>
-  </tr>
-  </thead>
-  <tbody>
-  <tr>
-    <td>Line width ($\sigma$)</td>
-    <td>~80 km/s (hot)</td>
-    <td>~30 km/s (cold)</td>
-    <td>31 ± 4 km/s (Keck); $\sigma_{\rm int} = 44 \pm 5$ km/s ($40$ km/s shear-deconvolved) in corrected IFU H$\alpha$</td>
-    <td>Favors cold coherent shear; broad-wing test on LRIS profile pending</td>
-  </tr>
-  <tr>
-    <td>Tip velocity step</td>
-    <td>Shock jump in thermal reading</td>
-    <td>Bulk offset + smooth shear in metric reading</td>
-    <td>650 km/s published; 230–370 km/s archive spans; corrected re-reduction (§3.5): $-1.7$ to $+16.3$ km/s step, $v_0 \approx -197$ km/s bulk offset, 67–70 km/s shear</td>
-    <td>650 km/s step absent in corrected data; coherent amplitude sits in 150–280 km/s sensitivity band</td>
-  </tr>
-  <tr>
-    <td>Wake Aspect Ratio</td>
-    <td>~10:1 (broadened)</td>
-    <td>~50:1 (collimated; filament initial condition)</td>
-    <td>50:1</td>
-    <td>Inconsistent with turbulent broadening</td>
-  </tr>
-  <tr>
-    <td>Star formation timing</td>
-    <td>Delayed beyond wake age</td>
-    <td>Immediate (pre-existing cold gas)</td>
-    <td>Immediate at tip</td>
-    <td>Tension with cooling-delay requirement</td>
-  </tr>
-  <tr>
-    <td>Preshock temperature</td>
-    <td>~$10^{5.6}$ K fitted</td>
-    <td>No hot phase required</td>
-    <td>Fitting artifact of truncated shock grids</td>
-    <td>Dissolved rather than explained</td>
-  </tr>
-  <tr>
-    <td>Baryon budget</td>
-    <td>400–2,800% efficiency required</td>
-    <td>Pre-existing cold filament; no sweep-up needed</td>
-    <td>$2\times10^{8}\,M_\odot$ of stars along wake</td>
-    <td>Standard model violates conservation; metric reading does not require it</td>
-  </tr>
-  <tr>
-    <td>X-ray emission</td>
-    <td>Hot-phase continuum expected</td>
-    <td>None (no hot phase)</td>
-    <td>Non-detection in archival 60 ks Chandra</td>
-    <td>Consistent with cold interpretation</td>
-  </tr>
-  <tr>
-    <td>Radio relic emission</td>
-    <td>Synchrotron wake relic expected</td>
-    <td>None (cold shear)</td>
-    <td>Untested — deep 1.4 GHz imaging needed</td>
-    <td>Primary near-term discriminant</td>
-  </tr>
-  </tbody>
-  </table>
+ <table class="data-table">
+ <thead>
+ <tr>
+ <th>Observable</th>
+ <th>Thermal Prediction</th>
+ <th>Metric Prediction</th>
+ <th>Observed Value</th>
+ <th>Implication</th>
+ </tr>
+ </thead>
+ <tbody>
+ <tr>
+ <td>Line width ($\sigma$)</td>
+ <td>~80 km/s (hot)</td>
+ <td>~30 km/s (cold)</td>
+ <td>31 ± 4 km/s (Keck); $\sigma_{\rm int} = 44 \pm 5$ km/s ($40$ km/s shear-deconvolved) in corrected IFU H$\alpha$</td>
+ <td>Favors cold coherent shear; broad-wing test on LRIS profile pending</td>
+ </tr>
+ <tr>
+ <td>Tip velocity step</td>
+ <td>Shock jump in thermal reading</td>
+ <td>Bulk offset + smooth shear in metric reading</td>
+ <td>650 km/s published; 230–370 km/s archive spans; corrected re-reduction (§3.5): $-1.7$ to $+16.3$ km/s step, $v_0 \approx -197$ km/s bulk offset, 67–70 km/s shear</td>
+ <td>650 km/s step absent in corrected data; coherent amplitude sits in 150–280 km/s sensitivity band</td>
+ </tr>
+ <tr>
+ <td>Wake Aspect Ratio</td>
+ <td>~10:1 (broadened)</td>
+ <td>~50:1 (collimated; filament initial condition)</td>
+ <td>50:1</td>
+ <td>Inconsistent with turbulent broadening</td>
+ </tr>
+ <tr>
+ <td>Star formation timing</td>
+ <td>Delayed beyond wake age</td>
+ <td>Immediate (pre-existing cold gas)</td>
+ <td>Immediate at tip</td>
+ <td>Tension with cooling-delay requirement</td>
+ </tr>
+ <tr>
+ <td>Preshock temperature</td>
+ <td>~$10^{5.6}$ K fitted</td>
+ <td>No hot phase required</td>
+ <td>Fitting artifact of truncated shock grids</td>
+ <td>Dissolved rather than explained</td>
+ </tr>
+ <tr>
+ <td>Baryon budget</td>
+ <td>400–2,800% efficiency required</td>
+ <td>Pre-existing cold filament; no sweep-up needed</td>
+ <td>$2\times10^{8}\,M_\odot$ of stars along wake</td>
+ <td>Standard model violates conservation; metric reading does not require it</td>
+ </tr>
+ <tr>
+ <td>X-ray emission</td>
+ <td>Hot-phase continuum expected</td>
+ <td>None (no hot phase)</td>
+ <td>Non-detection in archival 60 ks Chandra</td>
+ <td>Consistent with cold interpretation</td>
+ </tr>
+ <tr>
+ <td>Radio relic emission</td>
+ <td>Synchrotron wake relic expected</td>
+ <td>None (cold shear)</td>
+ <td>Untested — deep 1.4 GHz imaging needed</td>
+ <td>Primary near-term discriminant</td>
+ </tr>
+ </tbody>
+ </table>
 
-  <div class="principle">
-  <h4>Composite Thermal-Shock Models: Status After the Audit</h4>
-  <p>
-    The composite rescues — magnetic draping for collimation, turbulent mixing for cooling, non-equilibrium ionization for line ratios — were already dynamically antagonistic (draping suppresses the mixing the cooling requires). The conservation audit deepens their difficulty: every composite variant still needs the gas to be swept up, heated, and cooled on scales the braking, baryon, power, and cooling-length audits exclude, and the Kaul &amp; Oh hydrodynamic analysis concedes the point by seeding cold gas by hand. The empirical control systems — Stephan's Quintet (Appleton et al. 2006) and the Taffy bridge (Condon et al. 1993), shocked intergalactic gas that is X-ray bright and radio-synchrotron loud, and the runaway candidates 3C 186 (Chiaberge et al. 2017), the Infinity Galaxy (van Dokkum et al. 2025), and the Cosmic Owl (Li et al. 2025), compact X-ray- or radio-detected engines — contrast with RBH-1 on exactly the channels where the metric-shock reading predicts silence. The metric-shock interpretation remains the single-mechanism account, now constrained to its honest domain: gravitational triggering in pre-existing cold gas, coherent shear organization of modest intrinsic velocities, and falsifiable silence in the X-ray and radio bands.
-  </p>
-  </div>
+ <div class="principle">
+ <h4>Composite Thermal-Shock Models: Status After the Audit</h4>
+ <p>
+ The composite rescues — magnetic draping for collimation, turbulent mixing for cooling, non-equilibrium ionization for line ratios — were already dynamically antagonistic (draping suppresses the mixing the cooling requires). The conservation audit deepens their difficulty: every composite variant still needs the gas to be swept up, heated, and cooled on scales the braking, baryon, power, and cooling-length audits exclude, and the Kaul &amp; Oh hydrodynamic analysis concedes the point by seeding cold gas by hand. The empirical control systems — Stephan's Quintet (Appleton et al. 2006) and the Taffy bridge (Condon et al. 1993), shocked intergalactic gas that is X-ray bright and radio-synchrotron loud, and the runaway candidates 3C 186 (Chiaberge et al. 2017), the Infinity Galaxy (van Dokkum et al. 2025), and the Cosmic Owl (Li et al. 2025), compact X-ray- or radio-detected engines — contrast with RBH-1 on exactly the channels where the metric-shock reading predicts silence. The metric-shock interpretation remains the single-mechanism account, now constrained to its honest domain: gravitational triggering in pre-existing cold gas, coherent shear organization of modest intrinsic velocities, and falsifiable silence in the X-ray and radio bands.
+ </p>
+ </div>
 

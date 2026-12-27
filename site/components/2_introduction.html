@@ -7,171 +7,173 @@
 <p>At $z = 0.964$, RBH-1 appears as a luminous streak extending from the host galaxy GX — a $M_\ast \approx 7\times10^{9}\,M_\odot$, $\sigma_{\rm gal} = 60\pm7$ km/s galaxy serendipitously imaged in the field of the foreground ultra-diffuse dwarf RCP 28, the original target of the HST program. A bow-shaped interaction region marks the wake's leading edge, while star formation extends along its entire length. Within months of the confirmation paper, four independent analyses examined the standard shocked-wake picture: Sánchez Almeida et al. (2026) on the emission-line diagnostics, Islam et al. (2026) on the gravitational-wave recoil progenitor reconstruction, Kaul &amp; Oh (2026) on the hydrodynamic prerequisites for wake star formation, and Su &amp; Faucher-Giguère (2026) on wind-driven alternatives. This paper audits that literature quantitatively and then examines the candidate Temporal Topology interpretation with the same severity.</p>
 
 <figure style="margin: 30px 0;">
-    <img src="figures/figure_01_observation.png" alt="RBH-1 Observation" style="width: 100%; height: auto; border-radius: 4px;">
-    <figcaption style="margin-top: 10px; font-size: 13px; color: #495773; font-style: italic; line-height: 1.4;">
-        Figure 1: Schematic of the RBH-1 System. Conceptual diagram of the 62 kpc linear wake extending from the host galaxy GX at $z = 0.964$ (the foreground ultra-diffuse dwarf RCP 28 was the original HST pointing target), the bow-shaped interaction region at the tip, and the kinematic step reported by van Dokkum et al. (2026), whose intrinsic amplitude is audited in Section 3.
-    </figcaption>
+ <img src="figures/figure_01_observation.png" alt="RBH-1 Observation" style="width: 100%; height: auto; border-radius: 4px;">
+ <figcaption style="margin-top: 10px; font-size: 13px; color: #495773; font-style: italic; line-height: 1.4;">
+ Figure 1: Schematic of the RBH-1 System. Conceptual diagram of the 62 kpc linear wake extending from the host galaxy GX at $z = 0.964$ (the foreground ultra-diffuse dwarf RCP 28 was the original HST pointing target), the bow-shaped interaction region at the tip, and the kinematic step reported by van Dokkum et al. (2026), whose intrinsic amplitude is audited in Section 3.
+ </figcaption>
 </figure>
 
-<h2>The Observational Puzzle</h2>
+<h3>The Observational Puzzle</h3>
 
 <p>
-    While the confirmation of RBH-1 as a runaway black hole candidate is itself remarkable, the object presents a deeper observational anomaly. It appears as a linear streak of light extending 62 kpc from the host galaxy. At its tip lies a bright, bow-shaped interaction region where JWST spectroscopy was reported to reveal a sharp kinematic discontinuity: a line-of-sight velocity change of order $\sim 600$–$650$ km/s across $\sim$1 kpc (van Dokkum et al. 2026). The intrinsic amplitude of this discontinuity is itself an object of audit in this paper (Section 3): the archive data products were processed with the relevant instrumental artifact corrections skipped, the direct archive audit finds the tip emission spectrally unresolved with across-spaxel centroid spans of 230–370 km/s, and the full Level-1b re-reduction with the corrective chain enabled (Section 3.5) shows that the published $\sim$650 km/s step does not survive ($-1.7$ to $+16.3$ km/s), leaving a narrow co-spatial knot at $v_0 \approx -197$ km/s relative to systemic with a $67$–$70$ km/s internal shear.
+ While the confirmation of RBH-1 as a runaway black hole candidate is itself remarkable, the object presents a deeper observational anomaly. It appears as a linear streak of light extending 62 kpc from the host galaxy. At its tip lies a bright, bow-shaped interaction region where JWST spectroscopy was reported to reveal a sharp kinematic discontinuity: a line-of-sight velocity change of order $\sim 600$–$650$ km/s across $\sim$1 kpc (van Dokkum et al. 2026). The intrinsic amplitude of this discontinuity is itself an object of audit in this paper (Section 3): the archive data products were processed with the relevant instrumental artifact corrections skipped, the direct archive audit finds the tip emission spectrally unresolved with across-spaxel centroid spans of 230–370 km/s, and the full Level-1b re-reduction with the corrective chain enabled (Section 3.5) shows that the published $\sim$650 km/s step does not survive ($-1.7$ to $+16.3$ km/s), leaving a narrow co-spatial knot at $v_0 \approx -197$ km/s relative to systemic with a $67$–$70$ km/s internal shear.
 </p>
 
 <p>
-    In a purely hydrodynamic picture, a compact perturber moving at $v \sim 10^{3}$ km/s through circumgalactic gas would be expected to drive a strong bow shock and turbulent wake, producing post-shock temperatures of order $10^{7}$ K and associated hot-phase emission. RBH-1 instead exhibits a narrow, structurally coherent wake whose line diagnostics are consistent with gas cool enough to support ongoing star formation. This creates a fundamental quantitative tension — one that the 2026 literature has progressively sharpened rather than resolved.
+ In a purely hydrodynamic picture, a compact perturber moving at $v \sim 10^{3}$ km/s through circumgalactic gas would be expected to drive a strong bow shock and turbulent wake, producing post-shock temperatures of order $10^{7}$ K and associated hot-phase emission. RBH-1 instead exhibits a narrow, structurally coherent wake whose line diagnostics are consistent with gas cool enough to support ongoing star formation. This creates a fundamental quantitative tension — one that the 2026 literature has progressively sharpened rather than resolved.
 </p>
 
 <div>
-    <h2>Empirical constraints (primary measurements)</h2>
-    
-    <h3>Table 1: Fiducial Parameters and Assumptions</h3>
-    <table class="data-table" style="margin: 20px 0;">
-    <thead>
-    <tr>
-        <th>Parameter</th>
-        <th>Value</th>
-        <th>Source</th>
-        <th>Role in Analysis</th>
-    </tr>
-    </thead>
-    <tbody>
-    <tr>
-        <td>RBH-1 Mass ($M_{\bullet}$)</td>
-        <td>$\sim 2 \times 10^{7} M_{\odot}$ (inferred)</td>
-        <td>van Dokkum et al. (2026)</td>
-        <td>Model-dependent; audited in §2</td>
-    </tr>
-    <tr>
-        <td>Host galaxy GX mass ($M_\ast$)</td>
-        <td>$7\times10^{9}\,M_\odot$</td>
-        <td>van Dokkum et al. (2026)</td>
-        <td>Sets virial boundary and unscreening profile</td>
-    </tr>
-    <tr>
-        <td>GX velocity dispersion ($\sigma_{\rm gal}$)</td>
-        <td>$60 \pm 7$ km/s</td>
-        <td>van Dokkum et al. (2026)</td>
-        <td>Implies $M_{\rm BH}\text{–}\sigma \approx 1.6\times10^{6}\,M_\odot$</td>
-    </tr>
-    <tr>
-        <td>Wake Velocity ($v_{\bullet}$)</td>
-        <td>$954^{+110}_{-126}$ km/s</td>
-        <td>van Dokkum et al. (2026)</td>
-        <td>Defines shock Mach number; ref-frame corrected in §2</td>
-    </tr>
-    <tr>
-        <td>Velocity Jump ($\Delta v_{\text{obs}}$)</td>
-        <td>$\sim 600$–$650$ km/s (published); 230–370 km/s (archive spans); $-1.7$ to $+16.3$ km/s step, $v_0 \approx -197$ km/s offset, $67$–$70$ km/s shear (re-reduced §3.5)</td>
-        <td>JWST NIRSpec; this work §3</td>
-        <td>Primary observable; audited and re-reduced in §3</td>
-    </tr>
-    <tr>
-        <td>Tip line width (Keck/LRIS)</td>
-        <td>$\sigma = 31 \pm 4$ km/s</td>
-        <td>van Dokkum et al. (2026)</td>
-        <td>Constrains thermal state of emitting gas</td>
-    </tr>
-    <tr>
-        <td>Wake Radius ($R_{\text{wake}}$)</td>
-        <td>$\sim 0.7$ kpc</td>
-        <td>HST WFC3/UVIS</td>
-        <td>Constrains dynamical time</td>
-    </tr>
-    <tr>
-        <td>Ambient Density ($n_{\text{CGM}}$)</td>
-        <td>$10^{-3} \text{ cm}^{-3}$</td>
-        <td>Standard CGM model; adopted by all 2026 analyses</td>
-        <td>Controls cooling efficiency</td>
-    </tr>
-    <tr>
-        <td>Gas metallicity ($Z$)</td>
-        <td>$\approx 0.2\,Z_\odot$</td>
-        <td>van Dokkum et al. (2026)</td>
-        <td>Suppresses cooling function</td>
-    </tr>
-    <tr>
-        <td>Critical Threshold ($t_{\text{cool}}/t_{\text{dyn}}$)</td>
-        <td>$> 1$ (Inefficient)</td>
-        <td>Radiative Physics</td>
-        <td>Criterion for "cold" wake</td>
-    </tr>
-    </tbody>
-    </table>
-    <p><em>Note: cooling calculations in this paper adopt the literature's own circumgalactic parameters ($n_{\rm CGM} = 10^{-3}$ cm$^{-3}$, $Z \approx 0.2\,Z_\odot$) unless otherwise noted.</em></p>
+ <h3>Empirical constraints (primary measurements)</h3>
+ 
+ <h4>Table 1: Fiducial Parameters and Assumptions</h4>
+ <table class="data-table" style="margin: 20px 0;">
+ <thead>
+ <tr>
+ <th>Parameter</th>
+ <th>Value</th>
+ <th>Source</th>
+ <th>Role in Analysis</th>
+ </tr>
+ </thead>
+ <tbody>
+ <tr>
+ <td>RBH-1 Mass ($M_{\bullet}$)</td>
+ <td>$\sim 2 \times 10^{7} M_{\odot}$ (inferred)</td>
+ <td>van Dokkum et al. (2026)</td>
+ <td>Model-dependent; audited in §2</td>
+ </tr>
+ <tr>
+ <td>Host galaxy GX mass ($M_\ast$)</td>
+ <td>$7\times10^{9}\,M_\odot$</td>
+ <td>van Dokkum et al. (2026)</td>
+ <td>Sets virial boundary and unscreening profile</td>
+ </tr>
+ <tr>
+ <td>GX velocity dispersion ($\sigma_{\rm gal}$)</td>
+ <td>$60 \pm 7$ km/s</td>
+ <td>van Dokkum et al. (2026)</td>
+ <td>Implies $M_{\rm BH}\text{–}\sigma \approx 1.6\times10^{6}\,M_\odot$</td>
+ </tr>
+ <tr>
+ <td>Wake Velocity ($v_{\bullet}$)</td>
+ <td>$954^{+110}_{-126}$ km/s</td>
+ <td>van Dokkum et al. (2026)</td>
+ <td>Defines shock Mach number; ref-frame corrected in §2</td>
+ </tr>
+ <tr>
+ <td>Velocity Jump ($\Delta v_{\text{obs}}$)</td>
+ <td>$\sim 600$–$650$ km/s (published); 230–370 km/s (archive spans); $-1.7$ to $+16.3$ km/s step, $v_0 \approx -197$ km/s offset, $67$–$70$ km/s shear (re-reduced §3.5)</td>
+ <td>JWST NIRSpec; this work §3</td>
+ <td>Primary observable; audited and re-reduced in §3</td>
+ </tr>
+ <tr>
+ <td>Tip line width (Keck/LRIS)</td>
+ <td>$\sigma = 31 \pm 4$ km/s</td>
+ <td>van Dokkum et al. (2026)</td>
+ <td>Constrains thermal state of emitting gas</td>
+ </tr>
+ <tr>
+ <td>Wake Radius ($R_{\text{wake}}$)</td>
+ <td>$\sim 0.7$ kpc</td>
+ <td>HST WFC3/UVIS</td>
+ <td>Constrains dynamical time</td>
+ </tr>
+ <tr>
+ <td>Ambient Density ($n_{\text{CGM}}$)</td>
+ <td>$10^{-3} \text{ cm}^{-3}$</td>
+ <td>Standard CGM model; adopted by all 2026 analyses</td>
+ <td>Controls cooling efficiency</td>
+ </tr>
+ <tr>
+ <td>Gas metallicity ($Z$)</td>
+ <td>$\approx 0.2\,Z_\odot$</td>
+ <td>van Dokkum et al. (2026)</td>
+ <td>Suppresses cooling function</td>
+ </tr>
+ <tr>
+ <td>Critical Threshold ($t_{\text{cool}}/t_{\text{dyn}}$)</td>
+ <td>$> 1$ (Inefficient)</td>
+ <td>Radiative Physics</td>
+ <td>Criterion for "cold" wake</td>
+ </tr>
+ </tbody>
+ </table>
+ <p><em>Note: cooling calculations in this paper adopt the literature's own circumgalactic parameters ($n_{\rm CGM} = 10^{-3}$ cm$^{-3}$, $Z \approx 0.2\,Z_\odot$) unless otherwise noted.</em></p>
 
-    <ul>
-    <li>Redshift and extent: $z = 0.964$, wake length 62 kpc projected (70.9 kpc deprojected at the published inclination; van Dokkum et al. 2023, 2026).</li>
-    <li>JWST kinematics at apex: $\Delta v_{\mathrm{LOS}}\sim 650$ km/s across $\sim$1 kpc ($\sim$0.10") at the tip as published; the direct archive audit of Section 3 finds across-spaxel centroid spans of 230–370 km/s at the co-spatial [O III]+H$\alpha$ knot.</li>
-    <li>Best-fit perturber motion: $v_{\bullet}=954^{+110}_{-126}$ km/s, inclination $i=29^{+6}_{-3}\,\mathrm{deg}$ (van Dokkum et al. 2026); the reference-frame audit of Section 2 revises these to $v_\bullet \approx 1330$ km/s, $i \approx 20^{\circ}$ within the model's own assumptions.</li>
-    </ul>
+ <ul>
+ <li>Redshift and extent: $z = 0.964$, wake length 62 kpc projected (70.9 kpc deprojected at the published inclination; van Dokkum et al. 2023, 2026).</li>
+ <li>JWST kinematics at apex: $\Delta v_{\mathrm{LOS}}\sim 650$ km/s across $\sim$1 kpc ($\sim$0.10") at the tip as published; the direct archive audit of Section 3 finds across-spaxel centroid spans of 230–370 km/s at the co-spatial [O III]+H$\alpha$ knot.</li>
+ <li>Best-fit perturber motion: $v_{\bullet}=954^{+110}_{-126}$ km/s, inclination $i=29^{+6}_{-3}\,\mathrm{deg}$ (van Dokkum et al. 2026); the reference-frame audit of Section 2 revises these to $v_\bullet \approx 1330$ km/s, $i \approx 20^{\circ}$ within the model's own assumptions.</li>
+ </ul>
 </div>
 
 <p>
-    Taken together, the kinematics and thermodynamic diagnostics suggest a large perturbation with limited thermalization. The following sections frame this tension through two related problems: the Temperature Paradox and the Geometry Problem, before the conservation-law audit of Section 2 quantifies the full extent of the standard model's difficulties.
+ Taken together, the kinematics and thermodynamic diagnostics suggest a large perturbation with limited thermalization. The following sections frame this tension through two related problems: the Temperature Paradox and the Geometry Problem, before the conservation-law audit of Section 2 quantifies the full extent of the standard model's difficulties.
 </p>
 
-<h2>The Cooling Bottleneck</h2>
+<h3>The Cooling Bottleneck</h3>
 <p>
-    A bow shock at $v_s \sim 10^{3}$ km/s corresponds to Mach numbers $\mathcal{M} \gg 1$ in typical circumgalactic conditions. Standard Rankine–Hugoniot jump conditions mandate substantial conversion of bulk kinetic energy into thermal energy. For the published perturber speed $v_s = v_\bullet = 954$ km/s, the characteristic post-shock temperature is:
+ A bow shock at $v_s \sim 10^{3}$ km/s corresponds to Mach numbers $\mathcal{M} \gg 1$ in typical circumgalactic conditions. Standard Rankine–Hugoniot jump conditions mandate substantial conversion of bulk kinetic energy into thermal energy. For the published perturber speed $v_s = v_\bullet = 954$ km/s, the characteristic post-shock temperature is:
 </p>
 <div class="equation">
-    \begin{equation} \label{eq:shock_temp} T_s = \frac{3}{16} \frac{\mu m_p}{k_B} v_s^2 \approx 1.24 \times 10^7 \text{ K} \end{equation}
+ \begin{equation} \label{eq:shock_temp} T_s = \frac{3}{16} \frac{\mu m_p}{k_B} v_s^2 \approx 1.24 \times 10^7 \text{ K} \end{equation}
 </div>
 <p>
-    At this temperature, thermal pressure strongly suppresses gravitational collapse. Since the Jeans mass scales as $M_J \propto T^{3/2}$, raising the temperature from $100$ K to $10^7$ K increases the characteristic collapse mass scale by a factor of $10^{7.5}$ ($\sim 3\times10^{7}$), making in-situ star formation in recently shocked gas difficult without highly efficient cooling.
+ At this temperature, thermal pressure strongly suppresses gravitational collapse. Since the Jeans mass scales as $M_J \propto T^{3/2}$, raising the temperature from $100$ K to $10^7$ K increases the characteristic collapse mass scale by a factor of $10^{7.5}$ ($\sim 3\times10^{7}$), making in-situ star formation in recently shocked gas difficult without highly efficient cooling.
 </p>
 
-<h3>The Cooling Bottleneck ($t_{\mathrm{cool}} \gg t_{\mathrm{dyn}}$) at Literature Parameters</h3>
+<h4>The Cooling Bottleneck ($t_{\mathrm{cool}} \gg t_{\mathrm{dyn}}$) at Literature Parameters</h4>
 <p>
-    The standard resolution invokes rapid radiative cooling, potentially aided by turbulent mixing or thermal instabilities (e.g., Gronke &amp; Oh 2018). Its viability is quantitatively constrained by the cooling physics — and the constraint is far more severe at the circumgalactic parameters adopted by the 2026 RBH-1 literature itself than under conservative compressed-phase assumptions. At $T \sim 10^{7}$ K, cooling is dominated by free-free emission with metal-line contributions. For the measured wake metallicity $Z \approx 0.2\,Z_\odot$, the cooling function is suppressed to $\Lambda(T) \approx 1.0\times10^{-23}$ erg cm$^{3}$ s$^{-1}$ (Sutherland &amp; Dopita 1993, scaled). The cooling time at the literature's ambient density $n_{\rm CGM} = 10^{-3}$ cm$^{-3}$ is:
+ The standard resolution invokes rapid radiative cooling, potentially aided by turbulent mixing or thermal instabilities (e.g., Gronke &amp; Oh 2018). Its viability is quantitatively constrained by the cooling physics — and the constraint is far more severe at the circumgalactic parameters adopted by the 2026 RBH-1 literature itself than under conservative compressed-phase assumptions. At $T \sim 10^{7}$ K, cooling is dominated by free-free emission with metal-line contributions. For the measured wake metallicity $Z \approx 0.2\,Z_\odot$, the cooling function is suppressed to $\Lambda(T) \approx 1.0\times10^{-23}$ erg cm$^{3}$ s$^{-1}$ (Sutherland &amp; Dopita 1993, scaled). The cooling time at the literature's ambient density $n_{\rm CGM} = 10^{-3}$ cm$^{-3}$ is:
 </p>
 <div class="equation">
-    \begin{equation} \label{eq:cooling_time} t_{\mathrm{cool}} = \frac{3 k_B T}{2 n \Lambda(T)} = \frac{3 \times (1.38 \times 10^{-16}) \times (1.24 \times 10^{7})}{2 \times (10^{-3}) \times (1.0 \times 10^{-23})}\ \mathrm{s} \approx 8,140\ \mathrm{Myr} \end{equation}
+ \begin{equation} \label{eq:cooling_time} t_{\mathrm{cool}} = \frac{3 k_B T}{2 n \Lambda(T)} = \frac{3 \times (1.38 \times 10^{-16}) \times (1.24 \times 10^{7})}{2 \times (10^{-3}) \times (1.0 \times 10^{-23})}\ \mathrm{s} \approx 8,140\ \mathrm{Myr} \end{equation}
 </div>
 <p>
-    Even allowing the full $4\times$ strong-shock compression ($n = 4\times10^{-3}$ cm$^{-3}$), the cooling time remains $\approx 2,035$ Myr. The relevant comparison timescale is the sound-crossing time of the wake. The post-shock sound speed for a fully ionized plasma ($\gamma = 5/3$, $\mu = 0.6$) at $T = 1.24\times10^{7}$ K is $c_s \approx 533$ km/s, giving $t_{\mathrm{dyn}} = w/c_s \approx 1.8$ Myr across a $w = 1$ kpc wake width — a conservative choice, since the narrower observed width would shorten $t_{\rm dyn}$ further. The critical ratio is therefore:
+ Even allowing the full $4\times$ strong-shock compression ($n = 4\times10^{-3}$ cm$^{-3}$), the cooling time remains $\approx 2,035$ Myr. The relevant comparison timescale is the sound-crossing time of the wake. The post-shock sound speed for a fully ionized plasma ($\gamma = 5/3$, $\mu = 0.6$) at $T = 1.24\times10^{7}$ K is $c_s \approx 533$ km/s, giving $t_{\mathrm{dyn}} = w/c_s \approx 1.8$ Myr across a $w = 1$ kpc wake width — a conservative choice, since the narrower observed width would shorten $t_{\rm dyn}$ further. The critical ratio is therefore:
 </p>
 <div class="result-box">
-    \begin{equation} \label{eq:cooling_inequality} \frac{t_{\mathrm{cool}}}{t_{\mathrm{dyn}}} = 4,440\ \text{(pre-compression)};\quad 1,110\ \text{(post-shock compression)} \end{equation}
+ <div class="equation">
+\begin{equation} \label{eq:cooling_inequality} \frac{t_{\mathrm{cool}}}{t_{\mathrm{dyn}}} = 4,440\ \text{(pre-compression)};\quad 1,110\ \text{(post-shock compression)} \end{equation}
+</div>
 </div>
 <p>
-    The incomplete-shock analysis of Jin &amp; Raymond (2025) sharpens the same constraint spatially: the MAPPINGS-class cooling column scales as $\Delta r_{\rm cool} \propto v_s^{4}/(n_H \Lambda)$, yielding $\Delta r_{\rm cool} \approx 0.95$ kpc at $v_s = 300$ km/s, $\approx 5.5$ kpc at $v_s = 465$ km/s, and $\approx 97$ kpc at $v_s = 954$ km/s — against a bow nose only $0.8$–$1.2$ kpc long. Complete one-dimensional shock models truncated at the observed nose are therefore physically inconsistent with their own microphysics (cf. Alarie &amp; Drissen 2019), and collisionless-shock electron–ion non-equilibration ($T_e \ll T_i$) further violates the equilibration assumptions hard-coded into the published photoionization fits. Only at densities $n \gtrsim 1$ cm$^{-3}$ — three orders of magnitude above the circumgalactic value — does the ratio approach unity. Dust-assisted cooling is unavailable because high-velocity shocks efficiently destroy grains via sputtering (Draine &amp; Salpeter 1979).
+ The incomplete-shock analysis of Jin &amp; Raymond (2025) sharpens the same constraint spatially: the MAPPINGS-class cooling column scales as $\Delta r_{\rm cool} \propto v_s^{4}/(n_H \Lambda)$, yielding $\Delta r_{\rm cool} \approx 0.95$ kpc at $v_s = 300$ km/s, $\approx 5.5$ kpc at $v_s = 465$ km/s, and $\approx 97$ kpc at $v_s = 954$ km/s — against a bow nose only $0.8$–$1.2$ kpc long. Complete one-dimensional shock models truncated at the observed nose are therefore physically inconsistent with their own microphysics (cf. Alarie &amp; Drissen 2019), and collisionless-shock electron–ion non-equilibration ($T_e \ll T_i$) further violates the equilibration assumptions hard-coded into the published photoionization fits. Only at densities $n \gtrsim 1$ cm$^{-3}$ — three orders of magnitude above the circumgalactic value — does the ratio approach unity. Dust-assisted cooling is unavailable because high-velocity shocks efficiently destroy grains via sputtering (Draine &amp; Salpeter 1979).
 </p>
 
-    <figure style="margin: 30px 0;">
-        <img src="figures/figure_02_sensitivity.png" alt="Cooling Sensitivity Analysis" style="width: 100%; height: auto; border-radius: 4px;">
-        <figcaption style="margin-top: 10px; font-size: 13px; color: #495773; font-style: italic; line-height: 1.4;">
-            Figure 2: Cooling Sensitivity Analysis at Literature CGM Parameters. The ratio of cooling time to dynamical time ($t_{\text{cool}}/t_{\text{dyn}}$) as a function of gas density, evaluated at the published post-shock temperature $T = 1.24\times10^{7}$ K for $Z = 0.2\,Z_\odot$ (RBH-1's measured metallicity, solid) and $Z = Z_\odot$ (dotted). At the circumgalactic density adopted throughout the 2026 literature ($n \sim 10^{-3}$ cm$^{-3}$), the ratio is $t_{\rm cool}/t_{\rm dyn} = 4,440$ pre-compression, more than three orders of magnitude beyond the inefficient-cooling threshold; the compressed-phase estimate adopted in earlier shock-modeling ($n = 0.1$ cm$^{-3}$, solar metallicity, ratio $\approx 18$) is shown for comparison.
-        </figcaption>
-    </figure>
+ <figure style="margin: 30px 0;">
+ <img src="figures/figure_02_sensitivity.png" alt="Cooling Sensitivity Analysis" style="width: 100%; height: auto; border-radius: 4px;">
+ <figcaption style="margin-top: 10px; font-size: 13px; color: #495773; font-style: italic; line-height: 1.4;">
+ Figure 2: Cooling Sensitivity Analysis at Literature CGM Parameters. The ratio of cooling time to dynamical time ($t_{\text{cool}}/t_{\text{dyn}}$) as a function of gas density, evaluated at the published post-shock temperature $T = 1.24\times10^{7}$ K for $Z = 0.2\,Z_\odot$ (RBH-1's measured metallicity, solid) and $Z = Z_\odot$ (dotted). At the circumgalactic density adopted throughout the 2026 literature ($n \sim 10^{-3}$ cm$^{-3}$), the ratio is $t_{\rm cool}/t_{\rm dyn} = 4,440$ pre-compression, more than three orders of magnitude beyond the inefficient-cooling threshold; the compressed-phase estimate adopted in earlier shock-modeling ($n = 0.1$ cm$^{-3}$, solar metallicity, ratio $\approx 18$) is shown for comparison.
+ </figcaption>
+ </figure>
 
 <h4>The Observational Verdict</h4>
 <p>
-    Yet the RBH-1 wake exhibits active star formation immediately behind the apex. The observed stellar continuum colors were initially reported as well fit by monotonically increasing age with distance from the tip (van Dokkum et al. 2023), though Cycle 30 HST F200LP–F350LP colors are in tension with simple monotonic aging (Montes et al. 2024), and the confirmation paper itself revised several of the original inferences (van Dokkum et al. 2026). The thermodynamic tension in its sharpest form is:
+ Yet the RBH-1 wake exhibits active star formation immediately behind the apex. The observed stellar continuum colors were initially reported as well fit by monotonically increasing age with distance from the tip (van Dokkum et al. 2023), though Cycle 30 HST F200LP–F350LP colors are in tension with simple monotonic aging (Montes et al. 2024), and the confirmation paper itself revised several of the original inferences (van Dokkum et al. 2026). The thermodynamic tension in its sharpest form is:
 </p>
 <ul>
-    <li>If the gas was heated to $10^{7}$ K, it cannot cool fast enough to form stars anywhere along the wake ($t_{\rm cool}/t_{\rm dyn} \sim 10^{3}$–$10^{4}$).</li>
-    <li>If the gas was never heated, the observed velocity structure cannot arise from a collisional shock — and must either be instrumental, gravitational, or both.</li>
+ <li>If the gas was heated to $10^{7}$ K, it cannot cool fast enough to form stars anywhere along the wake ($t_{\rm cool}/t_{\rm dyn} \sim 10^{3}$–$10^{4}$).</li>
+ <li>If the gas was never heated, the observed velocity structure cannot arise from a collisional shock — and must either be instrumental, gravitational, or both.</li>
 </ul>
 <p>
-    Standard hydrodynamic resolutions require invoking multiple mechanisms simultaneously: magnetic draping to suppress turbulence (explaining the 50:1 aspect ratio), turbulent mixing to bypass the cooling bottleneck (explaining the cold wake), and non-equilibrium ionization to reconcile line ratios. Critically, these mechanisms are dynamically antagonistic — magnetic draping creates the laminar sheath that suppresses the turbulent mixing required to solve the cooling problem. The 2026 literature additionally requires a hand-seeded cold-gas shell surviving unrealistic cloud-crushing conditions (Kaul &amp; Oh 2026) or a wind-driven double shock whose energetic prerequisites fail independent audit (Su &amp; Faucher-Giguère 2026; Section 2).
+ Standard hydrodynamic resolutions require invoking multiple mechanisms simultaneously: magnetic draping to suppress turbulence (explaining the 50:1 aspect ratio), turbulent mixing to bypass the cooling bottleneck (explaining the cold wake), and non-equilibrium ionization to reconcile line ratios. Critically, these mechanisms are dynamically antagonistic — magnetic draping creates the laminar sheath that suppresses the turbulent mixing required to solve the cooling problem. The 2026 literature additionally requires a hand-seeded cold-gas shell surviving unrealistic cloud-crushing conditions (Kaul &amp; Oh 2026) or a wind-driven double shock whose energetic prerequisites fail independent audit (Su &amp; Faucher-Giguère 2026; Section 2).
 </p>
 <p>
-    This motivates the two-sided structure of this paper. The standard interpretation is first audited against conservation laws using only its own published inputs (Section 2). The primary JWST dataset is then audited directly against its own calibration artifacts (Section 3). Only then is the candidate non-thermal driver — coherent acceleration by a proper-time gradient, a metric shock in the dynamical rather than endpoint-redshift sense — examined with the same quantitative severity (Sections 4, 5, 6).
-</p>
-
-<h2>The Geometry Problem</h2>
-<p>
-    The wake's geometry is also nontrivial. Hydrodynamic wakes generally broaden with distance: drag induces turbulence, and Kelvin–Helmholtz instabilities disrupt linear features, causing them to widen and disperse over time. Yet, the RBH-1 wake remains needle-thin and coherent over $\sim$200,000 light-years. It does not broaden as a typical turbulent wake; it remains exceptionally collimated. This linearity has motivated alternative interpretations, including the possibility that the feature is a thin, edge-on galaxy (Sánchez Almeida et al. 2023). However, the velocity structure at the tip favors a localized interaction at the apex.
+ This motivates the two-sided structure of this paper. The standard interpretation is first audited against conservation laws using only its own published inputs (Section 2). The primary JWST dataset is then audited directly against its own calibration artifacts (Section 3). Only then is the candidate non-thermal driver — coherent acceleration by a proper-time gradient, a metric shock in the dynamical rather than endpoint-redshift sense — examined with the same quantitative severity (Sections 4, 5, 6).
 </p>
 
-<h2>Implications</h2>
+<h3>The Geometry Problem</h3>
+<p>
+ The wake's geometry is also nontrivial. Hydrodynamic wakes generally broaden with distance: drag induces turbulence, and Kelvin–Helmholtz instabilities disrupt linear features, causing them to widen and disperse over time. Yet, the RBH-1 wake remains needle-thin and coherent over $\sim$200,000 light-years. It does not broaden as a typical turbulent wake; it remains exceptionally collimated. This linearity has motivated alternative interpretations, including the possibility that the feature is a thin, edge-on galaxy (Sánchez Almeida et al. 2023). However, the velocity structure at the tip favors a localized interaction at the apex.
+</p>
+
+<h3>Implications</h3>
 
 <p>
-    The coexistence of a large kinematic discontinuity and weak thermalization places simple single-phase hydrodynamic bow-shock interpretations under quantitative tension — a tension the conservation-law audit of Section 2 converts into a set of independent, order-of-magnitude failures spanning momentum, baryon budget, radiative power, accretion accounting, and host-galaxy virial consistency.
+ The coexistence of a large kinematic discontinuity and weak thermalization places simple single-phase hydrodynamic bow-shock interpretations under quantitative tension — a tension the conservation-law audit of Section 2 converts into a set of independent, order-of-magnitude failures spanning momentum, baryon budget, radiative power, accretion accounting, and host-galaxy virial consistency.
 </p>
 <p>
-    Section 2 presents the conservation-law audit of the standard literature. Section 3 audits the public JWST dataset directly. Section 4 establishes the theoretical framework for the candidate soliton/wake interpretation, including the corrected two-dimensional transport kinematics. Section 5 develops the quantitative forward model. Section 6 confronts the candidate model with observation, Section 7 states explicit falsification criteria, Section 8 discusses implications, and Section 9 concludes.
+ Section 2 presents the conservation-law audit of the standard literature. Section 3 audits the public JWST dataset directly. Section 4 establishes the theoretical framework for the candidate soliton/wake interpretation, including the corrected two-dimensional transport kinematics. Section 5 develops the quantitative forward model. Section 6 confronts the candidate model with observation, Section 7 states explicit falsification criteria, Section 8 discusses implications, and Section 9 concludes.
 </p>

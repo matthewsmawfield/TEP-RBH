@@ -5,8 +5,8 @@
 ![TEP-RBH: The Soliton Wake](site/public/twitter-image.jpg)
 
 **Author:** Matthew Lukin Smawfield  
-**Version:** v0.6 (Blantyre)  
-**First published:** 28 December 2025 · **Last updated:** 15 December 2026
+**Version:** v0.7 (Blantyre)  
+**First published:** 28 December 2025 · **Last updated:** 27 December 2026
 **Status:** Preprint  
 **DOI:** [10.5281/zenodo.18059250](https://doi.org/10.5281/zenodo.18059250)  
 **Website:** [https://mlsmawfield.com/tep/rbh/](https://mlsmawfield.com/tep/rbh/)  
@@ -65,7 +65,7 @@ This work builds on the Temporal Equivalence Principle (TEP), which proposes:
 -   **Soliton Solutions**: The non-linear kinetic structure supports coherent field configurations ("Time Stars"), allowing for the macroscopic phenomenology observed in RBH-1.
 
 **TEP Theory Reference:**
-> Smawfield, M. L. (2025). *Temporal Equivalence Principle: Dynamic Time & Emergent Light Speed (v0.18 (Jakarta))*. Zenodo. DOI: [10.5281/zenodo.16921911](https://doi.org/10.5281/zenodo.16921911)
+> Smawfield, M. L. (2025). *Temporal Equivalence Principle: Dynamic Time & Emergent Light Speed ((Jakarta))*. Zenodo. DOI: [10.5281/zenodo.16921911](https://doi.org/10.5281/zenodo.16921911)
 
 ## File Structure
 
@@ -81,7 +81,7 @@ TEP-RBH/
 │   ├── components/                 # HTML section files (manuscript source)
 │   ├── public/                     # Static assets
 │   └── figures/                    # Generated plots
-├── G7-TEP-RBH-v0.6-Blantyre.md     # Generated manuscript (built from site/components)
+├── G7-TEP-RBH-v0.7-Blantyre.md     # Generated manuscript (built from site/components)
 ├── results/                        # Registered JSON artifacts
 ├── data/                           # Local data extracts (see site for provenance)
 └── VERSION.json                    # Version metadata
@@ -137,7 +137,7 @@ python scripts/run_rbh1_line_analysis.py              # Complete RBH-1 pipeline
   journal={Zenodo},
   year={2025},
   doi={10.5281/zenodo.18059250},
-  note={Preprint v0.6 (Blantyre)}
+  note={Preprint v0.7 (Blantyre)}
 }
 ```
 

@@ -13,7 +13,7 @@ abstract: >-
   Reprocessing the Level-1b rate files with these corrections (Section 3.5) reduces the empirical-to-formal noise ratio from 23–53× to 1.25× in the cubes and 2.3× in the extracted spectra, confirming the artifactual origin of the archive noise properties. The tip emission is recovered at 53–72σ (archive: 4.4σ) with the [O III] doublet ratio at the exact theoretical value and all three lines centroided within 2 km/s. The published ∼650 km/s coherent step disappears after reprocessing. The upstream–downstream test measures -2 to +16 km/s, with the coherent tip kinematics consisting of a ∼70 km/s shear superposed on a line center ≈ 200 km/s blueward of systemic — the adopted sensitivity-band scale, consistent with the Keck seeing-integrated width.
   RBH-1 is then examined as a candidate Temporal Topology configuration: a coherent region of altered proper-time rate whose Temporal Shear supplies a conservative body force on pre-existing cold gas. The dynamically consistent treatment requires a potential depth scaling as (Δ v)² — 2.35×10⁻⁶ at rest entry and 4.55×10⁻⁶ in the collinear pattern-speed benchmark for the published 650 km/s step, falling by a factor of 5–19 at the adopted distortion-corrected sensitivity velocities — and the observed negative dip is the infall signature of a two-dimensional double-sided attractive well. The cold-caustic ceiling caps pure trailing-stream focusing at ≲ 60 km/s — closing the focusing channel at every observed velocity scale — so the organized velocity field reads as collapse-triggering structure within the well, a channel the ceiling does not bound. The point-sourced response of a 2×10⁷ M_⊙ perturber is quantitatively excluded from ballistically driving the full published step (0.5–0.9% of the required depth across all ambient conditions), so the operative channel is not bulk acceleration but gravitational triggering: in the unscreened outer halo of the host galaxy GX — where the baryonic acceleration falls from 2.9 g_t at the core to 5.7×10⁻⁴ g_t at the 71 kpc virial edge — the external-field-truncated gravitational coupling rises monotonically from 1.7× the Newtonian value at 2 kpc to 25.9× at the 70.9 kpc tip — a factor of 15 of outward amplification, the exact inverse of ram-pressure fading — compressing the filament-interior Jeans mass from the Newtonian 9.0×10⁷ M_⊙ down to 6.8×10⁵ M_⊙ at linear perturbation onset and 8.2×10⁶ M_⊙ (λ_J = 0.77 kpc) when finite clump self-gravity is included self-consistently alongside GX's external field at the 70.9 kpc tip, landing squarely inside the ∼ 10⁶–10⁷ M_⊙ sub-kpc knot-fragmentation scale inferred from the wake's total stellar mass while the jointly screened distributed core-plus-filament two-branch profile supplies 169–186 km/s of coherent infall speed (91–100% of the re-reduced -185 km/s tip offset): pre-existing cold gas is gravitationally sterile in Newtonian gravity, and the enhanced coupling is what fragments it into sub-kpc star-forming knots, with zero free parameters. The operative triggering channel requires no compact lensing mass concentration; the HST lensing non-detection instead constrains any macroscopic deep-well extension. Explicit falsification criteria are stated, including the calibration-clean velocity amplitude from the re-reduced IFU data, deep radio-continuum limits on ballistic relics, and the wake cooling profile.
 license: CC-BY-4.0
-version: "v0.6 (Blantyre)"
+version: "v0.7 (Blantyre)"
 date-released: 2025-12-28
 keywords:
 - Temporal Equivalence Principle
@@ -45,7 +45,7 @@ doi: 10.5281/zenodo.18059250
 preferred-citation:
   type: article
   title: 'The Soliton Wake: Exploring RBH-1 as a Temporal Topology Candidate (Blantyre
-    v0.6)'
+    v0.7)'
   authors:
   - family-names: Smawfield
     given-names: Matthew Lukin
@@ -58,4 +58,4 @@ preferred-citation:
     value: 10.5281/zenodo.18059250
     description: Pre-print DOI
   url: https://doi.org/10.5281/zenodo.18059250
-  notes: Preprint v0.6 (Blantyre)
+  notes: Preprint v0.7 (Blantyre)
